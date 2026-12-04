@@ -14,16 +14,16 @@ module.exports = {
       },
       colors: {
         canvas: {
-          DEFAULT: "#090a0c",
-          subtle: "#0e1013",
-          surface: "#131519",
-          elevated: "#181a20",
-          border: "#20232a",
+          DEFAULT: "#f8fafc",
+          subtle: "#f1f5f9",
+          surface: "#ffffff",
+          elevated: "#ffffff",
+          border: "#e2e8f0",
         },
         accent: {
-          DEFAULT: "#0ea5e9",
-          bright: "#38bdf8",
-          steel: "#7dd3fc",
+          DEFAULT: "#2563eb",
+          bright: "#3b82f6",
+          steel: "#0ea5e9",
         }
       }
     },

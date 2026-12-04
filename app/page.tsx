@@ -431,7 +431,7 @@ const projectsData: Project[] = [
 ];
 
 // =============================================================================
-// KOMPONEN UTAMA PORTOFOLIO
+// KOMPONEN UTAMA PORTOFOLIO (BRIGHT, CLEAN & ENGAGING EDITION)
 // =============================================================================
 export default function PortfolioPage() {
   const [lang, setLang] = useState<Language>("id");
@@ -441,8 +441,6 @@ export default function PortfolioPage() {
   const [activeImageLightbox, setActiveImageLightbox] = useState<{ src: string; title: string; caption: string } | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeTabHealthAuth, setActiveTabHealthAuth] = useState<"flow" | "security" | "stack">("flow");
-  const [expandedIndexProject, setExpandedIndexProject] = useState<string | null>("survival-game");
   const [activeSection, setActiveSection] = useState<string>("hero");
 
   const handleCopyEmail = () => {
@@ -455,10 +453,6 @@ export default function PortfolioPage() {
     if (activeCategory === "all") return true;
     return p.category === activeCategory;
   });
-
-  const indexedProjects = filteredProjects.filter(
-    (p) => p.id !== "healthauth" && p.id !== "katup"
-  );
 
   // Dynamic Scrollspy Highlight
   useEffect(() => {
@@ -485,10 +479,12 @@ export default function PortfolioPage() {
     return () => observer.disconnect();
   }, []);
 
-  // Keyboard escape listener for modal
+  // Keyboard escape listener for modals
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        setActiveImageLightbox(null);
+        setActiveDocPreview(null);
         setActiveProjectModal(null);
       }
     };
@@ -496,104 +492,120 @@ export default function PortfolioPage() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
+  const skillGroups = [
+    {
+      title: { id: "Bahasa Pemrograman", en: "Programming Languages" },
+      desc: {
+        id: "Terbiasa menulis kode dari level sistem di C & Java hingga scripting Python dan web TypeScript.",
+        en: "Comfortable building from systems-level C & Java up to Python data pipelines and TypeScript web apps."
+      },
+      items: ["C", "Java 17", "Python 3", "TypeScript", "JavaScript", "SQL"]
+    },
+    {
+      title: { id: "Web & Backend", en: "Web & Backend" },
+      desc: {
+        id: "Membangun aplikasi web fullstack modern beserta REST API yang cepat dan aman.",
+        en: "Building responsive fullstack web applications paired with fast, reliable REST APIs."
+      },
+      items: ["Next.js 16", "React 19", "FastAPI", "Node.js / Express", "Spring Boot", "Tailwind CSS"]
+    },
+    {
+      title: { id: "Database & Cache", en: "Databases & Cache" },
+      desc: {
+        id: "Perancangan skema database relasional 3NF, ORM, hingga manajemen timer otomatis dengan Redis.",
+        en: "Normalized 3NF relational modeling, type-safe ORM workflows, and Redis TTL caching."
+      },
+      items: ["PostgreSQL", "Prisma ORM v7", "Redis (TTL)", "Supabase", "MySQL"]
+    },
+    {
+      title: { id: "AI, Data & Simulasi", en: "AI, Data & Simulation" },
+      desc: {
+        id: "Pengolahan data besar, model regresi ML, pencarian dokumen RAG, dan simulasi lalu lintas.",
+        en: "Big data processing, regression modeling, context-grounded RAG retrieval, and traffic simulation."
+      },
+      items: ["Scikit-Learn", "Pandas", "FAISS RAG", "Hadoop MapReduce", "Eclipse SUMO", "Python TraCI"]
+    },
+    {
+      title: { id: "Jaringan & Keamanan Sesi", en: "Networking & Security" },
+      desc: {
+        id: "Pemrograman socket TCP/IP, analisis paket jaringan, rate limiting, dan autentikasi web aman.",
+        en: "Real-time TCP/IP sockets, packet inspection, rate limiting, and secure JWT web authentication."
+      },
+      items: ["TCP/IP Sockets", "Wireshark", "JWT (HTTP-Only)", "Helmet", "Rate Limiting"]
+    },
+    {
+      title: { id: "Tools & Lingkungan Kerja", en: "Tools & Infrastructure" },
+      desc: {
+        id: "Alur kolaborasi proyek, containerization, otomasi build, dan pengujian endpoint API.",
+        en: "Version-controlled collaboration, containers, automated builds, and API testing workflows."
+      },
+      items: ["Git", "Docker", "Gradle", "Linux / WSL", "Postman", "Vite"]
+    }
+  ];
+
   return (
-    <div className="min-h-screen bg-[#090a0c] text-[#e4e4e7] selection:bg-sky-500/20 selection:text-sky-200 relative overflow-hidden font-sans">
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 selection:bg-blue-500/15 selection:text-blue-700 relative overflow-hidden font-sans">
       
-      {/* Background Architectural Grid & Subtle Vignette */}
-      <div className="fixed inset-0 bg-editorial-grid pointer-events-none opacity-25 z-0"></div>
-      <div className="fixed inset-0 mask-radial-vignette pointer-events-none bg-gradient-to-b from-transparent via-[#090a0c]/60 to-[#090a0c] z-0"></div>
+      {/* Subtle Top Soft Sky Glow & Editorial Grid */}
+      <div className="fixed inset-0 bg-editorial-grid mask-radial-vignette pointer-events-none z-0"></div>
+      <div className="fixed top-0 inset-x-0 h-[420px] bg-gradient-to-b from-sky-100/60 via-blue-50/30 to-transparent pointer-events-none z-0"></div>
 
       {/* =========================================================================
-          PERSISTENT EDITORIAL NAVIGATION
+          STICKY CLEAN NAVIGATION HEADER
          ========================================================================= */}
-      <header className="fixed top-0 left-0 right-0 z-40 bg-[#090a0c]/90 backdrop-blur-md border-b border-white/[0.08]">
+      <header className="fixed top-0 left-0 right-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           
-          {/* Identity Monogram */}
-          <div className="flex items-center gap-3 min-w-0">
-            <a
-              href="#hero"
-              className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-1 focus-visible:ring-sky-400 rounded"
-            >
-              <div className="w-8 h-8 rounded bg-white/[0.05] border border-white/[0.12] flex items-center justify-center font-mono text-xs font-bold text-white group-hover:border-sky-400/60 transition-colors flex-shrink-0">
-                RF
-              </div>
-              <div className="flex flex-col min-w-0">
-                <span className="font-display text-sm font-semibold tracking-tight text-white group-hover:text-sky-300 transition-colors truncate">
-                  Muhamad Rifqi
-                </span>
-                <span className="font-mono text-[10px] text-zinc-400 tracking-wider truncate max-w-[130px] sm:max-w-none">
-                  TEKNIK KOMPUTER UI
-                </span>
-              </div>
-            </a>
-          </div>
+          {/* Brand Monogram */}
+          <a
+            href="#hero"
+            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
+          >
+            <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-mono text-xs font-bold shadow-sm group-hover:bg-blue-700 transition-colors flex-shrink-0">
+              RF
+            </div>
+            <div className="flex flex-col min-w-0">
+              <span className="font-display text-sm font-bold tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors truncate">
+                Muhamad Rifqi
+              </span>
+              <span className="font-mono text-[10px] text-slate-500 tracking-wider truncate max-w-[140px] sm:max-w-none">
+                TEKNIK KOMPUTER UI
+              </span>
+            </div>
+          </a>
 
-          {/* Desktop Navigation Links with Scrollspy */}
-          <nav className="hidden md:flex items-center gap-6 lg:gap-8 font-mono text-xs">
-            <a
-              href="#about"
-              className={`transition-colors ${
-                activeSection === "about"
-                  ? "text-sky-400 font-semibold"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              01. {lang === "id" ? "Tentang" : "About"}
-            </a>
-            <a
-              href="#projects"
-              className={`transition-colors ${
-                activeSection === "projects"
-                  ? "text-sky-400 font-semibold"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              02. {lang === "id" ? "Proyek" : "Projects"}
-            </a>
-            <a
-              href="#capabilities"
-              className={`transition-colors ${
-                activeSection === "capabilities"
-                  ? "text-sky-400 font-semibold"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              03. {lang === "id" ? "Keahlian" : "Capabilities"}
-            </a>
-            <a
-              href="#experience"
-              className={`transition-colors ${
-                activeSection === "experience"
-                  ? "text-sky-400 font-semibold"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              04. {lang === "id" ? "Pengalaman" : "Experience"}
-            </a>
-            <a
-              href="#contact"
-              className={`transition-colors ${
-                activeSection === "contact"
-                  ? "text-sky-400 font-semibold"
-                  : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              05. {lang === "id" ? "Kontak" : "Contact"}
-            </a>
+          {/* Desktop Navigation Links */}
+          <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium">
+            {[
+              { id: "about", label: lang === "id" ? "Tentang" : "About" },
+              { id: "projects", label: lang === "id" ? "Proyek" : "Projects" },
+              { id: "capabilities", label: lang === "id" ? "Keahlian" : "Skills" },
+              { id: "experience", label: lang === "id" ? "Pengalaman" : "Experience" },
+              { id: "contact", label: lang === "id" ? "Kontak" : "Contact" }
+            ].map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={`transition-colors py-1 border-b-2 ${
+                  activeSection === item.id
+                    ? "text-blue-600 border-blue-600 font-semibold"
+                    : "text-slate-600 border-transparent hover:text-slate-900"
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
           </nav>
 
-          {/* Utility Actions: Language Toggle & Mobile Hamburger */}
+          {/* Language Toggle & Mobile Menu Button */}
           <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-            
-            {/* Language Switcher */}
-            <div className="flex items-center p-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono">
+            <div className="flex items-center p-0.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-mono">
               <button
                 onClick={() => setLang("id")}
-                className={`px-2 py-0.5 rounded transition-all ${
+                className={`px-2.5 py-1 rounded-md transition-all ${
                   lang === "id"
-                    ? "bg-sky-500/20 text-sky-300 font-semibold border border-sky-500/30"
-                    : "text-zinc-400 hover:text-white"
+                    ? "bg-white text-blue-600 font-bold shadow-sm"
+                    : "text-slate-500 hover:text-slate-900"
                 }`}
                 title="Bahasa Indonesia"
               >
@@ -601,10 +613,10 @@ export default function PortfolioPage() {
               </button>
               <button
                 onClick={() => setLang("en")}
-                className={`px-2 py-0.5 rounded transition-all ${
+                className={`px-2.5 py-1 rounded-md transition-all ${
                   lang === "en"
-                    ? "bg-sky-500/20 text-sky-300 font-semibold border border-sky-500/30"
-                    : "text-zinc-400 hover:text-white"
+                    ? "bg-white text-blue-600 font-bold shadow-sm"
+                    : "text-slate-500 hover:text-slate-900"
                 }`}
                 title="English"
               >
@@ -612,10 +624,9 @@ export default function PortfolioPage() {
               </button>
             </div>
 
-            {/* Mobile Hamburger Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded text-zinc-400 hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-sky-400"
+              className="md:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               aria-label="Toggle navigation menu"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -626,190 +637,152 @@ export default function PortfolioPage() {
                 )}
               </svg>
             </button>
-
           </div>
-
         </div>
 
-        {/* Mobile Navigation Drawer */}
+        {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-white/[0.08] bg-[#0c0e12]/95 backdrop-blur-xl px-4 py-6 space-y-4 font-mono text-sm">
-            <a
-              href="#about"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`block transition-colors ${
-                activeSection === "about" ? "text-sky-400 font-semibold" : "text-zinc-300 hover:text-sky-400"
-              }`}
-            >
-              01. {lang === "id" ? "Tentang Saya" : "About"}
-            </a>
-            <a
-              href="#projects"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`block transition-colors ${
-                activeSection === "projects" ? "text-sky-400 font-semibold" : "text-zinc-300 hover:text-sky-400"
-              }`}
-            >
-              02. {lang === "id" ? "Proyek" : "Projects"}
-            </a>
-            <a
-              href="#capabilities"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`block transition-colors ${
-                activeSection === "capabilities" ? "text-sky-400 font-semibold" : "text-zinc-300 hover:text-sky-400"
-              }`}
-            >
-              03. {lang === "id" ? "Keahlian" : "Capabilities Matrix"}
-            </a>
-            <a
-              href="#experience"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`block transition-colors ${
-                activeSection === "experience" ? "text-sky-400 font-semibold" : "text-zinc-300 hover:text-sky-400"
-              }`}
-            >
-              04. {lang === "id" ? "Pengalaman" : "Experience & Education"}
-            </a>
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`block transition-colors ${
-                activeSection === "contact" ? "text-sky-400 font-semibold" : "text-zinc-300 hover:text-sky-400"
-              }`}
-            >
-              05. {lang === "id" ? "Kontak" : "Contact"}
-            </a>
-            <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between font-mono text-xs">
-              <span className="text-sky-400 font-semibold tracking-wide">
+          <div className="md:hidden border-t border-slate-200 bg-white/95 backdrop-blur-xl px-4 py-5 space-y-3 text-sm font-medium">
+            {[
+              { id: "about", label: lang === "id" ? "Tentang Saya" : "About" },
+              { id: "projects", label: lang === "id" ? "Proyek" : "Projects" },
+              { id: "capabilities", label: lang === "id" ? "Keahlian" : "Skills" },
+              { id: "experience", label: lang === "id" ? "Pengalaman & Pendidikan" : "Experience & Education" },
+              { id: "contact", label: lang === "id" ? "Kontak" : "Contact" }
+            ].map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`block py-1.5 px-2 rounded-lg transition-colors ${
+                  activeSection === item.id
+                    ? "text-blue-600 bg-blue-50 font-semibold"
+                    : "text-slate-700 hover:bg-slate-50"
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+            <div className="pt-3 border-t border-slate-200 flex items-center justify-between font-mono text-xs">
+              <span className="text-blue-600 font-semibold">
                 {lang === "id" ? "Terbuka untuk Magang" : "OPEN FOR INTERNSHIP"}
               </span>
-              <span className="text-zinc-400">IPK: 3.60 / 4.00</span>
+              <span className="text-slate-500">IPK: 3.60 / 4.00</span>
             </div>
           </div>
         )}
       </header>
 
       {/* =========================================================================
-          MAIN EDITORIAL CONTENT CONTAINER
+          MAIN CONTENT CONTAINER
          ========================================================================= */}
       <main className="pt-24 sm:pt-28 relative z-10">
 
         {/* =========================================================================
-            SECTION 01: HERO MASTHEAD
+            SECTION 01: HERO MASTHEAD (BRIGHT, CLEAN & APPROACHABLE)
            ========================================================================= */}
-        <section id="hero" className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-16 sm:pt-12 sm:pb-24 border-b border-white/[0.07]">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <section id="hero" className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-14 sm:pt-10 sm:pb-20 border-b border-slate-200/80">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
-            {/* Left Column (8 cols): Masthead, Bio & Action Buttons */}
+            {/* Left Column (8 cols) */}
             <div className="lg:col-span-8 flex flex-col justify-center">
               
-              {/* Availability Beacon */}
-              <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded bg-white/[0.03] border border-white/[0.08] w-fit mb-5">
-                <span className="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.8)]"></span>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-300">
+              {/* Status Badge (Clean, No Location) */}
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 w-fit mb-5">
+                <span className="w-2 h-2 rounded-full bg-blue-600"></span>
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-700">
                   {lang === "id"
                     ? "Terbuka untuk Magang"
                     : "Available for Software & Data Internships"}
                 </span>
               </div>
 
-              {/* Primary Name Display */}
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-4 leading-[1.1]">
+              {/* Name */}
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-slate-900 mb-4 leading-[1.12]">
                 Muhamad Rifqi Fadil
-                <span className="text-zinc-400 font-normal"> Itsnain</span>
+                <span className="text-blue-600"> Itsnain</span>
               </h1>
 
-              {/* Mobile Portrait Frame (Empty Slot Ready for Photo) */}
-              <div className="lg:hidden my-4 max-w-xs mx-auto w-full bg-[#0e1014] p-2.5 rounded border border-white/[0.09] shadow-xl">
-                <div className="relative aspect-[4/5] w-full rounded overflow-hidden bg-[#0a0c0f] border border-dashed border-white/[0.12] flex flex-col items-center justify-center p-4 text-center">
-                  <div className="w-12 h-12 rounded-full bg-white/[0.04] border border-white/[0.1] flex items-center justify-center mb-3">
-                    <svg className="w-5 h-5 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              {/* Mobile Portrait Slot (Empty Frame Ready for Photo) */}
+              <div className="lg:hidden my-4 max-w-xs mx-auto w-full bg-white p-3 rounded-2xl border border-slate-200 shadow-md">
+                <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-gradient-to-b from-slate-50 to-blue-50/40 border-2 border-dashed border-slate-300 flex flex-col items-center justify-center p-4 text-center">
+                  <div className="w-12 h-12 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center mb-3">
+                    <svg className="w-5 h-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                     </svg>
                   </div>
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 block">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">
                     {lang === "id" ? "Slot Foto Profil" : "Profile Photo Slot"}
                   </span>
-                  <div className="absolute bottom-2.5 left-2.5 right-2.5 p-2 rounded bg-[#090a0c]/95 backdrop-blur-sm border border-white/[0.1] font-mono text-[10px] text-zinc-300 text-left">
-                    <span className="text-sky-400 block font-semibold">UNIVERSITAS INDONESIA</span>
-                    <span className="text-zinc-400 block text-[9px]">DTE FTUI • IPK Kumulatif: 3.60 / 4.00</span>
+                  <div className="absolute bottom-2.5 left-2.5 right-2.5 p-2.5 rounded-xl bg-white/95 backdrop-blur-sm border border-slate-200 shadow-sm text-left">
+                    <span className="text-blue-600 block font-mono text-[10px] font-bold">UNIVERSITAS INDONESIA</span>
+                    <span className="text-slate-600 block text-[10px]">DTE FTUI • IPK: 3.60 / 4.00</span>
                   </div>
                 </div>
               </div>
 
-              {/* Bio Paragraph (Justified, Exact Authentic Content) */}
-              <p className="font-sans text-sm sm:text-base lg:text-lg text-zinc-300 leading-relaxed max-w-2xl mb-6 sm:mb-8 text-justify">
+              {/* Bio Paragraph (Justified & Natural) */}
+              <p className="font-sans text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed max-w-2xl mb-6 text-justify">
                 {lang === "id"
                   ? "Mahasiswa Teknik Komputer UI yang fokus di bidang Software Engineering, Sistem Simulasi, Pengolahan Data, dan aplikasi berbasis AI. Punya dasar yang kuat soal cara kerja hardware dan arsitektur komputer, tapi sekarang lebih banyak mendalami perancangan logika sistem dan pengembangan software."
-                  : "Computer Engineering undergraduate at Universitas Indonesia focusing on Software Engineering, Network Security, Simulation Systems, and AI/Data-driven Applications. Grounded with a strong foundation in hardware architecture, while dedicating primary focus to system logic design and software engineering."}
+                  : "Computer Engineering undergraduate at Universitas Indonesia focusing on Software Engineering, Simulation Systems, Data Processing, and AI-driven Applications. Grounded with a solid hardware architecture background while dedicating primary focus to software systems."}
               </p>
 
-              {/* Technical Domains Registry */}
-              <div className="pt-3 pb-6 mb-6 sm:pt-4 sm:pb-8 sm:mb-8 border-y border-white/[0.06] grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 font-mono text-xs">
-                <div>
-                  <span className="text-[10px] uppercase text-zinc-400 block tracking-wider">DOMAIN 01</span>
-                  <span className="text-zinc-200 font-medium">Software Engineering</span>
-                </div>
-                <div>
-                  <span className="text-[10px] uppercase text-zinc-400 block tracking-wider">DOMAIN 02</span>
-                  <span className="text-zinc-200 font-medium">Data Pipelines</span>
-                </div>
-                <div>
-                  <span className="text-[10px] uppercase text-zinc-400 block tracking-wider">DOMAIN 03</span>
-                  <span className="text-zinc-200 font-medium">Traffic Simulation</span>
-                </div>
-                <div>
-                  <span className="text-[10px] uppercase text-zinc-400 block tracking-wider">DOMAIN 04</span>
-                  <span className="text-zinc-200 font-medium">Distributed Systems</span>
-                </div>
+              {/* Simple Focus Tags */}
+              <div className="flex flex-wrap gap-2 mb-7">
+                {[
+                  "Software Engineering",
+                  "AI & Data Analytics",
+                  "Traffic Simulation",
+                  "Distributed Systems"
+                ].map((domain) => (
+                  <span
+                    key={domain}
+                    className="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700 shadow-sm"
+                  >
+                    {domain}
+                  </span>
+                ))}
               </div>
 
-              {/* Actions & Channels Bar */}
+              {/* Action Buttons Bar */}
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                
-                {/* Primary CTA: Jelajahi Proyek */}
                 <a
                   href="#projects"
-                  className="px-4 sm:px-5 py-2.5 rounded bg-white text-[#090a0c] hover:bg-zinc-200 font-mono text-xs font-semibold tracking-wide transition-all duration-200 flex items-center gap-2 shadow-lg"
+                  className="px-5 py-2.5 rounded-xl bg-blue-600 text-white hover:bg-blue-700 text-sm font-semibold transition-all shadow-sm hover:shadow flex items-center gap-2"
                 >
                   <span>{lang === "id" ? "Jelajahi Proyek" : "Explore Projects"}</span>
-                  <svg className="w-3.5 h-3.5 text-[#090a0c]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
                   </svg>
                 </a>
 
-                {/* Secondary CTA: Inisiasi Kontak */}
                 <a
                   href="#contact"
-                  className="px-3.5 sm:px-4 py-2.5 rounded bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] text-zinc-200 hover:text-white font-mono text-xs font-medium transition-colors flex items-center gap-2"
+                  className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-sm font-semibold transition-colors flex items-center gap-2 shadow-sm"
                 >
                   <span>{lang === "id" ? "Hubungi Saya" : "Get in Touch"}</span>
-                  <svg className="w-3.5 h-3.5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
                 </a>
 
-                {/* Copy Email Button */}
                 <button
                   onClick={handleCopyEmail}
-                  className="px-3.5 sm:px-4 py-2.5 rounded bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] text-zinc-200 hover:text-white font-mono text-xs transition-colors flex items-center gap-2"
+                  className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-sm font-medium transition-colors flex items-center gap-2 shadow-sm"
                   title="Salin alamat email ke clipboard"
                 >
-                  <svg className="w-3.5 h-3.5 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                   </svg>
-                  <span>{copiedEmail ? (lang === "id" ? "Email Tersalin!" : "Email Copied!") : "Salin Email"}</span>
+                  <span>{copiedEmail ? (lang === "id" ? "Tersalin!" : "Copied!") : "Salin Email"}</span>
                 </button>
 
-                {/* Social Quick Links */}
+                {/* Social Icons */}
                 <div className="flex items-center gap-1.5 sm:ml-auto">
                   <a
                     href={SOCIAL_LINKS.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    title="LinkedIn Profile"
-                    className="p-2.5 rounded bg-white/[0.03] hover:bg-white/[0.09] border border-white/[0.08] text-zinc-300 hover:text-white transition-colors"
+                    title="LinkedIn"
+                    className="p-2.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 text-slate-600 hover:text-blue-600 transition-colors shadow-sm"
                   >
                     <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                       <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
@@ -820,159 +793,143 @@ export default function PortfolioPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     title="Instagram"
-                    className="p-2.5 rounded bg-white/[0.03] hover:bg-white/[0.09] border border-white/[0.08] text-zinc-300 hover:text-white transition-colors"
+                    className="p-2.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 text-slate-600 hover:text-blue-600 transition-colors shadow-sm"
                   >
                     <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                       <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                     </svg>
                   </a>
                 </div>
-
               </div>
-
             </div>
 
-            {/* Right Column (4 cols): Desktop Portrait Monograph Frame (Empty Slot Ready for Photo) */}
+            {/* Right Column (4 cols): Desktop Portrait Frame Slot */}
             <div className="hidden lg:flex lg:col-span-4 flex-col items-end">
-              <div className="w-full max-w-sm bg-[#0e1014] p-3 rounded border border-white/[0.09] shadow-2xl">
-                
-                <div className="relative aspect-[4/5] w-full rounded overflow-hidden bg-[#0a0c0f] border border-dashed border-white/[0.12] flex flex-col items-center justify-center p-6 text-center">
-                  <div className="w-14 h-14 rounded-full bg-white/[0.04] border border-white/[0.1] flex items-center justify-center mb-3">
-                    <svg className="w-6 h-6 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="w-full max-w-sm bg-white p-3.5 rounded-2xl border border-slate-200 shadow-lg">
+                <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-gradient-to-b from-slate-50 to-blue-50/50 border-2 border-dashed border-slate-300 flex flex-col items-center justify-center p-6 text-center">
+                  <div className="w-16 h-16 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center mb-3">
+                    <svg className="w-7 h-7 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                     </svg>
                   </div>
-                  <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-500 block">
+                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 block">
                     {lang === "id" ? "Slot Foto Profil" : "Profile Photo Slot"}
                   </span>
-                  <span className="font-mono text-[10px] text-zinc-600 block mt-1">
+                  <span className="font-mono text-[11px] text-slate-400 block mt-1">
                     4:5 Portrait Frame
                   </span>
 
-                  <div className="absolute bottom-3 left-3 right-3 p-2.5 rounded bg-[#090a0c]/95 backdrop-blur-sm border border-white/[0.1] font-mono text-[11px] text-zinc-300 text-left">
-                    <span className="text-sky-400 block font-semibold">UNIVERSITAS INDONESIA</span>
-                    <span className="text-zinc-400 block text-[10px]">Departemen Teknik Elektro (DTE FTUI)</span>
+                  <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-white/95 backdrop-blur-sm border border-slate-200 shadow-sm text-left">
+                    <span className="text-blue-600 block font-mono text-[11px] font-bold">UNIVERSITAS INDONESIA</span>
+                    <span className="text-slate-600 block text-xs">Departemen Teknik Elektro (DTE FTUI)</span>
                   </div>
                 </div>
 
-                <div className="mt-3 pt-3 border-t border-white/[0.06] flex items-center justify-between font-mono text-xs text-zinc-400">
+                <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between font-mono text-xs text-slate-600 px-1">
                   <span>S1 TEKNIK KOMPUTER</span>
-                  <span className="text-sky-400 font-semibold">IPK: 3.60 / 4.00</span>
+                  <span className="text-blue-600 font-bold">IPK: 3.60 / 4.00</span>
                 </div>
-
               </div>
             </div>
 
           </div>
-
         </section>
 
         {/* =========================================================================
-            SECTION 02: ABOUT (AUTHENTIC, CONCISE, ENGINEERING-FOCUSED)
+            SECTION 02: ABOUT (CLEAN, FRIENDLY & READABLE)
            ========================================================================= */}
-        <section id="about" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-b border-white/[0.07]">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-            
+        <section id="about" className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 border-b border-slate-200/80">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-4">
-              <span className="font-mono text-xs uppercase tracking-widest text-sky-400/90 block mb-2">
-                01 // {lang === "id" ? "TENTANG SAYA" : "ABOUT ME"}
+              <span className="font-mono text-xs uppercase tracking-widest text-blue-600 font-semibold block mb-2">
+                {lang === "id" ? "Tentang Saya" : "About Me"}
               </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight leading-snug">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight leading-snug">
                 {lang === "id"
                   ? "Memahami Hardware untuk Membangun Software yang Andal"
-                  : "Hardware-Aware Foundations for Modern Software Systems"}
+                  : "Hardware-Aware Foundations for Modern Software"}
               </h2>
             </div>
 
-            <div className="lg:col-span-8">
-              <div className="space-y-4 font-sans text-sm text-zinc-300 leading-relaxed mb-8 sm:mb-10">
-                <p className="text-justify leading-relaxed">
+            <div className="lg:col-span-8 space-y-6">
+              <div className="space-y-4 font-sans text-sm sm:text-base text-slate-600 leading-relaxed">
+                <p className="text-justify">
                   {lang === "id"
                     ? "Kuliah di S1 Teknik Komputer Universitas Indonesia melatih saya memahami komputer dari level paling dasar—mulai dari cara kerja prosesor, alur memori, sampai eksekusi instruksi. Bekal ini bikin saya terbiasa merancang software yang cepat, hemat memori, dan rapi."
-                    : "Studying Computer Engineering at Universitas Indonesia grants me a core advantage: understanding how processors, memory hierarchies, and hardware instructions physically execute. This low-level foundation guides me in engineering software architectures that are performant, cache-conscious, and predictably scalable."}
+                    : "Studying Computer Engineering at Universitas Indonesia helps me understand computing from the ground up—from processor execution to memory hierarchies. This foundation guides me in building fast, clean, and reliable software."}
                 </p>
-                <p className="text-justify leading-relaxed">
+                <p className="text-justify">
                   {lang === "id"
-                    ? "Saat ini saya banyak mengerjakan proyek Web Fullstack & Microservices (TypeScript, Next.js 16, Python FastAPI), Simulasi Lalu Lintas (Eclipse SUMO & TraCI), pengolahan Big Data (Hadoop HDFS MapReduce), serta aplikasi berbasis Java (LibGDX & Spring Boot)."
-                    : "My active technical focus centers on Fullstack Web & Microservices (TypeScript, Next.js 16, Python FastAPI), Traffic Microscopic Simulation (Eclipse SUMO & TraCI dynamic signal actuation), Distributed Data Pipelines (Hadoop HDFS MapReduce), and Object-Oriented Software Engineering (Java LibGDX)."}
+                    ? "Saat ini saya banyak mengerjakan proyek Web Fullstack & Microservices (TypeScript, Next.js 16, Python FastAPI), Simulasi Lalu Lintas (Eclipse SUMO & TraCI), pengolahan Big Data & ML (Hadoop MapReduce, Scikit-Learn), serta aplikasi desktop berbasis Java (LibGDX & Spring Boot)."
+                    : "My current focus spans Fullstack Web & Microservices (TypeScript, Next.js 16, Python FastAPI), Traffic Simulation (Eclipse SUMO & TraCI), Big Data & Machine Learning (Hadoop MapReduce, Scikit-Learn), and Java systems (LibGDX & Spring Boot)."}
                 </p>
               </div>
 
-              {/* Three Structural Principles */}
-              <div className="border-t border-white/[0.08] divide-y divide-white/[0.06] font-mono text-xs">
-                
-                <div className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 sm:gap-3 items-baseline">
-                  <div className="md:col-span-4 text-sky-400 font-semibold tracking-wider">
-                    01. MECHANICAL SYMPATHY
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                {[
+                  {
+                    title: lang === "id" ? "Kode Efisien" : "Efficient Code",
+                    text: lang === "id"
+                      ? "Memperhatikan alokasi memori dan performa sistem saat menulis program di C, Java, maupun Web."
+                      : "Writing clean, memory-conscious code across C, Java, and modern web applications."
+                  },
+                  {
+                    title: lang === "id" ? "Simulasi Terukur" : "Measurable Simulation",
+                    text: lang === "id"
+                      ? "Menguji solusi kemacetan lalu lintas lewat simulasi real-time supaya hasilnya jelas terukur."
+                      : "Validating queue control logic directly via real-time simulations against clear baselines."
+                  },
+                  {
+                    title: lang === "id" ? "Berbasis Data & Aman" : "Data & Reliability",
+                    text: lang === "id"
+                      ? "Memastikan alur database rapi, login aman, dan model AI selalu berpatokan pada sumber resmi."
+                      : "Designing clean relational schemas, secure sessions, and grounded AI retrieval flows."
+                  }
+                ].map((card) => (
+                  <div key={card.title} className="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <h3 className="font-display text-sm font-bold text-slate-900 mb-1.5 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                      <span>{card.title}</span>
+                    </h3>
+                    <p className="font-sans text-xs text-slate-600 leading-relaxed text-justify">
+                      {card.text}
+                    </p>
                   </div>
-                  <div className="md:col-span-8 text-zinc-300 font-sans text-xs leading-relaxed text-justify">
-                    {lang === "id"
-                      ? "Menulis kode yang sadar memori dan performa agar aplikasi di C maupun Java tetap ringan tanpa membebani CPU."
-                      : "Designing code structures with respect to CPU caching, memory locality, and resource lifecycle management."}
-                  </div>
-                </div>
-
-                <div className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 sm:gap-3 items-baseline">
-                  <div className="md:col-span-4 text-sky-400 font-semibold tracking-wider">
-                    02. DETERMINISTIC CONCURRENCY
-                  </div>
-                  <div className="md:col-span-8 text-zinc-300 font-sans text-xs leading-relaxed text-justify">
-                    {lang === "id"
-                      ? "Menguji logika pengaturan lalu lintas langsung lewat simulasi real-time supaya hasilnya jelas dan terukur."
-                      : "Verifying real-time queue dissipation algorithms through microscopic simulations under strict deterministic parameters."}
-                  </div>
-                </div>
-
-                <div className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 sm:gap-3 items-baseline">
-                  <div className="md:col-span-4 text-sky-400 font-semibold tracking-wider">
-                    03. ZERO-TRUST RIGOR
-                  </div>
-                  <div className="md:col-span-8 text-zinc-300 font-sans text-xs leading-relaxed text-justify">
-                    {lang === "id"
-                      ? "Membatasi akses sesuai peran pengguna dan menjaga agar jawaban AI selalu berpatokan pada dokumen SOP resmi."
-                      : "Enforcing role-based boundaries and prompt grounding in medical RAG workflows to eliminate hallucinations and guarantee system integrity."}
-                  </div>
-                </div>
-
+                ))}
               </div>
-
             </div>
-
           </div>
-
         </section>
 
         {/* =========================================================================
-            SECTION 03: FEATURED ENGINEERING WORKS (6 VERIFIED PROJECTS ONLY)
+            SECTION 03: FEATURED PROJECTS GRID (ALL 6 VERIFIED PROJECTS, BRIGHT & VISUAL)
            ========================================================================= */}
-        <section id="projects" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-b border-white/[0.07]">
+        <section id="projects" className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 border-b border-slate-200/80">
           
-          {/* Header & Category Controls */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
             <div>
-              <span className="font-mono text-xs uppercase tracking-widest text-sky-400/90 block mb-2">
-                02 // {lang === "id" ? "PROYEK PILIHAN" : "FEATURED PROJECTS"}
+              <span className="font-mono text-xs uppercase tracking-widest text-blue-600 font-semibold block mb-2">
+                {lang === "id" ? "Proyek Pilihan (06)" : "Featured Projects (06)"}
               </span>
-              <h2 className="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">
-                {lang === "id" ? "Proyek & Sistem yang Pernah Dibuat" : "Featured Engineering Projects"}
+              <h2 className="font-display text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+                {lang === "id" ? "Karya & Proyek yang Pernah Dibuat" : "Selected Engineering Projects"}
               </h2>
             </div>
 
-            {/* Category Filter Controls */}
-            <div className="flex flex-wrap items-center gap-1.5 p-1 rounded bg-white/[0.03] border border-white/[0.08] text-xs font-mono">
+            {/* Category Filter Tabs */}
+            <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-medium">
               {[
                 { id: "all", label: lang === "id" ? "Semua (06)" : "All (06)" },
                 { id: "ai_data", label: "AI & Data" },
-                { id: "software_systems", label: lang === "id" ? "Sistem & Aplikasi" : "Systems" }
+                { id: "software_systems", label: lang === "id" ? "Sistem & Aplikasi" : "Systems & Apps" }
               ].map((c) => (
                 <button
                   key={c.id}
                   onClick={() => setActiveCategory(c.id as Category)}
-                  className={`px-3 py-1.5 rounded transition-colors ${
+                  className={`px-3.5 py-1.5 rounded-lg transition-all ${
                     activeCategory === c.id
-                      ? "bg-white text-[#090a0c] font-semibold"
-                      : "text-zinc-400 hover:text-white"
+                      ? "bg-white text-blue-600 font-semibold shadow-sm"
+                      : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   {c.label}
@@ -981,727 +938,192 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          {/* =====================================================================
-              FEATURE 01: HEALTHAUTH (BREAKOUT SPREAD)
-             ===================================================================== */}
-          {(activeCategory === "all" || activeCategory === "ai_data") && (
-            <div className="mb-12 sm:mb-14 rounded border border-white/[0.1] bg-[#0c0e12] overflow-hidden">
-              <div className="grid grid-cols-1 lg:grid-cols-12">
-                
-                {/* Left Column: Context, Narrative, & Benchmarks */}
-                <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/[0.08]">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 mb-3">
-                      <span className="px-2.5 py-0.5 rounded bg-sky-500/10 border border-sky-500/30 font-mono text-[11px] text-sky-300 font-medium">
-                        Finalis Hackathon TechnoScape 2025
+          {/* 2-Column Clean Visual Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+            {filteredProjects.map((p) => (
+              <article
+                key={p.id}
+                className="surface-card rounded-2xl overflow-hidden flex flex-col justify-between"
+              >
+                <div>
+                  {/* Project Screenshot Preview */}
+                  <div
+                    onClick={() => setActiveImageLightbox({
+                      src: p.image,
+                      title: p.title[lang],
+                      caption: p.imageCaption[lang]
+                    })}
+                    className="group relative aspect-video w-full bg-slate-100 border-b border-slate-200 overflow-hidden cursor-pointer"
+                  >
+                    <img
+                      src={p.image}
+                      alt={p.imageCaption[lang]}
+                      className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                    <div className="absolute top-3 left-3">
+                      <span className="px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-slate-200 font-mono text-[10px] font-semibold text-blue-700 shadow-sm">
+                        {p.badge[lang]}
                       </span>
-                      <span className="font-mono text-xs text-zinc-400">• AI & Health Systems</span>
                     </div>
+                    <div className="absolute bottom-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity px-2.5 py-1 rounded-md bg-slate-900/80 text-white font-mono text-[10px]">
+                      {lang === "id" ? "Perbesar ↗" : "Zoom ↗"}
+                    </div>
+                  </div>
 
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-2 tracking-tight">
-                      {projectsData[0].title[lang]}
+                  {/* Card Body */}
+                  <div className="p-5 sm:p-6">
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-slate-900 mb-1.5 leading-snug">
+                      {p.title[lang]}
                     </h3>
-
-                    <p className="font-sans text-xs sm:text-sm text-zinc-400 italic mb-4">
-                      {projectsData[0].tagline[lang]}
+                    <p className="font-sans text-xs text-blue-600 font-medium mb-3">
+                      {p.tagline[lang]}
+                    </p>
+                    <p className="font-sans text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 text-justify">
+                      {p.description[lang]}
                     </p>
 
-                    <p className="font-sans text-sm text-zinc-300 leading-relaxed mb-6 text-justify">
-                      {projectsData[0].description[lang]}
-                    </p>
-
-                    {/* Key Technical Highlights */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 font-mono text-xs">
-                      <div className="p-3 rounded bg-[#090a0c] border border-white/[0.06]">
-                        <span className="text-zinc-400 block text-[10px]">CORE ARCHITECTURE</span>
-                        <span className="text-zinc-200">FastAPI + FAISS Vector Index</span>
-                      </div>
-                      <div className="p-3 rounded bg-[#090a0c] border border-white/[0.06]">
-                        <span className="text-zinc-400 block text-[10px]">VALIDATED METRIC</span>
-                        <span className="text-sky-400">Sub-800ms Semantic Query Latency</span>
-                      </div>
-                    </div>
-
-                    {/* Tech Stack Pills */}
-                    <div className="flex flex-wrap gap-1.5 mb-6">
-                      {projectsData[0].tech.map((t) => (
-                        <span key={t} className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-zinc-300">
+                    {/* Tech Pills */}
+                    <div className="flex flex-wrap gap-1.5">
+                      {p.tech.slice(0, 5).map((t) => (
+                        <span
+                          key={t}
+                          className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-mono"
+                        >
                           {t}
                         </span>
                       ))}
                     </div>
                   </div>
+                </div>
 
-                  {/* Actions Bar */}
-                  <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-white/[0.07]">
+                {/* Action Footer */}
+                <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+                  <button
+                    onClick={() => setActiveProjectModal(p)}
+                    className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold transition-colors flex items-center gap-1.5"
+                  >
+                    <span>{lang === "id" ? "Detail Proyek" : "Project Details"}</span>
+                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+
+                  {p.docs.map((doc) => (
                     <button
-                      onClick={() => setActiveProjectModal(projectsData[0])}
-                      className="px-4 py-2 rounded bg-white text-[#090a0c] hover:bg-zinc-200 font-mono text-xs font-semibold tracking-wide transition-all flex items-center gap-1.5"
+                      key={doc.url}
+                      onClick={() => setActiveDocPreview({ projectTitle: p.title[lang], doc })}
+                      className="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-xs font-medium transition-colors flex items-center gap-1.5"
                     >
-                      <span>{lang === "id" ? "Lihat Detail Proyek" : "View Project Details"}</span>
-                      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                      <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                       </svg>
+                      <span>{doc.label[lang]}</span>
                     </button>
-                    {projectsData[0].docs.map((doc) => (
-                      <button
-                        key={doc.url}
-                        onClick={() => setActiveDocPreview({ projectTitle: projectsData[0].title[lang], doc })}
-                        className="px-3.5 py-2 rounded bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.12] text-zinc-200 hover:text-white font-mono text-xs transition-colors flex items-center gap-1.5"
-                      >
-                        <svg className="w-3.5 h-3.5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                        <span>{doc.label[lang]}</span>
-                      </button>
-                    ))}
-                  </div>
+                  ))}
                 </div>
-
-                {/* Right Column: Project Screenshot & Architectural Inspector */}
-                <div className="lg:col-span-5 p-6 sm:p-8 bg-[#090a0c] flex flex-col justify-between">
-                  <div>
-                    {/* Real Project Visual Preview */}
-                    <div
-                      onClick={() => setActiveImageLightbox({
-                        src: projectsData[0].image,
-                        title: projectsData[0].title[lang],
-                        caption: projectsData[0].imageCaption[lang]
-                      })}
-                      className="group relative aspect-video w-full rounded overflow-hidden border border-white/[0.1] bg-[#0c0e12] mb-5 cursor-pointer"
-                    >
-                      <img
-                        src={projectsData[0].image}
-                        alt={projectsData[0].imageCaption[lang]}
-                        className="w-full h-full object-contain bg-white p-1.5 transition-transform duration-300 group-hover:scale-[1.02]"
-                      />
-                      <div className="absolute inset-x-0 bottom-0 px-3 py-1.5 bg-[#090a0c]/85 backdrop-blur-sm border-t border-white/[0.08] flex items-center justify-between text-[10px] font-mono text-zinc-300">
-                        <span className="truncate">{projectsData[0].imageCaption[lang]}</span>
-                        <span className="text-sky-400 flex-shrink-0 ml-2">{lang === "id" ? "Perbesar ↗" : "Zoom ↗"}</span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/[0.08]">
-                      <span className="font-mono text-xs text-zinc-400 uppercase tracking-wider">
-                        // ARCHITECTURE INSPECTOR
-                      </span>
-                      <div className="flex items-center gap-1 p-0.5 rounded bg-white/[0.04] border border-white/[0.08] font-mono">
-                        <button
-                          onClick={() => setActiveTabHealthAuth("flow")}
-                          className={`px-2 py-0.5 rounded text-[10px] ${activeTabHealthAuth === "flow" ? "bg-white/[0.12] text-white" : "text-zinc-400 hover:text-white"}`}
-                        >
-                          Pipeline
-                        </button>
-                        <button
-                          onClick={() => setActiveTabHealthAuth("security")}
-                          className={`px-2 py-0.5 rounded text-[10px] ${activeTabHealthAuth === "security" ? "bg-white/[0.12] text-white" : "text-zinc-400 hover:text-white"}`}
-                        >
-                          Guardrails
-                        </button>
-                        <button
-                          onClick={() => setActiveTabHealthAuth("stack")}
-                          className={`px-2 py-0.5 rounded text-[10px] ${activeTabHealthAuth === "stack" ? "bg-white/[0.12] text-white" : "text-zinc-400 hover:text-white"}`}
-                        >
-                          Stack
-                        </button>
-                      </div>
-                    </div>
-
-                    {activeTabHealthAuth === "flow" && (
-                      <div className="space-y-2.5 font-mono text-xs">
-                        <div className="p-2.5 rounded bg-[#0c0e12] border border-white/[0.06]">
-                          <span className="text-sky-400 text-[10px] block">STAGE 01 // INGESTION</span>
-                          <p className="text-zinc-300 text-[11px] leading-snug">Certified ER SOPs &amp; Medical PDFs &rarr; HuggingFace Vector Embeddings</p>
-                        </div>
-                        <div className="p-2.5 rounded bg-[#0c0e12] border border-white/[0.06]">
-                          <span className="text-sky-400 text-[10px] block">STAGE 02 // VECTORSTORE</span>
-                          <p className="text-zinc-300 text-[11px] leading-snug">FAISS In-Memory Index &rarr; Top-K similarity chunking &lt;800ms</p>
-                        </div>
-                        <div className="p-2.5 rounded bg-[#0c0e12] border border-white/[0.06]">
-                          <span className="text-sky-400 text-[10px] block">STAGE 03 // CLIENT INTERACTION</span>
-                          <p className="text-zinc-300 text-[11px] leading-snug">Next.js 16 Client App Router &harr; FastAPI Microservice</p>
-                        </div>
-                      </div>
-                    )}
-
-                    {activeTabHealthAuth === "security" && (
-                      <div className="space-y-2.5 font-mono text-xs">
-                        <div className="p-2.5 rounded bg-[#0c0e12] border border-white/[0.06]">
-                          <span className="text-sky-400 text-[10px] block">GUARDRAIL 01 // PROMPT GROUNDING</span>
-                          <p className="text-zinc-300 text-[11px] leading-snug">Restricted retrieval window mitigating medical hallucinations</p>
-                        </div>
-                        <div className="p-2.5 rounded bg-[#0c0e12] border border-white/[0.06]">
-                          <span className="text-sky-400 text-[10px] block">GUARDRAIL 02 // ROLE-BASED ACCESS</span>
-                          <p className="text-zinc-300 text-[11px] leading-snug">Supabase auth separating clinical chat from admin telemetry</p>
-                        </div>
-                      </div>
-                    )}
-
-                    {activeTabHealthAuth === "stack" && (
-                      <div className="space-y-2 font-mono text-xs">
-                        <div className="flex justify-between py-1 border-b border-white/[0.05] gap-2">
-                          <span className="text-zinc-400">Frontend</span>
-                          <span className="text-zinc-200 text-right">Next.js 16, React 19, Tailwind</span>
-                        </div>
-                        <div className="flex justify-between py-1 border-b border-white/[0.05] gap-2">
-                          <span className="text-zinc-400">Microservice</span>
-                          <span className="text-zinc-200 text-right">Python FastAPI</span>
-                        </div>
-                        <div className="flex justify-between py-1 border-b border-white/[0.05] gap-2">
-                          <span className="text-zinc-400">Vector Index</span>
-                          <span className="text-zinc-200 text-right">FAISS &amp; LangChain</span>
-                        </div>
-                        <div className="flex justify-between py-1 border-b border-white/[0.05] gap-2">
-                          <span className="text-zinc-400">ML Pipeline</span>
-                          <span className="text-zinc-200 text-right">Random Forest (Burnout &amp; Surge)</span>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="pt-4 mt-6 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-zinc-400">
-                    <span>STATUS: VALIDATED PROTOTYPE</span>
-                    <span className="text-sky-400 font-semibold">TECHNOSCAPE 2025</span>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          )}
-
-          {/* =====================================================================
-              FEATURE 02: KATUP (BREAKOUT SPREAD)
-             ===================================================================== */}
-          {(activeCategory === "all" || activeCategory === "software_systems") && (
-            <div className="mb-14 sm:mb-16 rounded border border-white/[0.1] bg-[#0c0e12] overflow-hidden">
-              <div className="grid grid-cols-1 lg:grid-cols-12">
-                
-                {/* Left Column: Simulation Screenshot & Telemetry */}
-                <div className="lg:col-span-5 p-6 sm:p-8 bg-[#090a0c] border-b lg:border-b-0 lg:border-r border-white/[0.08] flex flex-col justify-between">
-                  <div>
-                    {/* Real Simulation UI Screenshot */}
-                    <div
-                      onClick={() => setActiveImageLightbox({
-                        src: projectsData[1].image,
-                        title: projectsData[1].title[lang],
-                        caption: projectsData[1].imageCaption[lang]
-                      })}
-                      className="group relative aspect-video w-full rounded overflow-hidden border border-white/[0.1] bg-[#0c0e12] mb-5 cursor-pointer"
-                    >
-                      <img
-                        src={projectsData[1].image}
-                        alt={projectsData[1].imageCaption[lang]}
-                        className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
-                      />
-                      <div className="absolute inset-x-0 bottom-0 px-3 py-1.5 bg-[#090a0c]/85 backdrop-blur-sm border-t border-white/[0.08] flex items-center justify-between text-[10px] font-mono text-zinc-300">
-                        <span className="truncate">{projectsData[1].imageCaption[lang]}</span>
-                        <span className="text-sky-400 flex-shrink-0 ml-2">{lang === "id" ? "Perbesar ↗" : "Zoom ↗"}</span>
-                      </div>
-                    </div>
-
-                    <span className="font-mono text-xs text-zinc-400 uppercase tracking-wider block mb-3">
-                      // SIMULATION TOPOLOGY & ACTUATION
-                    </span>
-
-                    <div className="p-4 rounded bg-[#0c0e12] border border-white/[0.06] font-mono text-xs space-y-3 mb-4">
-                      <div>
-                        <span className="text-[10px] text-sky-400 block uppercase">CORRIDOR NETWORK</span>
-                        <p className="text-zinc-200 text-xs font-semibold">Urban Multi-Intersection Network</p>
-                        <p className="text-[11px] text-zinc-400 mt-1">Virtual induction loops observing lane queue depths in 1-second intervals</p>
-                      </div>
-                      <div className="pt-3 border-t border-white/[0.06]">
-                        <span className="text-[10px] text-sky-400 block uppercase">MEASURED DELAY OUTCOME</span>
-                        <p className="text-white text-base font-bold">-28% Transit Delay</p>
-                        <p className="text-[11px] text-zinc-400 mt-0.5">Statistically evaluated against fixed-time signal baseline</p>
-                      </div>
-                      <div className="pt-3 border-t border-white/[0.06]">
-                        <span className="text-[10px] text-sky-400 block uppercase">SOCKET CONTROLLER</span>
-                        <p className="text-zinc-200 text-[11px]">Python TraCI dynamic green interval actuation daemon</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="text-[11px] font-mono text-zinc-400 pt-3 border-t border-white/[0.06] flex items-center justify-between">
-                    <span>SIMULATOR: ECLIPSE SUMO</span>
-                    <span className="text-sky-400 font-semibold">UI SYSTEMS '26</span>
-                  </div>
-                </div>
-
-                {/* Right Column: Narrative, Problem Statement & Dossier Trigger */}
-                <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 mb-3">
-                      <span className="px-2.5 py-0.5 rounded bg-sky-500/10 border border-sky-500/30 font-mono text-[11px] text-sky-300 font-medium">
-                        {projectsData[1].badge[lang]}
-                      </span>
-                      <span className="font-mono text-xs text-zinc-400">• Traffic Simulation &amp; TraCI</span>
-                    </div>
-
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-2 tracking-tight">
-                      {projectsData[1].title[lang]}
-                    </h3>
-
-                    <p className="font-sans text-xs sm:text-sm text-zinc-400 italic mb-4">
-                      {projectsData[1].tagline[lang]}
-                    </p>
-
-                    <p className="font-sans text-sm text-zinc-300 leading-relaxed mb-6 text-justify">
-                      {projectsData[1].description[lang]}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5 mb-6">
-                      {projectsData[1].tech.map((t) => (
-                        <span key={t} className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-zinc-300">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-white/[0.07]">
-                    <button
-                      onClick={() => setActiveProjectModal(projectsData[1])}
-                      className="px-4 py-2 rounded bg-white text-[#090a0c] hover:bg-zinc-200 font-mono text-xs font-semibold tracking-wide transition-all flex items-center gap-1.5"
-                    >
-                      <span>{lang === "id" ? "Lihat Detail Proyek" : "View Project Details"}</span>
-                      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </button>
-                    {projectsData[1].docs.map((doc) => (
-                      <button
-                        key={doc.url}
-                        onClick={() => setActiveDocPreview({ projectTitle: projectsData[1].title[lang], doc })}
-                        className="px-3.5 py-2 rounded bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.12] text-zinc-200 hover:text-white font-mono text-xs transition-colors flex items-center gap-1.5"
-                      >
-                        <svg className="w-3.5 h-3.5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                        </svg>
-                        <span>{doc.label[lang]}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          )}
-
-          {/* =====================================================================
-              ENGINEERING PROJECT INDEX (FILTER-AWARE, PROJECTS 03 - 06)
-             ===================================================================== */}
-          {indexedProjects.length > 0 && (
-            <div>
-              <div className="flex items-center justify-between pb-3 mb-6 border-b border-white/[0.08]">
-                <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs uppercase tracking-wider text-sky-400 font-semibold">
-                    // {lang === "id" ? "DAFTAR PROYEK LAINNYA" : "MORE PROJECTS"}
-                  </span>
-                  <span className="font-mono text-xs text-zinc-400">
-                    ({indexedProjects.length} {lang === "id" ? "proyek" : "entries"})
-                  </span>
-                </div>
-                <span className="font-mono text-[11px] text-zinc-400 hidden sm:inline-block">
-                  {lang === "id" ? "Klik baris untuk melihat detail proyek" : "Click row to expand project details"}
-                </span>
-              </div>
-
-              <div className="border border-white/[0.08] divide-y divide-white/[0.06] rounded bg-[#0b0d11]">
-                {indexedProjects.map((p, idx) => {
-                  const isExpanded = expandedIndexProject === p.id;
-                  return (
-                    <div key={p.id} className="transition-colors hover:bg-white/[0.015]">
-                      
-                      {/* Index Row Summary Bar */}
-                      <div
-                        onClick={() => setExpandedIndexProject(isExpanded ? null : p.id)}
-                        className="p-4 sm:p-6 cursor-pointer flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 select-none"
-                      >
-                        <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                          <span className="font-mono text-xs text-sky-400/90 font-bold w-6 flex-shrink-0">
-                            0{idx + 3}.
-                          </span>
-                          <div className="w-20 sm:w-28 aspect-video rounded overflow-hidden border border-white/[0.1] bg-[#0c0e12] flex-shrink-0">
-                            <img
-                              src={p.image}
-                              alt={p.title[lang]}
-                              className="w-full h-full object-cover"
-                            />
-                          </div>
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-2 mb-1">
-                              <h4 className="font-display text-base sm:text-lg font-bold text-white hover:text-sky-300 transition-colors">
-                                {p.title[lang]}
-                              </h4>
-                              <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] font-mono text-[10px] text-zinc-400">
-                                {p.badge[lang]}
-                              </span>
-                            </div>
-                            <p className="font-sans text-xs text-zinc-400 italic">
-                              {p.tagline[lang]}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-3 self-end md:self-auto font-mono text-xs flex-shrink-0">
-                          <span className="text-zinc-400 hidden lg:inline-block">
-                            {p.tech.slice(0, 3).join(" • ")}
-                          </span>
-                          <div className="w-6 h-6 rounded bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-zinc-300">
-                            {isExpanded ? "−" : "+"}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Expandable Technical Details Drawer */}
-                      {isExpanded && (
-                        <div className="px-4 pb-6 pt-2 sm:px-6 border-t border-white/[0.05] bg-[#08090c]">
-                          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                            
-                            <div className="lg:col-span-8 space-y-4">
-                              {/* Real Project Visual Showcase */}
-                              <div
-                                onClick={() => setActiveImageLightbox({
-                                  src: p.image,
-                                  title: p.title[lang],
-                                  caption: p.imageCaption[lang]
-                                })}
-                                className="group relative aspect-video w-full rounded overflow-hidden border border-white/[0.1] bg-[#0c0e12] cursor-pointer"
-                              >
-                                <img
-                                  src={p.image}
-                                  alt={p.imageCaption[lang]}
-                                  className="w-full h-full object-contain bg-[#0c0e12] transition-transform duration-300 group-hover:scale-[1.01]"
-                                />
-                                <div className="absolute inset-x-0 bottom-0 px-3 py-1.5 bg-[#090a0c]/85 backdrop-blur-sm border-t border-white/[0.08] flex items-center justify-between text-[10px] font-mono text-zinc-300">
-                                  <span className="truncate">{p.imageCaption[lang]}</span>
-                                  <span className="text-sky-400 flex-shrink-0 ml-2">{lang === "id" ? "Klik untuk perbesar ↗" : "Click to zoom ↗"}</span>
-                                </div>
-                              </div>
-
-                              <div>
-                                <span className="font-mono text-[10px] uppercase tracking-wider text-sky-400 block mb-1">
-                                  {lang === "id" ? "TENTANG PROYEK" : "PROJECT OVERVIEW"}
-                                </span>
-                                <p className="font-sans text-xs text-zinc-300 leading-relaxed text-justify">
-                                  {p.description[lang]}
-                                </p>
-                              </div>
-
-                              <div className="p-3.5 rounded bg-[#0d0f14] border border-white/[0.06] font-mono text-xs">
-                                <span className="text-[10px] text-zinc-400 uppercase block mb-1">
-                                  {lang === "id" ? "CARA KERJA & ARSITEKTUR" : "SYSTEM ARCHITECTURE"}
-                                </span>
-                                <p className="text-zinc-300 text-[11px] leading-relaxed text-justify">
-                                  {p.documentation[lang].architecture}
-                                </p>
-                              </div>
-
-                              <div className="p-3 rounded bg-white/[0.02] border border-white/[0.05] font-mono text-xs">
-                                <span className="text-[10px] text-sky-400 uppercase block mb-1">
-                                  {lang === "id" ? "PERAN & KONTRIBUSI SAYA" : "MY CONTRIBUTION"}
-                                </span>
-                                <p className="text-zinc-300 text-[11px] leading-relaxed text-justify">
-                                  {p.documentation[lang].contribution}
-                                </p>
-                              </div>
-                            </div>
-
-                            <div className="lg:col-span-4 space-y-4 font-mono text-xs">
-                              <div>
-                                <span className="text-[10px] text-zinc-400 uppercase block mb-1.5">TECH STACK</span>
-                                <div className="flex flex-wrap gap-1">
-                                  {p.tech.map((t) => (
-                                    <span key={t} className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.07] text-[10px] text-zinc-300">
-                                      {t}
-                                    </span>
-                                  ))}
-                                </div>
-                              </div>
-
-                              {p.documentation[lang].metrics && (
-                                <div className="p-2.5 rounded bg-sky-500/[0.06] border border-sky-500/20">
-                                  <span className="text-[9px] text-sky-400 uppercase block font-semibold">HASIL & PENCAPAIAN</span>
-                                  <span className="text-zinc-200 text-[11px]">{p.documentation[lang].metrics}</span>
-                                </div>
-                              )}
-
-                              <div className="pt-2 space-y-2">
-                                <button
-                                  onClick={() => setActiveProjectModal(p)}
-                                  className="w-full py-2 rounded bg-white text-[#090a0c] hover:bg-zinc-200 font-mono text-xs font-semibold tracking-wide transition-colors flex items-center justify-center gap-1.5"
-                                >
-                                  <span>{lang === "id" ? "Lihat Detail Proyek" : "View Project Details"}</span>
-                                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
-                                  </svg>
-                                </button>
-                                {p.docs.map((doc) => (
-                                  <button
-                                    key={doc.url}
-                                    onClick={() => setActiveDocPreview({ projectTitle: p.title[lang], doc })}
-                                    className="w-full py-2 px-3 rounded bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.1] font-mono text-xs text-zinc-200 hover:text-white transition-colors flex items-center justify-center gap-1.5"
-                                  >
-                                    <svg className="w-3.5 h-3.5 text-sky-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                    </svg>
-                                    <span className="truncate">{doc.label[lang]}</span>
-                                  </button>
-                                ))}
-
-
-                              </div>
-                            </div>
-
-                          </div>
-                        </div>
-                      )}
-
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+              </article>
+            ))}
+          </div>
 
         </section>
 
         {/* =========================================================================
-            SECTION 04: ARCHITECTURAL CAPABILITIES MATRIX (SKILLS)
+            SECTION 04: SKILLS & TOOLS (SIMPLE 3-COLUMN GRID)
            ========================================================================= */}
-        <section id="capabilities" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-b border-white/[0.07]">
-          
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
-            <div>
-              <span className="font-mono text-xs uppercase tracking-widest text-sky-400/90 block mb-2">
-                03 // {lang === "id" ? "SKILL & TEKNOLOGI" : "TECHNICAL SKILLS"}
-              </span>
-              <h2 className="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">
-                {lang === "id" ? "Teknologi yang Biasa Dipakai" : "Technical Toolchain"}
-              </h2>
-            </div>
-            <p className="font-mono text-xs text-zinc-400 max-w-sm text-justify">
+        <section id="capabilities" className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 border-b border-slate-200/80">
+          <div className="mb-10">
+            <span className="font-mono text-xs uppercase tracking-widest text-blue-600 font-semibold block mb-2">
+              {lang === "id" ? "Keahlian & Teknologi" : "Technical Skills"}
+            </span>
+            <h2 className="font-display text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-2">
+              {lang === "id" ? "Teknologi yang Biasa Dipakai" : "Tools & Technologies"}
+            </h2>
+            <p className="font-sans text-sm text-slate-600 max-w-xl text-justify">
               {lang === "id"
-                ? "Mulai dari bahasa pemrograman dasar sampai framework web modern dan pengolahan big data."
-                : "Structured hierarchically from silicon-level hardware logic up to distributed web infrastructure."}
+                ? "Kumpulan bahasa pemrograman, framework, dan tools yang saya gunakan di proyek kuliah maupun hackathon."
+                : "Languages, frameworks, and tools I actively use across engineering coursework and hackathon builds."}
             </p>
           </div>
 
-          {/* Unified Engineering Matrix (Hierarchical Spec Rows) */}
-          <div className="border border-white/[0.08] divide-y divide-white/[0.06] rounded bg-[#0b0d11]">
-            
-            {/* Layer 01: Programming Languages */}
-            <div className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-baseline">
-              <div className="md:col-span-3">
-                <span className="font-mono text-[10px] text-sky-400 font-bold block">CATEGORY 01</span>
-                <h3 className="font-display text-sm font-bold text-white">Programming Languages</h3>
-                <span className="font-mono text-[11px] text-zinc-400">Core Foundations</span>
-              </div>
-              <div className="md:col-span-9">
-                <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2 font-mono text-xs">
-                  {["C (Pointers, Memory Management)", "Java 17 (OOP, Concurrency)", "Python 3.x", "TypeScript 5.x", "JavaScript (ESNext)", "SQL (PostgreSQL)"].map((s) => (
-                    <span key={s} className="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07] text-zinc-200 text-[11px] sm:text-xs">
-                      {s}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {skillGroups.map((grp) => (
+              <div key={grp.title.en} className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                  <h3 className="font-display text-base font-bold text-slate-900 mb-1.5">
+                    {grp.title[lang]}
+                  </h3>
+                  <p className="font-sans text-xs text-slate-600 leading-relaxed mb-4 text-justify">
+                    {grp.desc[lang]}
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {grp.items.map((item) => (
+                    <span
+                      key={item}
+                      className="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-[11px]"
+                    >
+                      {item}
                     </span>
                   ))}
                 </div>
-                <p className="font-sans text-xs text-zinc-400 text-justify">
-                  {lang === "id"
-                    ? "Terbiasa mengelola memori manual di C, konsep OOP di Java, scripting pengolahan data di Python, dan pengembangan web dengan TypeScript."
-                    : "Rigorous command of low-level manual memory allocation (C), robust object-oriented architecture (Java), data scripting (Python), and type-safe systems (TypeScript)."}
-                </p>
               </div>
-            </div>
-
-            {/* Layer 02: Frontend & Backend Development */}
-            <div className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-baseline">
-              <div className="md:col-span-3">
-                <span className="font-mono text-[10px] text-sky-400 font-bold block">CATEGORY 02</span>
-                <h3 className="font-display text-sm font-bold text-white">Frontend &amp; Backend</h3>
-                <span className="font-mono text-[11px] text-zinc-400">Web &amp; Microservices</span>
-              </div>
-              <div className="md:col-span-9">
-                <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2 font-mono text-xs">
-                  {["Next.js 16 (App Router)", "React 19", "Python FastAPI", "Node.js (Express 5)", "Spring Boot REST API", "Tailwind CSS"].map((s) => (
-                    <span key={s} className="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07] text-zinc-200 text-[11px] sm:text-xs">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-                <p className="font-sans text-xs text-zinc-400 text-justify">
-                  {lang === "id"
-                    ? "Membangun aplikasi web fullstack dengan Next.js 16 dan React, API layanan cepat dengan FastAPI maupun Express, serta backend Spring Boot."
-                    : "Fullstack Next.js 16 monorepos, high-throughput asynchronous FastAPI microservices, Express 5 REST APIs, and Spring Boot cloud services."}
-                </p>
-              </div>
-            </div>
-
-            {/* Layer 03: Databases & Data Engineering */}
-            <div className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-baseline">
-              <div className="md:col-span-3">
-                <span className="font-mono text-[10px] text-sky-400 font-bold block">CATEGORY 03</span>
-                <h3 className="font-display text-sm font-bold text-white">Databases &amp; Big Data</h3>
-                <span className="font-mono text-[11px] text-zinc-400">Storage &amp; Analytics</span>
-              </div>
-              <div className="md:col-span-9">
-                <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2 font-mono text-xs">
-                  {["PostgreSQL (Neon Serverless)", "Prisma ORM v7", "Redis (TTL Cache)", "Apache Hadoop 3.3.6", "HDFS & MapReduce", "Supabase"].map((s) => (
-                    <span key={s} className="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07] text-zinc-200 text-[11px] sm:text-xs">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-                <p className="font-sans text-xs text-zinc-400 text-justify">
-                  {lang === "id"
-                    ? "Merancang struktur tabel database relasional 3NF di PostgreSQL & Prisma ORM, hingga pemrosesan data terdistribusi di Hadoop MapReduce."
-                    : "Relational 3NF database normalization, serverless connection pooling, Prisma schema migrations, and distributed Hadoop HDFS analytical computation."}
-                </p>
-              </div>
-            </div>
-
-            {/* Layer 04: AI & Intelligent Systems */}
-            <div className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-baseline">
-              <div className="md:col-span-3">
-                <span className="font-mono text-[10px] text-sky-400 font-bold block">CATEGORY 04</span>
-                <h3 className="font-display text-sm font-bold text-white">AI &amp; Simulation</h3>
-                <span className="font-mono text-[11px] text-zinc-400">Microscopic &amp; RAG</span>
-              </div>
-              <div className="md:col-span-9">
-                <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2 font-mono text-xs">
-                  {["Eclipse SUMO", "Python TraCI", "FAISS Vector Index", "Scikit-Learn & Pandas", "CRISP-DM & RFE", "Prompt Grounding (RAG)"].map((s) => (
-                    <span key={s} className="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07] text-zinc-200 text-[11px] sm:text-xs">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-                <p className="font-sans text-xs text-zinc-400 text-justify">
-                  {lang === "id"
-                    ? "Mengembangkan simulasi pengaturan lalu lintas adaptif berbasis SUMO & TraCI, serta asisten pencarian dokumen RAG berbasis FAISS."
-                    : "Multi-agent dynamic traffic signal actuation via real-time loop feedback in SUMO, and strict context-grounded FAISS RAG retrieval pipelines."}
-                </p>
-              </div>
-            </div>
-
-            {/* Layer 05: Networking & Cybersecurity */}
-            <div className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-baseline">
-              <div className="md:col-span-3">
-                <span className="font-mono text-[10px] text-sky-400 font-bold block">CATEGORY 05</span>
-                <h3 className="font-display text-sm font-bold text-white">Networking &amp; Security</h3>
-                <span className="font-mono text-[11px] text-zinc-400">Hardening &amp; Defense</span>
-              </div>
-              <div className="md:col-span-9">
-                <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2 font-mono text-xs">
-                  {["TCP/IP Sockets", "Wireshark Packet Analysis", "Network Topologies", "Helmet Security Headers", "Express Rate Limiting", "Session & JWT Security"].map((s) => (
-                    <span key={s} className="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07] text-zinc-200 text-[11px] sm:text-xs">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-                <p className="font-sans text-xs text-zinc-400 text-justify">
-                  {lang === "id"
-                    ? "Pemrograman soket TCP/IP real-time, analisis paket jaringan dengan Wireshark, serta penerapan rate limiting dan manajemen sesi web yang aman."
-                    : "Real-time TCP/IP socket programming, network protocol packet analysis via Wireshark, DoS mitigation via IP rate limiters, and secure web session management."}
-                </p>
-              </div>
-            </div>
-
-            {/* Layer 06: Development Tools & Infrastructure */}
-            <div className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-baseline">
-              <div className="md:col-span-3">
-                <span className="font-mono text-[10px] text-sky-400 font-bold block">CATEGORY 06</span>
-                <h3 className="font-display text-sm font-bold text-white">Tools &amp; Infrastructure</h3>
-                <span className="font-mono text-[11px] text-zinc-400">DevOps &amp; Toolchain</span>
-              </div>
-              <div className="md:col-span-9">
-                <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2 font-mono text-xs">
-                  {["Git Version Control", "Docker", "Gradle", "Linux / WSL", "Postman", "Vite"].map((s) => (
-                    <span key={s} className="px-2.5 py-1 rounded bg-white/[0.03] border border-white/[0.07] text-zinc-200 text-[11px] sm:text-xs">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-                <p className="font-sans text-xs text-zinc-400 text-justify">
-                  {lang === "id"
-                    ? "Kolaborasi kode dengan Git, manajemen build di Gradle, container Docker, lingkungan Linux/WSL, serta pengujian API dengan Postman."
-                    : "Collaborative Git workflows, Gradle build automation, Docker containerization, Linux terminal environments, and REST API testing."}
-                </p>
-              </div>
-            </div>
-
+            ))}
           </div>
-
         </section>
 
         {/* =========================================================================
-            SECTION 05: ACADEMIC & ORGANIZATIONAL RECORD (NO NPM DISPLAYED)
+            SECTION 05: EDUCATION & ORGANIZATIONAL EXPERIENCE
            ========================================================================= */}
-        <section id="experience" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-b border-white/[0.07]">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+        <section id="experience" className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 border-b border-slate-200/80">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             
             <div className="lg:col-span-4">
-              <span className="font-mono text-xs uppercase tracking-widest text-sky-400/90 block mb-2">
-                04 // {lang === "id" ? "PENGALAMAN & PENDIDIKAN" : "EDUCATION & EXPERIENCE"}
+              <span className="font-mono text-xs uppercase tracking-widest text-blue-600 font-semibold block mb-2">
+                {lang === "id" ? "Pengalaman & Pendidikan" : "Education & Experience"}
               </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                {lang === "id" ? "Pendidikan & Organisasi" : "Track Record"}
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+                {lang === "id" ? "Pendidikan & Organisasi" : "Academic & Leadership"}
               </h2>
             </div>
 
-            {/* Continuous Vertical Timeline Stream */}
-            <div className="lg:col-span-8 relative pl-6 sm:pl-8 border-l border-white/[0.12] space-y-10">
+            <div className="lg:col-span-8 space-y-5">
               
-              {/* Milestone 01: Universitas Indonesia */}
-              <div className="relative">
-                <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-sky-400 ring-4 ring-[#090a0c]"></div>
-
+              {/* Milestone 01: UI */}
+              <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5 font-mono text-xs">
-                  <span className="text-sky-400 font-semibold tracking-wider">2024 — SEKARANG</span>
-                  <span className="text-zinc-400 text-[11px]">DEPOK, INDONESIA</span>
+                  <span className="text-blue-600 font-bold">2024 — {lang === "id" ? "SEKARANG" : "PRESENT"}</span>
+                  <span className="text-slate-500">DEPOK, INDONESIA</span>
                 </div>
-                
-                <h3 className="font-display text-lg sm:text-xl font-bold text-white mb-1">
+                <h3 className="font-display text-lg font-bold text-slate-900 mb-1">
                   S1 Teknik Komputer — Universitas Indonesia
                 </h3>
-                
-                <p className="font-mono text-xs text-zinc-400 mb-3">
-                  Fakultas Teknik, Departemen Teknik Elektro (DTE FTUI) • IPK Kumulatif: <strong className="text-sky-400 font-semibold">3.60 / 4.00</strong>
+                <p className="font-mono text-xs text-slate-500 mb-3">
+                  Fakultas Teknik, Departemen Teknik Elektro (DTE FTUI) • IPK Kumulatif: <strong className="text-blue-600">3.60 / 4.00</strong>
                 </p>
-                
-                <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-4 text-justify">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-justify">
                   {lang === "id"
                     ? "Mempelajari dasar-dasar sistem komputer secara menyeluruh, mulai dari Pemrograman Berorientasi Objek (Java), Struktur Data & Algoritma, Arsitektur Komputer (MIPS), Bahasa C, Basis Data (PostgreSQL), Big Data (Hadoop), hingga Keamanan Jaringan."
-                    : "Pursuing rigorous coursework across Computer Systems Engineering: Object-Oriented Programming (Java), Data Structures & Algorithms, Computer Architecture & Organization (MIPS), Structured Systems Programming (C), Relational Database Systems (PostgreSQL), Big Data Analytics (Hadoop HDFS), and Network Security."}
+                    : "Pursuing coursework across Computer Systems Engineering: Object-Oriented Programming (Java), Data Structures & Algorithms, Computer Architecture (MIPS), C Programming, Relational Databases (PostgreSQL), Big Data (Hadoop), and Network Security."}
                 </p>
-
-                <div className="flex flex-wrap gap-2 font-mono text-[11px]">
-                  <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.06] text-zinc-300">GPA: 3.60 / 4.00</span>
-                  <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.06] text-zinc-300">DTE FTUI Kampus Depok</span>
-                </div>
               </div>
 
-              {/* Milestone 02: IME FTUI */}
-              <div className="relative">
-                <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-zinc-600 ring-4 ring-[#090a0c]"></div>
-
+              {/* Milestone 02: IME FTUI (Bendahara Bidang RETRO) */}
+              <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5 font-mono text-xs">
-                  <span className="text-zinc-300 tracking-wider">2025</span>
-                  <span className="text-zinc-400 text-[11px]">DTE FTUI</span>
+                  <span className="text-slate-600 font-semibold">2025</span>
+                  <span className="text-slate-500">DTE FTUI</span>
                 </div>
-
-                <h3 className="font-display text-lg font-bold text-white mb-1">
+                <h3 className="font-display text-lg font-bold text-slate-900 mb-0.5">
                   Ikatan Mahasiswa Elektro (IME FTUI)
                 </h3>
-
-                <p className="font-sans text-xs font-semibold text-sky-400 mb-3">
+                <p className="font-sans text-xs font-semibold text-blue-600 mb-3">
                   {lang === "id" ? "Bendahara Bidang RETRO (Rohani Islam Elektro)" : "Treasurer of RETRO Division (Rohani Islam Elektro)"}
                 </p>
-
-                <ul className="text-xs sm:text-sm text-zinc-300 space-y-2 list-disc list-inside text-justify">
+                <ul className="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside text-justify">
                   {lang === "id" ? (
                     <>
                       <li>Mengelola pencatatan keuangan, arus kas, serta pemasukan dan pengeluaran dana untuk program kerja Bidang RETRO IME FTUI.</li>
-                      <li>Menyusun rencana anggaran biaya untuk kegiatan kerohanian, kajian rutin, serta program sosial mahasiswa di Departemen Teknik Elektro UI.</li>
+                      <li>Menyusun rencana anggaran biaya untuk kegiatan kerohanian, kajian rutin, serta program sosial mahasiswa Departemen Teknik Elektro UI.</li>
                       <li>Membuat laporan keuangan Bidang RETRO secara rapi dan transparan agar setiap penggunaan dana mudah dipertanggungjawabkan.</li>
                     </>
                   ) : (
@@ -1715,23 +1137,18 @@ export default function PortfolioPage() {
               </div>
 
               {/* Milestone 03: PSB FTUI */}
-              <div className="relative">
-                <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-zinc-600 ring-4 ring-[#090a0c]"></div>
-
+              <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5 font-mono text-xs">
-                  <span className="text-zinc-300 tracking-wider">FEBRUARI 2025</span>
-                  <span className="text-zinc-400 text-[11px]">FTUI</span>
+                  <span className="text-slate-600 font-semibold">FEBRUARI 2025</span>
+                  <span className="text-slate-500">FTUI</span>
                 </div>
-
-                <h3 className="font-display text-lg font-bold text-white mb-1">
+                <h3 className="font-display text-lg font-bold text-slate-900 mb-0.5">
                   Pelepasan Sarjana Baru (PSB FTUI)
                 </h3>
-
-                <p className="font-sans text-xs font-semibold text-sky-400 mb-3">
+                <p className="font-sans text-xs font-semibold text-blue-600 mb-3">
                   {lang === "id" ? "Divisi K3 (Keselamatan & Keamanan)" : "Safety & Security Division (K3)"}
                 </p>
-
-                <ul className="text-xs sm:text-sm text-zinc-300 space-y-2 list-disc list-inside text-justify">
+                <ul className="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside text-justify">
                   {lang === "id" ? (
                     <>
                       <li>Menyiapkan jalur evakuasi dan prosedur keamanan lokasi acara Pelepasan Sarjana Baru FTUI.</li>
@@ -1749,40 +1166,33 @@ export default function PortfolioPage() {
               </div>
 
             </div>
-
           </div>
-
         </section>
 
         {/* =========================================================================
-            SECTION 06: CONTACT & COMMUNICATION CHANNELS
+            SECTION 06: CONTACT (WARM & BRIGHT CALLOUT)
            ========================================================================= */}
-        <section id="contact" className="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-24">
-          
-          <div className="rounded border border-white/[0.1] bg-[#0c0e12] p-6 sm:p-14">
-            
+        <section id="contact" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+          <div className="rounded-3xl border border-blue-200/80 bg-gradient-to-br from-white via-white to-blue-50/70 p-6 sm:p-12 shadow-sm">
             <div className="max-w-2xl">
-              <span className="font-mono text-xs uppercase tracking-widest text-sky-400/90 block mb-3">
-                05 // {lang === "id" ? "KONTAK" : "GET IN TOUCH"}
+              <span className="font-mono text-xs uppercase tracking-widest text-blue-600 font-semibold block mb-2">
+                {lang === "id" ? "Kontak" : "Get in Touch"}
               </span>
-              
-              <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-4 leading-tight">
+              <h2 className="font-display text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-4">
                 {lang === "id"
                   ? "Terbuka untuk Diskusi & Peluang Kerja Sama"
-                  : "Let's Build Resilient, Scalable Software"}
+                  : "Let's Connect and Collaborate"}
               </h2>
-
-              <p className="font-sans text-sm sm:text-base text-zinc-300 mb-8 leading-relaxed text-justify">
+              <p className="font-sans text-sm sm:text-base text-slate-600 mb-7 leading-relaxed text-justify">
                 {lang === "id"
                   ? "Saat ini saya terbuka untuk peluang magang di bidang Software Engineering maupun Data Engineering, kolaborasi proyek, atau sekadar ngobrol santai seputar teknologi."
-                  : "I am actively seeking software engineering, data, and security internship opportunities. Whether exploring potential engineering collaboration or discussing systems architectures, my inbox is open."}
+                  : "I am currently open to software engineering and data engineering internship opportunities, project collaborations, or technical discussions."}
               </p>
 
-              {/* Action Buttons: Email Direct + Copy Email */}
               <div className="flex flex-wrap items-center gap-3 mb-6">
                 <a
                   href={SOCIAL_LINKS.email}
-                  className="px-5 sm:px-6 py-3 rounded bg-white text-[#090a0c] hover:bg-zinc-200 font-mono text-xs font-bold tracking-wide transition-colors flex items-center gap-2 shadow-lg"
+                  className="px-5 sm:px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs font-bold transition-colors flex items-center gap-2 shadow-sm"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -1792,105 +1202,97 @@ export default function PortfolioPage() {
 
                 <button
                   onClick={handleCopyEmail}
-                  className="px-4 py-3 rounded bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] text-xs font-mono text-zinc-200 transition-colors"
+                  className="px-4 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700 font-medium transition-colors"
                 >
                   {copiedEmail ? (lang === "id" ? "Tersalin ke Clipboard!" : "Copied!") : (lang === "id" ? "Salin Email" : "Copy Email")}
                 </button>
               </div>
 
-              {/* Privacy Notice for Credentials & CV */}
-              <div className="p-3.5 rounded bg-white/[0.02] border border-white/[0.07] mb-8 font-mono text-xs text-zinc-400">
-                <span className="text-sky-400 font-semibold block mb-1">
-                  // {lang === "id" ? "PERMINTAAN CV & TRANSKRIP" : "OFFICIAL CV & CREDENTIAL ACCESS"}
+              {/* Privacy Notice for CV */}
+              <div className="p-4 rounded-xl bg-white border border-slate-200 mb-7 font-mono text-xs text-slate-600">
+                <span className="text-blue-600 font-bold block mb-1">
+                  {lang === "id" ? "PERMINTAAN CV & TRANSKRIP" : "OFFICIAL CV & CREDENTIAL ACCESS"}
                 </span>
                 <span className="leading-relaxed">
                   {lang === "id"
                     ? "Untuk keperluan rekrutmen atau magang, CV lengkap dan transkrip akademik bisa langsung diminta lewat email di atas."
-                    : "Official Curriculum Vitae (CV), private project records, and academic transcripts are provided upon direct email request for internship and professional recruitment inquiries."}
+                    : "Official Curriculum Vitae (CV) and academic transcripts are provided upon direct email request for recruitment inquiries."}
                 </span>
               </div>
 
-              {/* Direct Channels List (Exact 'Instagram' clean label) */}
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-6 border-t border-white/[0.08] text-xs font-mono text-zinc-400">
-
+              <div className="flex flex-wrap items-center gap-4 pt-5 border-t border-slate-200 text-xs font-mono text-slate-600">
                 <a
                   href={SOCIAL_LINKS.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-sky-300 transition-colors flex items-center gap-1.5"
+                  className="hover:text-blue-600 font-medium transition-colors"
                 >
-                  <span>LinkedIn</span>
+                  LinkedIn
                 </a>
-                <span className="text-zinc-700 hidden sm:inline">•</span>
+                <span className="text-slate-300">•</span>
                 <a
                   href={SOCIAL_LINKS.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-sky-300 transition-colors flex items-center gap-1.5"
+                  className="hover:text-blue-600 font-medium transition-colors"
                 >
-                  <span>Instagram</span>
+                  Instagram
                 </a>
-                <span className="text-zinc-700 hidden sm:inline">•</span>
+                <span className="text-slate-300">•</span>
                 <a
                   href={`tel:${SOCIAL_LINKS.phone}`}
-                  className="hover:text-sky-300 transition-colors flex items-center gap-1.5"
+                  className="hover:text-blue-600 font-medium transition-colors"
                 >
-                  <span>{SOCIAL_LINKS.phone}</span>
+                  {SOCIAL_LINKS.phone}
                 </a>
               </div>
-
             </div>
-
           </div>
-
         </section>
 
       </main>
 
       {/* =========================================================================
-          COLOPHON / FOOTER
+          FOOTER
          ========================================================================= */}
-      <footer className="border-t border-white/[0.08] bg-[#07080a] py-8 text-xs font-mono text-zinc-400">
+      <footer className="border-t border-slate-200 bg-white py-8 text-xs font-mono text-slate-500">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          
           <div className="flex items-center gap-2">
-            <span className="text-white font-semibold">Muhamad Rifqi Fadil Itsnain</span>
+            <span className="text-slate-900 font-semibold">Muhamad Rifqi Fadil Itsnain</span>
             <span>•</span>
             <span>Teknik Komputer Universitas Indonesia</span>
           </div>
-
-          <div className="text-zinc-400 text-[11px]">
-            Designed with Editorial Precision • Next.js 16 • Tailwind CSS
+          <div className="text-[11px]">
+            Built with React • Next.js • Tailwind CSS
           </div>
-
         </div>
       </footer>
 
       {/* =========================================================================
-          INTERACTIVE ARCHITECTURAL DOSSIER MODAL
+          PROJECT DETAILS MODAL
          ========================================================================= */}
       {activeProjectModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/50 backdrop-blur-sm"
           onClick={() => setActiveProjectModal(null)}
         >
           <div
-            className="w-full max-w-2xl max-h-[88vh] flex flex-col bg-[#0e1014] border border-white/[0.12] rounded shadow-2xl relative my-auto"
+            className="w-full max-w-2xl max-h-[88vh] flex flex-col bg-white border border-slate-200 rounded-2xl shadow-2xl relative my-auto overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Header */}
-            <div className="flex-shrink-0 p-5 sm:p-6 pb-4 border-b border-white/[0.08] flex items-start justify-between gap-4">
+            {/* Header */}
+            <div className="flex-shrink-0 p-5 sm:p-6 pb-4 border-b border-slate-200 flex items-start justify-between gap-4 bg-slate-50/60">
               <div>
-                <span className="font-mono text-[10px] text-sky-400 uppercase tracking-widest block mb-1">
-                  // {lang === "id" ? "DETAIL PROYEK" : "PROJECT DETAILS"}
+                <span className="font-mono text-[10px] text-blue-600 font-bold uppercase tracking-widest block mb-1">
+                  {lang === "id" ? "DETAIL PROYEK" : "PROJECT DETAILS"}
                 </span>
-                <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] font-mono text-[11px] text-zinc-300">
+                <span className="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 font-mono text-[11px] text-slate-600">
                   {activeProjectModal.badge[lang]}
                 </span>
               </div>
               <button
                 onClick={() => setActiveProjectModal(null)}
-                className="w-8 h-8 rounded bg-white/[0.05] hover:bg-white/[0.12] border border-white/[0.08] text-zinc-400 hover:text-white flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-sky-400"
+                className="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center transition-colors"
                 aria-label="Tutup modal"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1899,48 +1301,41 @@ export default function PortfolioPage() {
               </button>
             </div>
 
-            {/* Modal Scrollable Body */}
-            <div className="overflow-y-auto p-5 sm:p-6 space-y-6">
-              
-              {/* Project Title & Stack */}
+            {/* Body */}
+            <div className="overflow-y-auto p-5 sm:p-6 space-y-5">
               <div>
-                <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-2 leading-snug">
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900 mb-2 leading-snug">
                   {activeProjectModal.title[lang]}
                 </h3>
-                <p className="text-xs font-mono text-zinc-400 mb-3">
-                  {activeProjectModal.tech.join(" • ")}
-                </p>
-                <div className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 mb-4">
-                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-                  <span>{lang === "id" ? "Ringkasan Arsitektur & Kontribusi Proyek" : "Verified Engineering Architecture & Dossier"}</span>
+                <div className="flex flex-wrap gap-1.5 mb-4">
+                  {activeProjectModal.tech.map((t) => (
+                    <span key={t} className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-mono">
+                      {t}
+                    </span>
+                  ))}
                 </div>
 
-                {/* Attached Documentation Files */}
+                {/* Documentation Files */}
                 {activeProjectModal.docs.length > 0 && (
-                  <div className="p-3.5 rounded bg-[#090a0c] border border-white/[0.08] space-y-2">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-sky-400 block">
-                      {lang === "id" ? "Dokumen Proyek Tersedia:" : "Available Project Documentation:"}
+                  <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700 block">
+                      {lang === "id" ? "Dokumen Proyek Tersedia:" : "Project Documentation:"}
                     </span>
                     <div className="flex flex-wrap gap-2">
                       {activeProjectModal.docs.map((doc) => (
                         <div key={doc.url} className="flex flex-wrap items-center gap-1.5">
                           <button
                             onClick={() => setActiveDocPreview({ projectTitle: activeProjectModal.title[lang], doc })}
-                            className="px-3 py-1.5 rounded bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-200 font-mono text-xs transition-colors flex items-center gap-1.5"
+                            className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs transition-colors flex items-center gap-1.5 shadow-sm"
                           >
-                            <svg className="w-3.5 h-3.5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                            </svg>
                             <span>{doc.label[lang]}</span>
-                            <span className="text-[10px] text-sky-300/80">({doc.meta[lang]})</span>
+                            <span className="text-[10px] text-blue-100">({doc.meta[lang]})</span>
                           </button>
                           <a
                             href={doc.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-2.5 py-1.5 rounded bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.1] text-zinc-300 hover:text-white font-mono text-[11px] transition-colors flex items-center gap-1"
-                            title={lang === "id" ? "Buka di tab baru / Unduh PDF" : "Open in new tab / Download PDF"}
+                            className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-mono text-[11px] transition-colors flex items-center gap-1"
                           >
                             <span>{lang === "id" ? "Unduh" : "Open"}</span>
                             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1954,128 +1349,112 @@ export default function PortfolioPage() {
                 )}
               </div>
 
-              {/* Project Screenshot inside Modal */}
+              {/* Project Image */}
               <div
                 onClick={() => setActiveImageLightbox({
                   src: activeProjectModal.image,
                   title: activeProjectModal.title[lang],
                   caption: activeProjectModal.imageCaption[lang]
                 })}
-                className="group relative aspect-video w-full rounded overflow-hidden border border-white/[0.1] bg-[#090a0c] cursor-pointer"
+                className="group relative aspect-video w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50 cursor-pointer"
               >
                 <img
                   src={activeProjectModal.image}
                   alt={activeProjectModal.imageCaption[lang]}
                   className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.01]"
                 />
-                <div className="absolute inset-x-0 bottom-0 px-3 py-1.5 bg-[#090a0c]/85 backdrop-blur-sm border-t border-white/[0.08] flex items-center justify-between text-[10px] font-mono text-zinc-300">
+                <div className="absolute inset-x-0 bottom-0 px-3 py-1.5 bg-white/90 backdrop-blur-sm border-t border-slate-200 flex items-center justify-between text-[10px] font-mono text-slate-600">
                   <span className="truncate">{activeProjectModal.imageCaption[lang]}</span>
-                  <span className="text-sky-400 flex-shrink-0 ml-2">{lang === "id" ? "Perbesar ↗" : "Zoom ↗"}</span>
+                  <span className="text-blue-600 font-semibold flex-shrink-0 ml-2">{lang === "id" ? "Perbesar ↗" : "Zoom ↗"}</span>
                 </div>
               </div>
 
-              {/* Architecture Overview */}
               <div>
-                <h4 className="text-xs font-mono uppercase tracking-wider text-sky-400 mb-2 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 bg-sky-400"></span>
-                  <span>{lang === "id" ? "Cara Kerja & Arsitektur:" : "Technical Architecture & System Design:"}</span>
+                <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 mb-2">
+                  {lang === "id" ? "Cara Kerja & Arsitektur" : "System Architecture"}
                 </h4>
-                <p className="text-xs text-zinc-300 leading-relaxed p-4 rounded bg-[#090a0c] border border-white/[0.06] font-mono text-justify">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed p-4 rounded-xl bg-slate-50 border border-slate-200 text-justify">
                   {activeProjectModal.documentation[lang].architecture}
                 </p>
               </div>
 
-              {/* Verified Contribution */}
               <div>
-                <h4 className="text-xs font-mono uppercase tracking-wider text-sky-400 mb-2 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 bg-sky-400"></span>
-                  <span>{lang === "id" ? "Peran & Kontribusi Saya:" : "Rifqi's Verified Contribution:"}</span>
+                <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 mb-2">
+                  {lang === "id" ? "Peran & Kontribusi Saya" : "My Contribution"}
                 </h4>
-                <p className="text-xs text-zinc-200 leading-relaxed p-4 rounded bg-white/[0.02] border border-white/[0.08] font-sans text-justify">
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed p-4 rounded-xl bg-blue-50/40 border border-blue-100 text-justify">
                   {activeProjectModal.documentation[lang].contribution}
                 </p>
               </div>
 
-              {/* Key Challenges */}
               <div>
-                <h4 className="text-xs font-mono uppercase tracking-wider text-sky-400 mb-2 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 bg-sky-400"></span>
-                  <span>{lang === "id" ? "Tantangan & Solusi:" : "Key Technical Challenges Solved:"}</span>
+                <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 mb-2">
+                  {lang === "id" ? "Tantangan & Solusi" : "Challenges & Solutions"}
                 </h4>
-                <ul className="text-xs text-zinc-300 space-y-2 list-disc list-inside font-sans text-justify">
+                <ul className="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside text-justify">
                   {activeProjectModal.documentation[lang].keyChallenges.map((c, i) => (
                     <li key={i} className="leading-relaxed">{c}</li>
                   ))}
                 </ul>
               </div>
 
-              {/* Deliverables */}
               <div>
-                <h4 className="text-xs font-mono uppercase tracking-wider text-sky-400 mb-2 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 bg-sky-400"></span>
-                  <span>{lang === "id" ? "Hasil yang Dibuat:" : "Deliverables & Artifacts:"}</span>
+                <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 mb-2">
+                  {lang === "id" ? "Hasil yang Dibuat" : "Deliverables"}
                 </h4>
-                <ul className="text-xs text-zinc-300 space-y-2 list-disc list-inside font-sans text-justify">
+                <ul className="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside text-justify">
                   {activeProjectModal.documentation[lang].deliverables.map((d, i) => (
                     <li key={i} className="leading-relaxed">{d}</li>
                   ))}
                 </ul>
               </div>
 
-              {/* Metrics */}
               {activeProjectModal.documentation[lang].metrics && (
-                <div className="p-3.5 rounded bg-[#090a0c] border border-sky-500/30 text-xs text-zinc-300 font-mono">
-                  <strong className="text-sky-400">{lang === "id" ? "Pencapaian: " : "Benchmark: "}</strong>
+                <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-slate-700 font-mono">
+                  <strong className="text-blue-700">{lang === "id" ? "Pencapaian: " : "Highlight: "}</strong>
                   {activeProjectModal.documentation[lang].metrics}
                 </div>
               )}
-
             </div>
 
-            {/* Modal Footer */}
-            <div className="flex-shrink-0 p-4 sm:p-5 border-t border-white/[0.08] flex items-center justify-between bg-[#0a0c0f]">
-              <div className="text-xs font-mono text-zinc-400 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-                <span>{lang === "id" ? "Terverifikasi dari Dokumen Proyek" : "Official Architecture Dossier"}</span>
-              </div>
-
+            <div className="flex-shrink-0 p-4 sm:p-5 border-t border-slate-200 flex items-center justify-between bg-slate-50/60">
+              <span className="text-xs font-mono text-slate-500">
+                {lang === "id" ? "Terverifikasi dari Dokumen Proyek" : "Verified Project Documentation"}
+              </span>
               <button
                 onClick={() => setActiveProjectModal(null)}
-                className="px-5 py-2 rounded bg-white text-[#090a0c] hover:bg-zinc-200 font-mono font-semibold text-xs transition-colors"
+                className="px-5 py-2 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-mono font-semibold text-xs transition-colors"
               >
                 {lang === "id" ? "Tutup" : "Close"}
               </button>
             </div>
-
           </div>
         </div>
       )}
 
-
       {/* =========================================================================
-          EMBEDDED PDF DOCUMENTATION VIEWER MODAL
+          EMBEDDED PDF VIEWER MODAL
          ========================================================================= */}
       {activeDocPreview && (
         <div
-          className="fixed inset-0 z-[60] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
           onClick={() => setActiveDocPreview(null)}
         >
           <div
-            className="w-full max-w-5xl h-[90vh] flex flex-col bg-[#0e1014] border border-white/[0.14] rounded shadow-2xl overflow-hidden"
+            className="w-full max-w-5xl h-[90vh] flex flex-col bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Header */}
-            <div className="flex-shrink-0 px-4 sm:px-6 py-3.5 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3 bg-[#0a0c0f]">
+            <div className="flex-shrink-0 px-4 sm:px-6 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
               <div className="min-w-0">
                 <div className="flex items-center gap-2 mb-0.5">
-                  <span className="font-mono text-[10px] text-sky-400 uppercase tracking-widest">
-                    // {lang === "id" ? "DOKUMENTASI PROYEK" : "PROJECT DOCUMENTATION"}
+                  <span className="font-mono text-[10px] font-bold text-blue-600 uppercase tracking-widest">
+                    {lang === "id" ? "DOKUMENTASI PROYEK" : "PROJECT DOCUMENTATION"}
                   </span>
-                  <span className="px-2 py-0.5 rounded bg-white/[0.05] border border-white/[0.08] font-mono text-[10px] text-zinc-300">
+                  <span className="px-2 py-0.5 rounded-md bg-white border border-slate-200 font-mono text-[10px] text-slate-600">
                     {activeDocPreview.doc.meta[lang]}
                   </span>
                 </div>
-                <h3 className="font-display text-sm sm:text-base font-bold text-white truncate max-w-[65vw]">
+                <h3 className="font-display text-sm sm:text-base font-bold text-slate-900 truncate max-w-[65vw]">
                   {activeDocPreview.projectTitle} — {activeDocPreview.doc.label[lang]}
                 </h3>
               </div>
@@ -2085,7 +1464,7 @@ export default function PortfolioPage() {
                   href={activeDocPreview.doc.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded bg-white text-[#090a0c] hover:bg-zinc-200 font-mono text-xs font-semibold transition-colors flex items-center gap-1.5"
+                  className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-mono text-xs font-semibold transition-colors flex items-center gap-1.5"
                 >
                   <span>{lang === "id" ? "Buka Tab Baru / Unduh" : "Open / Download PDF"}</span>
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -2094,7 +1473,7 @@ export default function PortfolioPage() {
                 </a>
                 <button
                   onClick={() => setActiveDocPreview(null)}
-                  className="w-8 h-8 rounded bg-white/[0.05] hover:bg-white/[0.12] border border-white/[0.08] text-zinc-400 hover:text-white flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-sky-400"
+                  className="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center transition-colors"
                   aria-label="Tutup dokumen"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -2104,8 +1483,7 @@ export default function PortfolioPage() {
               </div>
             </div>
 
-            {/* Embedded PDF Frame */}
-            <div className="flex-1 bg-[#14161c] relative">
+            <div className="flex-1 bg-slate-100 relative">
               <iframe
                 src={`${activeDocPreview.doc.url}#view=FitH`}
                 title={activeDocPreview.doc.label[lang]}
@@ -2113,16 +1491,15 @@ export default function PortfolioPage() {
               />
             </div>
 
-            {/* Mobile Friendly Fallback Notice */}
-            <div className="flex-shrink-0 px-4 py-2 border-t border-white/[0.08] bg-[#0a0c0f] flex items-center justify-between text-[11px] font-mono text-zinc-400">
+            <div className="flex-shrink-0 px-4 py-2 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-[11px] font-mono text-slate-500">
               <span>
                 {lang === "id"
-                  ? "Jika tampilan PDF tidak muncul di browser HP, klik 'Buka Tab Baru / Unduh' di kanan atas."
-                  : "If PDF preview doesn't render on mobile browsers, click 'Open / Download PDF' above."}
+                  ? "Jika preview PDF tidak muncul di browser HP, klik 'Buka Tab Baru / Unduh' di kanan atas."
+                  : "If PDF preview doesn't render on mobile, click 'Open / Download PDF' above."}
               </span>
               <button
                 onClick={() => setActiveDocPreview(null)}
-                className="text-zinc-300 hover:text-white underline ml-3 flex-shrink-0"
+                className="text-slate-700 hover:text-slate-900 font-semibold underline ml-3 flex-shrink-0"
               >
                 {lang === "id" ? "Tutup" : "Close"}
               </button>
@@ -2131,31 +1508,30 @@ export default function PortfolioPage() {
         </div>
       )}
 
-
       {/* =========================================================================
-          FULL-SIZE PROJECT IMAGE LIGHTBOX MODAL
+          FULL-SIZE IMAGE LIGHTBOX MODAL
          ========================================================================= */}
       {activeImageLightbox && (
         <div
-          className="fixed inset-0 z-[70] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[70] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
           onClick={() => setActiveImageLightbox(null)}
         >
           <div
-            className="w-full max-w-5xl bg-[#0e1014] border border-white/[0.15] rounded shadow-2xl overflow-hidden"
+            className="w-full max-w-5xl bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-4 sm:px-6 py-3 border-b border-white/[0.08] flex items-center justify-between gap-4 bg-[#0a0c0f]">
+            <div className="px-4 sm:px-6 py-3 border-b border-slate-200 flex items-center justify-between gap-4 bg-slate-50">
               <div className="min-w-0">
-                <span className="font-mono text-[10px] text-sky-400 uppercase tracking-widest block">
-                  // {lang === "id" ? "PRATINJAU VISUAL PROYEK" : "PROJECT VISUAL PREVIEW"}
+                <span className="font-mono text-[10px] font-bold text-blue-600 uppercase tracking-widest block">
+                  {lang === "id" ? "PRATINJAU VISUAL PROYEK" : "PROJECT VISUAL PREVIEW"}
                 </span>
-                <h3 className="font-display text-sm sm:text-base font-bold text-white truncate">
+                <h3 className="font-display text-sm sm:text-base font-bold text-slate-900 truncate">
                   {activeImageLightbox.title}
                 </h3>
               </div>
               <button
                 onClick={() => setActiveImageLightbox(null)}
-                className="w-8 h-8 rounded bg-white/[0.05] hover:bg-white/[0.12] border border-white/[0.08] text-zinc-400 hover:text-white flex items-center justify-center transition-colors flex-shrink-0"
+                className="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center transition-colors flex-shrink-0"
                 aria-label="Tutup gambar"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -2163,18 +1539,18 @@ export default function PortfolioPage() {
                 </svg>
               </button>
             </div>
-            <div className="p-3 sm:p-5 bg-[#090a0c] flex items-center justify-center max-h-[75vh]">
+            <div className="p-3 sm:p-5 bg-slate-100 flex items-center justify-center max-h-[75vh]">
               <img
                 src={activeImageLightbox.src}
                 alt={activeImageLightbox.caption}
-                className="max-h-[70vh] w-auto object-contain rounded"
+                className="max-h-[70vh] w-auto object-contain rounded-lg shadow-sm"
               />
             </div>
-            <div className="px-4 sm:px-6 py-2.5 border-t border-white/[0.08] bg-[#0a0c0f] text-xs font-mono text-zinc-400 flex items-center justify-between gap-4">
+            <div className="px-4 sm:px-6 py-2.5 border-t border-slate-200 bg-slate-50 text-xs font-mono text-slate-600 flex items-center justify-between gap-4">
               <span className="truncate">{activeImageLightbox.caption}</span>
               <button
                 onClick={() => setActiveImageLightbox(null)}
-                className="text-zinc-200 hover:text-white underline flex-shrink-0"
+                className="text-slate-800 hover:text-blue-600 font-semibold underline flex-shrink-0"
               >
                 {lang === "id" ? "Tutup" : "Close"}
               </button>

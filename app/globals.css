@@ -11,8 +11,8 @@
   }
 
   body {
-    background-color: #090a0c;
-    color: #e4e4e7;
+    background-color: #f8fafc;
+    color: #0f172a;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     overflow-x: hidden;
   }
@@ -27,12 +27,12 @@
   }
 }
 
-/* Subtle Architectural Grid (Fine Editorial Hairline) */
+/* Subtle Architectural Grid (Light Editorial Hairline) */
 .bg-editorial-grid {
-  background-size: 64px 64px;
+  background-size: 56px 56px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
 }
 
 .mask-radial-vignette {
@@ -40,52 +40,30 @@
   -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 10%, black 40%, transparent 95%);
 }
 
-/* Editorial Surface Cards */
+/* Light Clean Surface Cards */
 .surface-card {
-  background: #0f1115;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 12px -2px rgba(15, 23, 42, 0.05);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .surface-card:hover {
-  border-color: rgba(255, 255, 255, 0.16);
-  background: #13151b;
-}
-
-.surface-elevated {
-  background: #14171d;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-}
-
-/* Restrained Signal Glow for live indicators */
-@keyframes signalPulse {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.92);
-  }
-}
-
-.animate-signal {
-  animation: signalPulse 3s ease-in-out infinite;
+  border-color: #bfdbfe;
+  box-shadow: 0 12px 28px -6px rgba(37, 99, 235, 0.1);
 }
 
 /* Sleek Minimal Scrollbar */
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #090a0c;
+  background: #f1f5f9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #20232a;
-  border-radius: 2px;
+  background: #cbd5e1;
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #38bdf8;
+  background: #2563eb;
 }
