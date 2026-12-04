@@ -556,13 +556,22 @@ export default function PortfolioPage() {
       <header className="fixed top-0 left-0 right-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           
-          {/* Brand Monogram */}
+          {/* Custom Brand Monogram Logo */}
           <a
             href="#hero"
             className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
           >
-            <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-mono text-xs font-bold shadow-sm group-hover:bg-blue-700 transition-colors flex-shrink-0">
-              RF
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-sky-500 flex items-center justify-center shadow-sm group-hover:from-blue-700 group-hover:to-sky-600 transition-all flex-shrink-0">
+              <svg viewBox="0 0 40 40" className="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="8.5" y="9" width="4.4" height="22" rx="2.2" fill="#bae6fd" />
+                <path
+                  d="M17.5 11.2H22.2C25.8 11.2 28.2 13.4 28.2 16.6C28.2 19.7 25.8 21.8 22.2 21.8H17.8L27.8 28.8"
+                  stroke="white"
+                  strokeWidth="4.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </div>
             <div className="flex flex-col min-w-0">
               <span className="font-display text-sm font-bold tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors truncate">
