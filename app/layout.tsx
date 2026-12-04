@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Muhamad Rifqi Fadil Itsnain — Computer Engineering & Software Systems",
+  title: "Muhamad Rifqi Fadil Itsnain - Computer Engineering & Software Systems",
   description: "Personal engineering portfolio of Muhamad Rifqi Fadil Itsnain, Computer Engineering undergraduate at Universitas Indonesia. Specializing in Software Engineering, Data Pipelines, and Systems Architecture.",
   keywords: [
     "Muhamad Rifqi Fadil Itsnain",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Muhamad Rifqi Fadil Itsnain" }],
   openGraph: {
-    title: "Muhamad Rifqi Fadil Itsnain — Computer Engineering Portfolio",
+    title: "Muhamad Rifqi Fadil Itsnain - Computer Engineering Portfolio",
     description: "Engineering scalable software systems, data pipelines, and network architecture. Universitas Indonesia.",
     url: "https://portofolio-beta-two-39.vercel.app",
     siteName: "Muhamad Rifqi Fadil Itsnain Portfolio",
