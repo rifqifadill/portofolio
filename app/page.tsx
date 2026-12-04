@@ -54,8 +54,8 @@ const projectsData: Project[] = [
   {
     id: "healthauth",
     title: {
-      id: "HealthAuth – Asisten Medis AI & Pemetaan Risiko Kesehatan",
-      en: "HealthAuth – Smart Healthcare Financing & Clinical Triage Support System"
+      id: "HealthAuth: Asisten Medis AI & Pemetaan Risiko Kesehatan",
+      en: "HealthAuth: Smart Healthcare Financing & Clinical Triage Support System"
     },
     category: "ai_data",
     badge: { id: "Finalis Hackathon TechnoScape 2025", en: "Finalist TechnoScape Hackathon 2025" },
@@ -116,8 +116,8 @@ const projectsData: Project[] = [
   {
     id: "katup",
     title: {
-      id: "KATUP – Simulasi Multi-Agen untuk Mengurai Kemacetan Kota",
-      en: "KATUP – Multi-Agent Urban Traffic Bottleneck & Queue Dissipation Simulator"
+      id: "KATUP: Simulasi Multi-Agen untuk Mengurai Kemacetan Kota",
+      en: "KATUP: Multi-Agent Urban Traffic Bottleneck & Queue Dissipation Simulator"
     },
     category: "software_systems",
     badge: { id: "Proyek Rekayasa Perangkat Lunak UI (2026)", en: "UI Systems Engineering Project (2026)" },
@@ -183,8 +183,8 @@ const projectsData: Project[] = [
     {
     id: "survival-game",
     title: {
-      id: "Is There Anyone? – Game 2D Survival Horror",
-      en: "Is There Anyone? – 2D Top-Down Survival Horror Exploration Game"
+      id: "Is There Anyone?: Game 2D Survival Horror",
+      en: "Is There Anyone?: 2D Top-Down Survival Horror Exploration Game"
     },
     category: "software_systems",
     badge: { id: "Proyek Akhir PBO FTUI (Kelompok 4)", en: "OOP Final Project FTUI (Group 4)" },
@@ -245,8 +245,8 @@ const projectsData: Project[] = [
   {
     id: "lapak-ui",
     title: {
-      id: "Lapak UI – Marketplace & Forum Mahasiswa UI",
-      en: "Lapak UI – Campus Marketplace & Student Community Platform"
+      id: "Lapak UI: Marketplace & Forum Mahasiswa UI",
+      en: "Lapak UI: Campus Marketplace & Student Community Platform"
     },
     category: "software_systems",
     badge: { id: "Proyek Sistem Basis Data FTUI (Kelompok 12)", en: "Database Systems Project FTUI (Group 12)" },
@@ -307,8 +307,8 @@ const projectsData: Project[] = [
   {
     id: "dad-pricing",
     title: {
-      id: "Prediksi Harga Komputer – Pipeline Machine Learning Regresi (100K Data)",
-      en: "Automated Computer Price Prediction – Regression ML Pipeline (100K Dataset)"
+      id: "Prediksi Harga Komputer: Pipeline Machine Learning Regresi (100K Data)",
+      en: "Automated Computer Price Prediction: Regression ML Pipeline (100K Dataset)"
     },
     category: "ai_data",
     badge: { id: "Proyek Dasar Analitik Data UI (Kelompok 8)", en: "Data Analytics Project UI (Group 8)" },
@@ -369,8 +369,8 @@ const projectsData: Project[] = [
   {
     id: "big-data",
     title: {
-      id: "Hadoop MapReduce – Pengolahan Data & Log Server Skala Besar",
-      en: "Hadoop MapReduce – Distributed Big Data Analytics Pipeline"
+      id: "Hadoop MapReduce: Pengolahan Data & Log Server Skala Besar",
+      en: "Hadoop MapReduce: Distributed Big Data Analytics Pipeline"
     },
     category: "ai_data",
     badge: { id: "Praktikum Pemrosesan Data Terdistribusi FTUI", en: "Distributed Data Processing FTUI" },
@@ -733,8 +733,8 @@ export default function PortfolioPage() {
               {/* Bio Paragraph (Justified & Natural) */}
               <p className="font-sans text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed max-w-2xl mb-6 text-justify">
                 {lang === "id"
-                  ? "Mahasiswa Teknik Komputer UI yang fokus di bidang Software Engineering, Sistem Simulasi, Pengolahan Data, dan aplikasi berbasis AI. Punya dasar yang kuat soal cara kerja hardware dan arsitektur komputer, tapi sekarang lebih banyak mendalami perancangan logika sistem dan pengembangan software."
-                  : "Computer Engineering undergraduate at Universitas Indonesia focusing on Software Engineering, Simulation Systems, Data Processing, and AI-driven Applications. Grounded with a solid hardware architecture background while dedicating primary focus to software systems."}
+                  ? "Mahasiswa Teknik Komputer Universitas Indonesia yang tertarik di bidang Software Engineering, pengembangan web, sistem simulasi, dan pengolahan data berbasis AI. Berawal dari mempelajari cara kerja perangkat keras, kini saya lebih fokus pada perancangan logika sistem dan pengembangan perangkat lunak."
+                  : "Computer Engineering student at Universitas Indonesia focused on Software Engineering, web development, simulation systems, and AI-driven data applications. Starting from hardware fundamentals, I now concentrate on designing practical software systems."}
               </p>
 
               {/* Simple Focus Tags */}
@@ -855,8 +855,8 @@ export default function PortfolioPage() {
               </span>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight leading-snug">
                 {lang === "id"
-                  ? "Memahami Hardware untuk Membangun Software yang Andal"
-                  : "Hardware-Aware Foundations for Modern Software"}
+                  ? "Menggabungkan Pemahaman Hardware dan Pengembangan Software"
+                  : "Connecting Hardware Fundamentals with Modern Software"}
               </h2>
             </div>
 
@@ -864,13 +864,13 @@ export default function PortfolioPage() {
               <div className="space-y-4 font-sans text-sm sm:text-base text-slate-600 leading-relaxed">
                 <p className="text-justify">
                   {lang === "id"
-                    ? "Kuliah di S1 Teknik Komputer Universitas Indonesia melatih saya memahami komputer dari level paling dasar—mulai dari cara kerja prosesor, alur memori, sampai eksekusi instruksi. Bekal ini bikin saya terbiasa merancang software yang cepat, hemat memori, dan rapi."
-                    : "Studying Computer Engineering at Universitas Indonesia helps me understand computing from the ground up—from processor execution to memory hierarchies. This foundation guides me in building fast, clean, and reliable software."}
+                    ? "Selama berkuliah di Teknik Komputer Universitas Indonesia, saya belajar memahami cara kerja komputer dari level dasar, mulai dari prosesor, alur memori, hingga eksekusi program. Pemahaman ini membantu saya merancang software yang lebih cepat, hemat memori, dan tertata rapi."
+                    : "Studying Computer Engineering at Universitas Indonesia helped me understand computing from the ground up, from processor behavior and memory flow to program execution. That foundation helps me build cleaner, faster software."}
                 </p>
                 <p className="text-justify">
                   {lang === "id"
-                    ? "Saat ini saya banyak mengerjakan proyek Web Fullstack & Microservices (TypeScript, Next.js 16, Python FastAPI), Simulasi Lalu Lintas (Eclipse SUMO & TraCI), pengolahan Big Data & ML (Hadoop MapReduce, Scikit-Learn), serta aplikasi desktop berbasis Java (LibGDX & Spring Boot)."
-                    : "My current focus spans Fullstack Web & Microservices (TypeScript, Next.js 16, Python FastAPI), Traffic Simulation (Eclipse SUMO & TraCI), Big Data & Machine Learning (Hadoop MapReduce, Scikit-Learn), and Java systems (LibGDX & Spring Boot)."}
+                    ? "Saat ini saya banyak mengerjakan proyek pengembangan web memakai Next.js, TypeScript, dan FastAPI, simulasi lalu lintas dengan Eclipse SUMO dan TraCI, pengolahan big data serta machine learning di Hadoop dan Scikit-Learn, hingga aplikasi berbasis Java memakai LibGDX dan Spring Boot."
+                    : "Right now I work on fullstack web apps with Next.js, TypeScript, and FastAPI, traffic simulation with Eclipse SUMO and TraCI, big data and ML workflows with Hadoop and Scikit-Learn, and Java desktop systems with LibGDX and Spring Boot."}
                 </p>
               </div>
 
@@ -879,20 +879,20 @@ export default function PortfolioPage() {
                   {
                     title: lang === "id" ? "Kode Efisien" : "Efficient Code",
                     text: lang === "id"
-                      ? "Memperhatikan alokasi memori dan performa sistem saat menulis program di C, Java, maupun Web."
-                      : "Writing clean, memory-conscious code across C, Java, and modern web applications."
+                      ? "Memperhatikan manajemen memori dan performa program saat menulis kode di C, Java, maupun aplikasi web."
+                      : "Keeping memory usage and performance in mind when building apps in C, Java, and web stacks."
                   },
                   {
                     title: lang === "id" ? "Simulasi Terukur" : "Measurable Simulation",
                     text: lang === "id"
-                      ? "Menguji solusi kemacetan lalu lintas lewat simulasi real-time supaya hasilnya jelas terukur."
-                      : "Validating queue control logic directly via real-time simulations against clear baselines."
+                      ? "Menguji cara mengurai kemacetan langsung lewat simulasi lalu lintas supaya hasilnya jelas terlihat."
+                      : "Testing congestion control logic through real-time traffic simulations with clear before-and-after baselines."
                   },
                   {
-                    title: lang === "id" ? "Berbasis Data & Aman" : "Data & Reliability",
+                    title: lang === "id" ? "Data & Keamanan" : "Data & Security",
                     text: lang === "id"
-                      ? "Memastikan alur database rapi, login aman, dan model AI selalu berpatokan pada sumber resmi."
-                      : "Designing clean relational schemas, secure sessions, and grounded AI retrieval flows."
+                      ? "Merancang struktur database yang rapi, login yang aman, dan jawaban AI yang tetap mengacu pada dokumen resmi."
+                      : "Building clean database schemas, secure logins, and AI assistants grounded in verified documents."
                   }
                 ].map((card) => (
                   <div key={card.title} className="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
@@ -1100,11 +1100,11 @@ export default function PortfolioPage() {
               {/* Milestone 01: UI */}
               <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5 font-mono text-xs">
-                  <span className="text-blue-600 font-bold">2024 — {lang === "id" ? "SEKARANG" : "PRESENT"}</span>
+                  <span className="text-blue-600 font-bold">2024 - {lang === "id" ? "SEKARANG" : "PRESENT"}</span>
                   <span className="text-slate-500">DEPOK, INDONESIA</span>
                 </div>
                 <h3 className="font-display text-lg font-bold text-slate-900 mb-1">
-                  S1 Teknik Komputer — Universitas Indonesia
+                  S1 Teknik Komputer - Universitas Indonesia
                 </h3>
                 <p className="font-mono text-xs text-slate-500 mb-3">
                   Fakultas Teknik, Departemen Teknik Elektro (DTE FTUI) • IPK Kumulatif: <strong className="text-blue-600">3.60 / 4.00</strong>
@@ -1464,7 +1464,7 @@ export default function PortfolioPage() {
                   </span>
                 </div>
                 <h3 className="font-display text-sm sm:text-base font-bold text-slate-900 truncate max-w-[65vw]">
-                  {activeDocPreview.projectTitle} — {activeDocPreview.doc.label[lang]}
+                  {activeDocPreview.projectTitle} - {activeDocPreview.doc.label[lang]}
                 </h3>
               </div>
 
