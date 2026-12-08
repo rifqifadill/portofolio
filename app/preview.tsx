@@ -65,7 +65,7 @@ export function ProjectImage({ project, lang, wide = false }: {
           src={project.image}
           alt={caption}
           fill
-          sizes={wide ? "(min-width: 1200px) 1100px, 95vw" : "(min-width: 1200px) 380px, (min-width: 640px) 48vw, 95vw"}
+          sizes={wide ? "(min-width: 1200px) 1100px, 95vw" : "(min-width: 1240px) 420px, (min-width: 901px) 35vw, (min-width: 701px) 43vw, (min-width: 541px) 68vw, 86vw"}
           className="object-contain"
         />
         <span aria-hidden="true" className="image-expand">⤢</span>

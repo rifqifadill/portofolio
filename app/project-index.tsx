@@ -12,7 +12,9 @@ export function ProjectIndex({ lang, projects }: { lang: Language; projects: Pro
   const [showAll, setShowAll] = useState(false);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category | "all">("all");
+  const [canScroll, setCanScroll] = useState({ back: false, forward: false });
   const search = useRef<HTMLInputElement>(null);
+  const track = useRef<HTMLDivElement>(null);
   const categories = [
     { key: "all", label: id ? "Semua" : "All" },
     { key: "software_systems", label: id ? "Sistem & aplikasi" : "Systems & apps" },
@@ -24,27 +26,71 @@ export function ProjectIndex({ lang, projects }: { lang: Language; projects: Pro
     return (category === "all" || project.category === category) && terms.every((term) => text.includes(term));
   });
   const visibleProjects = showAll ? filtered : projects.slice(0, 3);
+  const visibleIds = visibleProjects.map((project) => project.id).join(",");
+
+  useEffect(() => {
+    const rail = track.current;
+    if (!rail) return;
+
+    rail.scrollLeft = 0;
+    const updateControls = () => {
+      const back = rail.scrollLeft > 1;
+      const forward = rail.scrollLeft + rail.clientWidth < rail.scrollWidth - 1;
+      setCanScroll((current) => current.back === back && current.forward === forward ? current : { back, forward });
+    };
+
+    const observer = new ResizeObserver(updateControls);
+    observer.observe(rail);
+    rail.addEventListener("scroll", updateControls, { passive: true });
+    return () => {
+      observer.disconnect();
+      rail.removeEventListener("scroll", updateControls);
+    };
+  }, [visibleIds]);
+
+  function scrollProjects(direction: -1 | 1) {
+    const rail = track.current;
+    const first = rail?.children[0];
+    const second = rail?.children[1];
+    if (!rail || !first || !second) return;
+
+    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    rail.scrollBy({ left: direction * step, behavior: reducedMotion ? "auto" : "smooth" });
+  }
 
   return (
     <section id="projects" className="section-shell">
       <div className="section-heading project-heading">
         <h2>{id ? "Proyek pilihan" : "Selected work"}</h2>
-        <button
-          type="button"
-          className="pill-button"
-          aria-expanded={showAll}
-          aria-controls="project-directory-tools project-results"
-          onClick={() => {
-            setShowAll(!showAll);
-            setQuery("");
-            setCategory("all");
-          }}
-        >
-          {showAll
-            ? (id ? "Tampilkan pilihan" : "Show selected projects")
-            : (id ? `Lihat semua ${projects.length} proyek` : `View all ${projects.length} projects`)}
-          <span aria-hidden="true">{showAll ? "−" : "+"}</span>
-        </button>
+        <div className="project-toolbar">
+          <button
+            type="button"
+            className="pill-button"
+            aria-expanded={showAll}
+            aria-controls="project-directory-tools project-results"
+            onClick={() => {
+              setShowAll(!showAll);
+              setQuery("");
+              setCategory("all");
+            }}
+          >
+            {showAll
+              ? (id ? "Tampilkan pilihan" : "Show selected projects")
+              : (id ? `Lihat semua ${projects.length} proyek` : `View all ${projects.length} projects`)}
+            <span aria-hidden="true">{showAll ? "−" : "+"}</span>
+          </button>
+          {visibleProjects.length > 1 && (
+            <div className="project-arrows" role="group" aria-label={id ? "Navigasi kartu proyek" : "Project card navigation"}>
+              <button type="button" className="pill-button" aria-controls="project-results" aria-label={id ? "Proyek sebelumnya" : "Previous projects"} disabled={!canScroll.back} onClick={() => scrollProjects(-1)}>
+                <span aria-hidden="true">←</span>
+              </button>
+              <button type="button" className="pill-button" aria-controls="project-results" aria-label={id ? "Proyek berikutnya" : "Next projects"} disabled={!canScroll.forward} onClick={() => scrollProjects(1)}>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
       <div id="project-directory-tools" hidden={!showAll}>
         <div className="project-filters">
@@ -67,7 +113,19 @@ export function ProjectIndex({ lang, projects }: { lang: Language; projects: Pro
         <p role="status" className="result-count">{id ? `${filtered.length} dari ${projects.length} proyek` : `${filtered.length} of ${projects.length} projects`}</p>
       </div>
       {visibleProjects.length ? (
-        <div id="project-results" className="project-grid">
+        <div
+          id="project-results"
+          ref={track}
+          className="project-track"
+          role="region"
+          aria-label={id ? "Kartu proyek" : "Project cards"}
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.target !== event.currentTarget || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+            event.preventDefault();
+            scrollProjects(event.key === "ArrowRight" ? 1 : -1);
+          }}
+        >
           {visibleProjects.map((project) => (
             <article key={project.id} className="project-card">
               <ProjectImage project={project} lang={lang} />

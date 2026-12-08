@@ -45,8 +45,6 @@ export function Home({ lang }: { lang: Language }) {
           </aside>
         </section>
 
-        <ProjectIndex lang={lang} projects={projects} />
-
         <section id="experience" className="section-shell">
           <div className="section-heading"><h2>{id ? "Pengalaman & pendidikan" : "Experience & education"}</h2></div>
           <div className="experience-grid">
@@ -72,6 +70,8 @@ export function Home({ lang }: { lang: Language }) {
             </ol>
           </div>
         </section>
+
+        <ProjectIndex lang={lang} projects={projects} />
 
         <section id="about" className="section-shell skills-overview">
           <h2 id="capabilities">{id ? "Keahlian teknis" : "Technical skills"}</h2>
