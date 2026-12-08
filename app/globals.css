@@ -3,15 +3,21 @@
 @tailwind utilities;
 
 :root {
-  --paper: #f7f6ef;
-  --surface: #fffef9;
-  --ink: #182921;
-  --muted: #4d5c51;
-  --green: #245041;
-  --green-dark: #173a30;
-  --line: #d4d9ce;
-  --soft: #e8eee2;
-  --lime: #e1eca9;
+  --paper: #f3f6fb;
+  --surface: #ffffff;
+  --ink: #18263b;
+  --muted: #4a5c74;
+  --accent: #28598d;
+  --accent-dark: #163758;
+  --line: #d3deeb;
+  --soft: #e5eef9;
+  --selection: #cadaf3;
+  --hero-bg: #172a43;
+  --hero-surface: #203650;
+  --hero-text: #f3f7fd;
+  --hero-muted: #c1d0e4;
+  --hero-line: #6d86a5;
+  --hero-accent: #c9dfff;
   --radius: 18px;
 }
 
@@ -33,12 +39,12 @@ a, button {
 }
 
 :focus-visible {
-  outline: 2px solid #307253;
+  outline: 2px solid #346bb0;
   outline-offset: 4px;
 }
 
 ::selection {
-  background: var(--lime);
+  background: var(--selection);
   color: var(--ink);
 }
 
@@ -66,7 +72,7 @@ a, button {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--paper);
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 
@@ -105,7 +111,7 @@ a, button {
 }
 
 .site-nav a:hover, .site-footer a:hover, .hero-meta a:hover {
-  color: var(--green);
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: .28em;
 }
@@ -138,14 +144,26 @@ a, button {
 
 .home-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(17rem, 23rem);
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 21rem);
   align-items: center;
   gap: clamp(1.5rem, 5vw, 4rem);
-  padding-block: clamp(2.2rem, 5vw, 4.25rem);
+  margin-block: clamp(1rem, 2.5vw, 2rem) .5rem;
+  padding: clamp(1.25rem, 4vw, 3.2rem);
+  border-radius: var(--radius);
+  background: var(--hero-bg);
+  color: var(--hero-text);
+}
+
+.home-hero :focus-visible {
+  outline-color: var(--hero-accent);
+}
+
+.home-hero + .section-shell {
+  border-top: 0;
 }
 
 .eyebrow {
-  color: var(--green);
+  color: var(--accent);
   font-size: .75rem;
   font-weight: 800;
   letter-spacing: .075em;
@@ -155,14 +173,14 @@ a, button {
 
 .hero-intro h1 {
   margin: .65rem 0 .65rem;
-  font-size: clamp(2.35rem, 4.35vw, 4.2rem);
+  font-size: clamp(2.1rem, 4vw, 3.75rem);
   font-weight: 800;
   letter-spacing: -.048em;
   line-height: 1.08;
 }
 
 .hero-role {
-  color: var(--green);
+  color: var(--hero-accent);
   font-size: clamp(.95rem, 1.25vw, 1.1rem);
   font-weight: 800;
 }
@@ -170,7 +188,7 @@ a, button {
 .hero-summary {
   max-width: 54ch;
   margin-top: .65rem;
-  color: var(--muted);
+  color: var(--hero-muted);
 }
 
 .hero-actions, .contact-actions {
@@ -196,16 +214,16 @@ a, button {
 }
 
 .button-primary {
-  background: var(--green);
-  color: #fff;
+  background: var(--hero-accent);
+  color: var(--hero-bg);
 }
 
 .button-primary:hover {
-  background: var(--green-dark);
+  background: var(--hero-text);
 }
 
 .text-link {
-  color: var(--green);
+  color: var(--accent);
   font-size: .875rem;
   font-weight: 800;
   text-decoration: underline;
@@ -217,13 +235,13 @@ a, button {
 }
 
 .button-outline {
-  border-color: var(--line);
-  background: var(--surface);
-  color: var(--green);
+  border-color: var(--hero-line);
+  background: transparent;
+  color: var(--hero-text);
 }
 
 .button-outline:hover {
-  background: var(--soft);
+  background: var(--hero-surface);
 }
 
 .availability {
@@ -232,8 +250,8 @@ a, button {
   gap: .45rem;
   padding: .28rem .6rem;
   border-radius: .375rem;
-  background: var(--soft);
-  color: var(--green-dark);
+  background: var(--hero-surface);
+  color: var(--hero-accent);
   font-size: .78rem;
   font-weight: 800;
 }
@@ -241,7 +259,7 @@ a, button {
 .availability::before {
   width: .45rem;
   height: .45rem;
-  background: #417457;
+  background: #9bc4fb;
   border-radius: 50%;
   content: "";
 }
@@ -300,8 +318,8 @@ a, button {
 }
 
 .pill-button[aria-pressed="true"] {
-  border-color: var(--green);
-  background: var(--green);
+  border-color: var(--accent);
+  background: var(--accent);
   color: #fff;
 }
 
@@ -322,7 +340,7 @@ a, button {
 }
 
 .project-search:focus-within {
-  outline: 2px solid #307253;
+  outline: 2px solid #346bb0;
   outline-offset: 2px;
 }
 
@@ -358,7 +376,7 @@ a, button {
 }
 
 .project-card:hover {
-  border-color: #a6b8a8;
+  border-color: #9eb3ce;
 }
 
 .project-image {
@@ -367,7 +385,7 @@ a, button {
   width: 100%;
   aspect-ratio: 16 / 8;
   overflow: hidden;
-  background: #e9ebe5;
+  background: #e6edf6;
 }
 
 .project-image:focus-visible {
@@ -417,7 +435,7 @@ a, button {
 }
 
 .project-card-body .project-context {
-  color: var(--green);
+  color: var(--accent);
   font-size: .72rem;
   font-weight: 800;
 }
@@ -433,7 +451,7 @@ a, button {
   padding: .25rem .5rem;
   border-radius: .35rem;
   background: var(--soft);
-  color: var(--green-dark);
+  color: var(--accent-dark);
   font-size: .7rem;
   font-weight: 700;
 }
@@ -446,7 +464,7 @@ a, button {
   gap: 1rem;
   padding-inline: 1.1rem;
   border-top: 1px solid var(--line);
-  color: var(--green);
+  color: var(--accent);
   font-size: .84rem;
   font-weight: 800;
 }
@@ -501,7 +519,7 @@ a, button {
 
 .education-gpa strong {
   margin-right: .4rem;
-  color: var(--green);
+  color: var(--accent);
   font-size: 1.35rem;
   letter-spacing: -.04em;
 }
@@ -534,7 +552,7 @@ a, button {
   min-height: 44px;
   margin-top: .5rem;
   padding-block: .65rem;
-  color: var(--green);
+  color: var(--accent);
   font-size: .875rem;
   font-weight: 800;
   cursor: pointer;
@@ -563,21 +581,21 @@ a, button {
 
 .quick-contact {
   min-width: 0;
-  padding: clamp(.9rem, 2.4vw, 1.65rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
+  padding: clamp(.9rem, 2.4vw, 1.5rem);
+  border: 1px solid #425b78;
+  border-radius: .8rem;
+  background: var(--hero-surface);
 }
 
 .quick-contact h2 {
   margin-bottom: .35rem;
-  color: var(--muted);
+  color: var(--hero-muted);
   font-size: .8rem;
   font-weight: 800;
 }
 
 .contact-email {
-  color: var(--green);
+  color: var(--hero-text);
   overflow-wrap: anywhere;
   font-size: clamp(.95rem, 1.8vw, 1.25rem);
   font-weight: 800;
@@ -591,7 +609,7 @@ a, button {
 .contact-actions {
   margin-top: .55rem;
   gap: .2rem .9rem;
-  color: var(--muted);
+  color: var(--hero-accent);
   font-size: .8rem;
   font-weight: 700;
 }
@@ -640,7 +658,7 @@ a, button {
 
 .case-tagline {
   max-width: 55rem;
-  color: var(--green);
+  color: var(--accent);
   font-size: clamp(1rem, 2.2vw, 1.6rem);
   font-weight: 700;
 }
@@ -714,7 +732,7 @@ a, button {
   padding: 1.25rem;
   border-radius: var(--radius);
   background: var(--soft);
-  color: var(--green-dark);
+  color: var(--accent-dark);
 }
 
 .document-list li {
@@ -761,7 +779,7 @@ a, button {
 }
 
 .preview-dialog::backdrop {
-  background: rgb(17 32 25 / 72%);
+  background: rgb(15 29 51 / 72%);
 }
 
 html:has(.preview-dialog[open]) {
@@ -872,6 +890,15 @@ html:has(.preview-dialog[open]) {
 }
 
 @media (max-width: 540px) {
+  .hero-actions {
+    gap: .5rem;
+  }
+
+  .hero-actions .button {
+    gap: .45rem;
+    padding-inline: .75rem;
+  }
+
   .project-grid {
     grid-template-columns: minmax(0, 1fr);
   }
