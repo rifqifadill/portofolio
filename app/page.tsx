@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import Image from "next/image";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 // =============================================================================
 // KONFIGURASI INFORMASI KONTAK & TAUTAN RESMI
@@ -433,29 +434,84 @@ const projectsData: Project[] = [
 // =============================================================================
 // KOMPONEN UTAMA PORTOFOLIO (BRIGHT, CLEAN & ENGAGING EDITION)
 // =============================================================================
+function PortfolioDialog({
+  children,
+  titleId,
+  onDismiss,
+}: {
+  children: ReactNode;
+  titleId: string;
+  onDismiss: () => void;
+}) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current!;
+    dialog.showModal();
+    return () => dialog.close();
+  }, []);
+
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      className="portfolio-dialog p-3 sm:p-6"
+      onCancel={(event) => {
+        event.preventDefault();
+        onDismiss();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onDismiss();
+      }}
+    >
+      {children}
+    </dialog>
+  );
+}
+
 export default function PortfolioPage() {
   const [lang, setLang] = useState<Language>("id");
   const [activeCategory, setActiveCategory] = useState<Category>("all");
+  const [projectSearch, setProjectSearch] = useState("");
   const [activeProjectModal, setActiveProjectModal] = useState<Project | null>(null);
   const [activeDocPreview, setActiveDocPreview] = useState<{ projectTitle: string; doc: ProjectDocumentFile } | null>(null);
   const [activeImageLightbox, setActiveImageLightbox] = useState<{ src: string; title: string; caption: string } | null>(null);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const copyReset = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("hero");
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText("rifqiitsnain7@gmail.com");
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2500);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SOCIAL_LINKS.email.slice("mailto:".length));
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("failed");
+    }
+    clearTimeout(copyReset.current);
+    copyReset.current = setTimeout(() => setCopyStatus("idle"), 3000);
   };
+
+  useEffect(() => () => clearTimeout(copyReset.current), []);
+
+  const copyLabel = {
+    idle: lang === "id" ? "Salin email" : "Copy email",
+    copied: lang === "id" ? "Email tersalin" : "Email copied",
+    failed: lang === "id" ? "Gagal menyalin email" : "Could not copy email",
+  }[copyStatus];
 
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  const filteredProjects = projectsData.filter((p) => {
-    if (activeCategory === "all") return true;
-    return p.category === activeCategory;
+  const searchTerms = projectSearch.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const filteredProjects = projectsData.filter((project) => {
+    if (activeCategory !== "all" && project.category !== activeCategory) return false;
+
+    const searchable = [
+      project.title.id, project.title.en, project.tagline[lang], ...project.tech,
+    ].join(" ").toLowerCase();
+    return searchTerms.every((term) => searchable.includes(term));
   });
 
   // Dynamic Scrollspy Highlight
@@ -481,19 +537,6 @@ export default function PortfolioPage() {
     });
 
     return () => observer.disconnect();
-  }, []);
-
-  // Keyboard escape listener for modals
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setActiveImageLightbox(null);
-        setActiveDocPreview(null);
-        setActiveProjectModal(null);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
   const skillGroups = [
@@ -559,37 +602,21 @@ export default function PortfolioPage() {
          ========================================================================= */}
       <a href="#main-content" className="skip-link">{lang === "id" ? "Lewati ke konten utama" : "Skip to main content"}</a>
       <header className="fixed top-0 left-0 right-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           
-          {/* Custom Brand Monogram Logo */}
           <a
             href="#hero"
-            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex min-w-0 items-center gap-2.5 group rounded-md"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-sky-500 flex items-center justify-center shadow-sm group-hover:from-blue-700 group-hover:to-sky-600 transition-all flex-shrink-0">
-              <svg viewBox="0 0 40 40" className="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <rect x="8.5" y="9" width="4.4" height="22" rx="2.2" fill="#bae6fd" />
-                <path
-                  d="M17.5 11.2H22.2C25.8 11.2 28.2 13.4 28.2 16.6C28.2 19.7 25.8 21.8 22.2 21.8H17.8L27.8 28.8"
-                  stroke="white"
-                  strokeWidth="4.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </div>
-            <div className="flex flex-col min-w-0">
-              <span className="font-display text-sm font-bold tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors truncate">
-                Muhamad Rifqi
-              </span>
-              <span className="font-mono text-[10px] text-slate-500 tracking-wider truncate max-w-[140px] sm:max-w-none">
-                TEKNIK KOMPUTER UI
-              </span>
-            </div>
+            <Image src="/logo.svg" alt="" width={36} height={36} className="shrink-0" unoptimized />
+            <span className="truncate font-display text-sm sm:text-base font-semibold tracking-tight text-slate-900 group-hover:text-blue-700">
+              Muhamad Rifqi
+            </span>
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium">
+          <nav aria-label={lang === "id" ? "Navigasi utama" : "Main navigation"} className="hidden md:flex items-center gap-5 lg:gap-8 text-sm font-medium">
             {[
               { id: "projects", label: lang === "id" ? "Proyek" : "Projects" },
               { id: "about", label: lang === "id" ? "Tentang" : "About" },
@@ -600,6 +627,7 @@ export default function PortfolioPage() {
               <a
                 key={item.id}
                 href={`#${item.id}`}
+                aria-current={activeSection === item.id ? "location" : undefined}
                 className={`transition-colors py-1 border-b-2 ${
                   activeSection === item.id
                     ? "text-blue-600 border-blue-600 font-semibold"
@@ -616,7 +644,7 @@ export default function PortfolioPage() {
             <div className="flex items-center p-0.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-mono">
               <button
                 onClick={() => setLang("id")}
-                className={`px-2.5 py-1 rounded-md transition-all ${
+                className={`px-2.5 py-2 rounded-md transition-all ${
                   lang === "id"
                     ? "bg-white text-blue-600 font-bold shadow-sm"
                     : "text-slate-500 hover:text-slate-900"
@@ -628,7 +656,7 @@ export default function PortfolioPage() {
               </button>
               <button
                 onClick={() => setLang("en")}
-                className={`px-2.5 py-1 rounded-md transition-all ${
+                className={`px-2.5 py-2 rounded-md transition-all ${
                   lang === "en"
                     ? "bg-white text-blue-600 font-bold shadow-sm"
                     : "text-slate-500 hover:text-slate-900"
@@ -642,9 +670,10 @@ export default function PortfolioPage() {
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="md:hidden flex h-11 w-11 items-center justify-center rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100"
               aria-label={lang === "id" ? "Menu navigasi" : "Navigation menu"}
               aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 {mobileMenuOpen ? (
@@ -658,8 +687,7 @@ export default function PortfolioPage() {
         </div>
 
         {/* Mobile Drawer */}
-        {mobileMenuOpen && (
-          <div className="md:hidden border-t border-slate-200 bg-white/95 backdrop-blur-xl px-4 py-5 space-y-3 text-sm font-medium">
+          <nav id="mobile-navigation" aria-label={lang === "id" ? "Navigasi utama" : "Main navigation"} hidden={!mobileMenuOpen} className="md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 text-sm font-medium">
             {[
               { id: "projects", label: lang === "id" ? "Proyek" : "Projects" },
               { id: "about", label: lang === "id" ? "Tentang Saya" : "About" },
@@ -671,7 +699,8 @@ export default function PortfolioPage() {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`block py-1.5 px-2 rounded-lg transition-colors ${
+                aria-current={activeSection === item.id ? "location" : undefined}
+                className={`flex min-h-11 items-center px-3 rounded-lg transition-colors ${
                   activeSection === item.id
                     ? "text-blue-600 bg-blue-50 font-semibold"
                     : "text-slate-700 hover:bg-slate-50"
@@ -680,14 +709,7 @@ export default function PortfolioPage() {
                 {item.label}
               </a>
             ))}
-            <div className="pt-3 border-t border-slate-200 flex items-center justify-between font-mono text-xs">
-              <span className="text-blue-600 font-semibold">
-                {lang === "id" ? "Terbuka untuk Magang" : "OPEN FOR INTERNSHIP"}
-              </span>
-              <span className="text-slate-500">IPK: 3.60 / 4.00</span>
-            </div>
-          </div>
-        )}
+          </nav>
       </header>
 
       {/* =========================================================================
@@ -766,12 +788,11 @@ export default function PortfolioPage() {
                 <button
                   onClick={handleCopyEmail}
                   className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-sm font-medium transition-colors flex items-center gap-2 shadow-sm"
-                  title="Salin alamat email ke clipboard"
                 >
                   <svg className="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                   </svg>
-                  <span>{copiedEmail ? (lang === "id" ? "Tersalin!" : "Copied!") : "Salin Email"}</span>
+                  <span aria-live="polite">{copyLabel}</span>
                 </button>
 
                 {/* Social Icons */}
@@ -819,18 +840,12 @@ export default function PortfolioPage() {
            ========================================================================= */}
         <section id="projects" className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 border-b border-slate-200/80">
           
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
-            <div>
-              <span className="font-mono text-xs uppercase tracking-widest text-blue-600 font-semibold block mb-2">
-                {lang === "id" ? "Proyek Pilihan (06)" : "Featured Projects (06)"}
-              </span>
-              <h2 className="font-display text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-                {lang === "id" ? "Karya & Proyek yang Pernah Dibuat" : "Selected Engineering Projects"}
-              </h2>
-            </div>
+          <h2 className="mb-5 font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+            {lang === "id" ? "Proyek pilihan" : "Selected projects"}
+          </h2>
 
-            {/* Category Filter Tabs */}
-            <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-medium">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-3">
+            <div role="group" aria-label={lang === "id" ? "Kategori proyek" : "Project category"} className="flex w-fit flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200 text-sm font-medium">
               {[
                 { id: "all", label: lang === "id" ? "Semua" : "All" },
                 { id: "ai_data", label: "AI & Data" },
@@ -840,7 +855,7 @@ export default function PortfolioPage() {
                   key={c.id}
                   onClick={() => setActiveCategory(c.id as Category)}
                   aria-pressed={activeCategory === c.id}
-                  className={`px-3.5 py-1.5 rounded-lg transition-all ${
+                  className={`min-h-10 px-3 py-1.5 rounded-lg transition-colors ${
                     activeCategory === c.id
                       ? "bg-white text-blue-600 font-semibold shadow-sm"
                       : "text-slate-600 hover:text-slate-900"
@@ -850,9 +865,42 @@ export default function PortfolioPage() {
                 </button>
               ))}
             </div>
+            <label className="flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 lg:w-80">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-4 w-4 shrink-0 text-slate-500">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="m16 16 4 4" />
+              </svg>
+              <span className="sr-only">{lang === "id" ? "Cari proyek" : "Search projects"}</span>
+              <input
+                type="search"
+                value={projectSearch}
+                onChange={(event) => setProjectSearch(event.target.value)}
+                placeholder={lang === "id" ? "Cari nama atau teknologi" : "Search name or technology"}
+                className="min-h-11 w-full min-w-0 bg-transparent text-sm text-slate-900 placeholder:text-slate-500"
+              />
+            </label>
           </div>
 
-          {/* 2-Column Clean Visual Grid */}
+          <p role="status" className="mb-5 text-sm text-slate-600">
+            {lang === "id"
+              ? `${filteredProjects.length} dari ${projectsData.length} proyek`
+              : `${filteredProjects.length} of ${projectsData.length} projects`}
+          </p>
+          {filteredProjects.length === 0 && (
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-700">
+              <p>{lang === "id" ? "Tidak ada proyek yang cocok." : "No projects match your search."}</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setProjectSearch("");
+                  setActiveCategory("all");
+                }}
+                className="mt-3 rounded-md font-semibold text-blue-700 underline underline-offset-4"
+              >
+                {lang === "id" ? "Tampilkan semua proyek" : "Show all projects"}
+              </button>
+            </div>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
             {filteredProjects.map((p) => (
               <article
@@ -871,32 +919,28 @@ export default function PortfolioPage() {
                     })}
                     className="project-preview group block relative aspect-video w-full border-b border-slate-200 overflow-hidden cursor-pointer"
                   >
-                    <img
+                    <Image
                       src={p.image}
-                      loading="lazy"
-                      decoding="async"
                       alt={p.imageCaption[lang]}
-                      className="w-full h-full object-contain object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                      fill
+                      sizes="(min-width: 1152px) 540px, (min-width: 768px) 48vw, 100vw"
+                      className="object-contain object-center transition-transform duration-300 group-hover:scale-[1.03]"
                     />
-                    <div className="absolute top-3 left-3">
-                      <span className="px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-slate-200 font-mono text-[10px] font-semibold text-blue-700 shadow-sm">
-                        {p.badge[lang]}
-                      </span>
-                    </div>
-                    <div className="project-zoom absolute bottom-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity px-2.5 py-1 rounded-md bg-slate-900/80 text-white font-mono text-[10px]">
-                      {lang === "id" ? "Perbesar ↗" : "Zoom ↗"}
-                    </div>
+                    <span aria-hidden="true" className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-md bg-slate-900/90 text-white text-xs">
+                      {lang === "id" ? "Perbesar" : "Enlarge"}
+                    </span>
                   </button>
 
                   {/* Card Body */}
                   <div className="p-5 sm:p-6">
+                    <p className="mb-2 text-xs font-semibold text-blue-700">{p.badge[lang]}</p>
                     <h3 className="font-display text-lg sm:text-xl font-bold text-slate-900 mb-1.5 leading-snug">
                       {p.title[lang]}
                     </h3>
                     <p className="font-sans text-xs text-blue-600 font-medium mb-3">
                       {p.tagline[lang]}
                     </p>
-                    <p className="font-sans text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                    <p className="text-sm text-slate-600 leading-relaxed mb-4">
                       {p.description[lang]}
                     </p>
 
@@ -1193,7 +1237,7 @@ export default function PortfolioPage() {
                   onClick={handleCopyEmail}
                   className="px-4 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700 font-medium transition-colors"
                 >
-                  {copiedEmail ? (lang === "id" ? "Tersalin ke Clipboard!" : "Copied!") : (lang === "id" ? "Salin Email" : "Copy Email")}
+                  <span aria-live="polite">{copyLabel}</span>
                 </button>
               </div>
 
@@ -1261,13 +1305,9 @@ export default function PortfolioPage() {
           PROJECT DETAILS MODAL
          ========================================================================= */}
       {activeProjectModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/50 backdrop-blur-sm"
-          onClick={() => setActiveProjectModal(null)}
-        >
+        <PortfolioDialog titleId="project-detail-title" onDismiss={() => setActiveProjectModal(null)}>
           <div
-            className="w-full max-w-2xl max-h-[88vh] flex flex-col bg-white border border-slate-200 rounded-2xl shadow-2xl relative my-auto overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl max-h-[88dvh] flex flex-col bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden"
           >
             {/* Header */}
             <div className="flex-shrink-0 p-5 sm:p-6 pb-4 border-b border-slate-200 flex items-start justify-between gap-4 bg-slate-50/60">
@@ -1281,8 +1321,8 @@ export default function PortfolioPage() {
               </div>
               <button
                 onClick={() => setActiveProjectModal(null)}
-                className="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center transition-colors"
-                aria-label="Tutup modal"
+                className="w-11 h-11 shrink-0 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center transition-colors"
+                aria-label={lang === "id" ? "Tutup detail proyek" : "Close project details"}
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -1293,7 +1333,7 @@ export default function PortfolioPage() {
             {/* Body */}
             <div className="overflow-y-auto p-5 sm:p-6 space-y-5">
               <div>
-                <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900 mb-2 leading-snug">
+                <h3 id="project-detail-title" className="font-display text-xl sm:text-2xl font-bold text-slate-900 mb-2 leading-snug">
                   {activeProjectModal.title[lang]}
                 </h3>
                 <div className="flex flex-wrap gap-1.5 mb-4">
@@ -1339,24 +1379,28 @@ export default function PortfolioPage() {
               </div>
 
               {/* Project Image */}
-              <div
+              <button
+                type="button"
+                aria-label={(lang === "id" ? "Perbesar gambar: " : "Enlarge image: ") + activeProjectModal.imageCaption[lang]}
                 onClick={() => setActiveImageLightbox({
                   src: activeProjectModal.image,
                   title: activeProjectModal.title[lang],
                   caption: activeProjectModal.imageCaption[lang]
                 })}
-                className="group relative aspect-video w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50 cursor-pointer"
+                className="group block relative aspect-video w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50"
               >
-                <img
+                <Image
                   src={activeProjectModal.image}
                   alt={activeProjectModal.imageCaption[lang]}
-                  className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+                  fill
+                  sizes="(min-width: 720px) 620px, 90vw"
+                  className="object-contain transition-transform duration-300 group-hover:scale-[1.01]"
                 />
                 <div className="absolute inset-x-0 bottom-0 px-3 py-1.5 bg-white/90 backdrop-blur-sm border-t border-slate-200 flex items-center justify-between text-[10px] font-mono text-slate-600">
                   <span className="truncate">{activeProjectModal.imageCaption[lang]}</span>
                   <span className="text-blue-600 font-semibold flex-shrink-0 ml-2">{lang === "id" ? "Perbesar ↗" : "Zoom ↗"}</span>
                 </div>
-              </div>
+              </button>
 
               <div>
                 <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 mb-2">
@@ -1418,20 +1462,16 @@ export default function PortfolioPage() {
               </button>
             </div>
           </div>
-        </div>
+        </PortfolioDialog>
       )}
 
       {/* =========================================================================
           EMBEDDED PDF VIEWER MODAL
          ========================================================================= */}
       {activeDocPreview && (
-        <div
-          className="fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
-          onClick={() => setActiveDocPreview(null)}
-        >
+        <PortfolioDialog titleId="project-document-title" onDismiss={() => setActiveDocPreview(null)}>
           <div
-            className="w-full max-w-5xl h-[90vh] flex flex-col bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-5xl h-[90dvh] flex flex-col bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden"
           >
             <div className="flex-shrink-0 px-4 sm:px-6 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
               <div className="min-w-0">
@@ -1443,7 +1483,7 @@ export default function PortfolioPage() {
                     {activeDocPreview.doc.meta[lang]}
                   </span>
                 </div>
-                <h3 className="font-display text-sm sm:text-base font-bold text-slate-900 truncate max-w-[65vw]">
+                <h3 id="project-document-title" className="font-display text-sm sm:text-base font-bold text-slate-900 truncate max-w-[65vw]">
                   {activeDocPreview.projectTitle} - {activeDocPreview.doc.label[lang]}
                 </h3>
               </div>
@@ -1462,8 +1502,8 @@ export default function PortfolioPage() {
                 </a>
                 <button
                   onClick={() => setActiveDocPreview(null)}
-                  className="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center transition-colors"
-                  aria-label="Tutup dokumen"
+                  className="w-11 h-11 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center transition-colors"
+                  aria-label={lang === "id" ? "Tutup dokumen" : "Close document"}
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -1494,46 +1534,40 @@ export default function PortfolioPage() {
               </button>
             </div>
           </div>
-        </div>
+        </PortfolioDialog>
       )}
 
       {/* =========================================================================
           FULL-SIZE IMAGE LIGHTBOX MODAL
          ========================================================================= */}
       {activeImageLightbox && (
-        <div
-          className="fixed inset-0 z-[70] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
-          onClick={() => setActiveImageLightbox(null)}
-        >
+        <PortfolioDialog titleId="project-image-title" onDismiss={() => setActiveImageLightbox(null)}>
           <div
             className="w-full max-w-5xl bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
           >
             <div className="px-4 sm:px-6 py-3 border-b border-slate-200 flex items-center justify-between gap-4 bg-slate-50">
               <div className="min-w-0">
                 <span className="font-mono text-[10px] font-bold text-blue-600 uppercase tracking-widest block">
                   {lang === "id" ? "PRATINJAU VISUAL PROYEK" : "PROJECT VISUAL PREVIEW"}
                 </span>
-                <h3 className="font-display text-sm sm:text-base font-bold text-slate-900 truncate">
+                <h3 id="project-image-title" className="font-display text-sm sm:text-base font-bold text-slate-900 truncate">
                   {activeImageLightbox.title}
                 </h3>
               </div>
               <button
                 onClick={() => setActiveImageLightbox(null)}
-                className="w-8 h-8 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center transition-colors flex-shrink-0"
-                aria-label="Tutup gambar"
+                className="w-11 h-11 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center transition-colors flex-shrink-0"
+                aria-label={lang === "id" ? "Tutup gambar" : "Close image"}
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
             </div>
-            <div className="p-3 sm:p-5 bg-slate-100 flex items-center justify-center max-h-[75vh]">
-              <img
-                src={activeImageLightbox.src}
-                alt={activeImageLightbox.caption}
-                className="max-h-[70vh] w-auto object-contain rounded-lg shadow-sm"
-              />
+            <div className="bg-slate-100 p-3 sm:p-5">
+              <div className="relative aspect-video max-h-[70dvh]">
+                <Image src={activeImageLightbox.src} alt={activeImageLightbox.caption} fill unoptimized className="object-contain" />
+              </div>
             </div>
             <div className="px-4 sm:px-6 py-2.5 border-t border-slate-200 bg-slate-50 text-xs font-mono text-slate-600 flex items-center justify-between gap-4">
               <span className="truncate">{activeImageLightbox.caption}</span>
@@ -1545,7 +1579,7 @@ export default function PortfolioPage() {
               </button>
             </div>
           </div>
-        </div>
+        </PortfolioDialog>
       )}
 
     </div>

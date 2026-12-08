@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     "KATUP Simulation"
   ],
   authors: [{ name: "Muhamad Rifqi Fadil Itsnain" }],
+  icons: { icon: { url: "/logo.svg", type: "image/svg+xml", sizes: "any" } },
   openGraph: {
     title: "Muhamad Rifqi Fadil Itsnain - Computer Engineering Portfolio",
     description: "Engineering scalable software systems, data pipelines, and network architecture. Universitas Indonesia.",
@@ -34,7 +35,6 @@ export default function RootLayout({
   return (
     <html lang="id" className="scroll-smooth">
       <head>
-        <link rel="icon" type="image/svg+xml" href="/logo.svg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
