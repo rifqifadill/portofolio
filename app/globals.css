@@ -3,18 +3,18 @@
 @tailwind utilities;
 
 :root {
-  --paper: #faf9f6;
+  --paper: #ffffff;
   --surface: #ffffff;
-  --ink: #292420;
-  --muted: #61554e;
-  --accent: #8b392d;
-  --accent-dark: #6e2b22;
-  --line: #ddd3ca;
-  --soft: #f1e7df;
-  --selection: #efd7cb;
-  --hero-bg: #f3ede6;
-  --hero-surface: #fdfbf8;
-  --hero-line: #b7a497;
+  --ink: #182c48;
+  --muted: #465d78;
+  --accent: #1e4fb7;
+  --accent-dark: #183b85;
+  --line: #d5e1f1;
+  --soft: #edf4fd;
+  --selection: #d2e4ff;
+  --hero-bg: #eaf2ff;
+  --hero-surface: #ffffff;
+  --hero-line: #829ac0;
   --radius: 10px;
 }
 
@@ -36,7 +36,7 @@ a, button {
 }
 
 :focus-visible {
-  outline: 2px solid #8b392d;
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -257,7 +257,7 @@ a, button {
 .availability::before {
   width: .45rem;
   height: .45rem;
-  background: #a34a3b;
+  background: var(--accent);
   border-radius: 50%;
   content: "";
 }
@@ -306,7 +306,7 @@ a, button {
 
 .project-arrows button:disabled {
   background: transparent;
-  color: #857970;
+  color: #71829a;
   cursor: default;
 }
 
@@ -357,7 +357,7 @@ a, button {
 }
 
 .project-search:focus-within {
-  outline: 2px solid #8b392d;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -387,7 +387,7 @@ a, button {
   overscroll-behavior-inline: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
-  scrollbar-color: #b7a497 var(--paper);
+  scrollbar-color: var(--hero-line) var(--paper);
 }
 
 .project-track:focus-visible {
@@ -405,7 +405,7 @@ a, button {
 }
 
 .project-card:hover {
-  border-color: #b7a497;
+  border-color: var(--hero-line);
 }
 
 .project-image {
@@ -414,7 +414,7 @@ a, button {
   width: 100%;
   aspect-ratio: 16 / 8;
   overflow: hidden;
-  background: #eee8e1;
+  background: #eef3fa;
 }
 
 .project-image:focus-visible {
@@ -809,7 +809,7 @@ a, button {
 }
 
 .preview-dialog::backdrop {
-  background: rgb(35 26 22 / 72%);
+  background: rgb(24 44 72 / 72%);
 }
 
 html:has(.preview-dialog[open]) {
