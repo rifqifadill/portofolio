@@ -64,11 +64,18 @@ a, button {
 }
 
 .site-header {
+  --header-line: #506889;
+  --header-highlight: #dceaff;
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
+  background: #172d4d;
+  border-bottom: 1px solid var(--header-line);
+  color: #f7faff;
+}
+
+.site-header :focus-visible {
+  outline-color: var(--header-highlight);
 }
 
 .header-inner, .wordmark, .site-nav, .header-actions {
@@ -91,6 +98,8 @@ a, button {
 
 .wordmark img {
   flex: none;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px var(--header-line);
 }
 
 .site-nav {
@@ -105,10 +114,17 @@ a, button {
   align-items: center;
 }
 
-.site-nav a:hover, .site-footer a:hover {
-  color: var(--accent);
+.site-nav a:hover, .header-cv:hover, .site-footer a:hover {
   text-decoration: underline;
   text-underline-offset: .28em;
+}
+
+.site-header a:hover {
+  color: var(--header-highlight);
+}
+
+.site-footer a:hover {
+  color: var(--accent);
 }
 
 .header-actions {
@@ -127,22 +143,13 @@ a, button {
 .language-link {
   min-width: 44px;
   justify-content: center;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--header-line);
   font-size: .75rem;
   font-weight: 800;
 }
 
-.language-link:hover, .pill-button:hover {
+.pill-button:hover {
   background: var(--soft);
-}
-
-.profile-band {
-  border-bottom: 1px solid var(--line);
-  background: #e3edff;
-}
-
-.home-content > .section-shell:first-child {
-  border-top: 0;
 }
 
 .home-hero {
