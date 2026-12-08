@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portofolio-beta-two-39.vercel.app"),
   title: "Muhamad Rifqi Fadil Itsnain - Computer Engineering & Software Systems",
   description: "Personal engineering portfolio of Muhamad Rifqi Fadil Itsnain, Computer Engineering undergraduate at Universitas Indonesia. Specializing in Software Engineering, Data Pipelines, and Systems Architecture.",
   keywords: [
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     description: "Engineering scalable software systems, data pipelines, and network architecture. Universitas Indonesia.",
     url: "https://portofolio-beta-two-39.vercel.app",
     siteName: "Muhamad Rifqi Fadil Itsnain Portfolio",
-    locale: "en_US",
+    locale: "id_ID",
     type: "website",
   },
 };
@@ -33,16 +34,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className="scroll-smooth">
+    <html lang="id">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#f8fafc] text-slate-900 font-sans antialiased selection:bg-blue-500/15 selection:text-blue-700">
+      <body className="antialiased">
         {children}
       </body>
     </html>
