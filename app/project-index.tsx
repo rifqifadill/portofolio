@@ -130,8 +130,8 @@ export function ProjectIndex({ lang, projects }: { lang: Language; projects: Pro
             <article key={project.id} className="project-card">
               <ProjectImage project={project} lang={lang} />
               <div className="project-card-body">
-                <p className="project-context">{project.badge[lang]}</p>
                 <h3>{project.name[lang]}</h3>
+                <p className="project-context">{project.badge[lang]}</p>
                 <p>{project.roleSummary[lang]}</p>
                 <ul className="tech-list" aria-label={id ? "Teknologi" : "Technologies"}>
                   {project.tech.slice(0, 3).map((tech) => <li key={tech}>{tech}</li>)}

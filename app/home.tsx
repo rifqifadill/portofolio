@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CopyEmail, ProjectIndex } from "./project-index";
 import { projectsData, skillGroups, SOCIAL_LINKS, type Language } from "./portfolio-data";
 import { SiteHeader } from "./site-header";
@@ -20,23 +21,23 @@ export function Home({ lang }: { lang: Language }) {
       <main id="main-content" tabIndex={-1} className="site-shell">
         <section id="hero" className="home-hero">
           <div className="hero-intro">
-            <p className="availability">{id ? "Terbuka untuk magang" : "Open to internships"}</p>
             <h1>Muhamad Rifqi Fadil Itsnain</h1>
-            <p className="hero-role">{id ? "Mahasiswa Teknik Komputer · Universitas Indonesia" : "Computer Engineering student · Universitas Indonesia"}</p>
+            <p className="hero-role">{id ? "Mahasiswa Teknik Komputer di Universitas Indonesia" : "Computer Engineering student at Universitas Indonesia"}</p>
             <p className="hero-summary">
               {id
-                ? "Saya mengerjakan proyek pengembangan web, pengolahan data, dan simulasi lalu lintas."
-                : "I work on web development, data processing, and traffic simulation projects."}
+                ? <>Di <Link href="/id/projects/lapak-ui">Lapak UI</Link> saya mengerjakan katalog dan alur reservasi. Di <Link href="/id/projects/katup">KATUP</Link> saya membangun jaringan jalan dan visualisasi simulasi lalu lintas.</>
+                : <>I built catalog and reservation features for <Link href="/en/projects/lapak-ui">Lapak UI</Link> and worked on the road network and traffic simulation visuals for <Link href="/en/projects/katup">KATUP</Link>.</>}
             </p>
             <div className="hero-actions">
               <a href={SOCIAL_LINKS.cvRequest} className="button button-primary">{id ? "Minta CV via email" : "Request CV by email"} <span aria-hidden="true">↗</span></a>
-              <a href="#projects" className="button button-outline">{id ? "Lihat proyek" : "View projects"} <span aria-hidden="true">↓</span></a>
+              <a href="#projects" className="text-link">{id ? "Lihat proyek" : "View projects"} <span aria-hidden="true">↓</span></a>
             </div>
           </div>
 
           <aside id="contact" className="quick-contact" aria-labelledby="contact-heading">
             <h2 id="contact-heading">{id ? "Kontak" : "Contact"}</h2>
             <a href={SOCIAL_LINKS.email} className="contact-email">{address} <span aria-hidden="true">↗</span></a>
+            <p className="availability">{id ? "Terbuka untuk magang" : "Open to internships"}</p>
             <div className="contact-actions">
               <CopyEmail address={address} lang={lang} />
               <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
@@ -47,28 +48,32 @@ export function Home({ lang }: { lang: Language }) {
 
         <section id="experience" className="section-shell">
           <div className="section-heading"><h2>{id ? "Pengalaman & pendidikan" : "Experience & education"}</h2></div>
-          <div className="experience-grid">
-            <div className="education">
-              <h3>Universitas Indonesia</h3>
-              <p>{id ? "S1 Teknik Komputer · Fakultas Teknik" : "Computer Engineering undergraduate · Faculty of Engineering"}</p>
-              <p>2024 – {id ? "sekarang" : "present"} · Depok</p>
-              <p className="education-gpa"><strong>{id ? "3,60 / 4,00" : "3.60 / 4.00"}</strong> {id ? "IPK" : "GPA"}</p>
-            </div>
-            <ol className="experience-list">
-              <li>
-                <p className="eyebrow">2025</p>
+          <ol className="experience-list">
+            <li>
+              <p className="experience-date">2024 – {id ? "sekarang" : "present"}</p>
+              <div>
+                <h3>Universitas Indonesia</h3>
+                <p className="experience-role">{id ? "S1 Teknik Komputer · Fakultas Teknik" : "Computer Engineering undergraduate · Faculty of Engineering"}</p>
+                <p>{id ? "IPK 3,60 / 4,00 · Depok" : "GPA 3.60 / 4.00 · Depok"}</p>
+              </div>
+            </li>
+            <li>
+              <p className="experience-date">2025</p>
+              <div>
                 <h3>Ikatan Mahasiswa Elektro (IME FTUI)</h3>
                 <p className="experience-role">{id ? "Bendahara Bidang RETRO" : "RETRO Division Treasurer"}</p>
                 <p>{id ? "Menyusun anggaran kegiatan, mencatat arus kas, dan menyiapkan laporan keuangan bidang." : "Planned event budgets, tracked cash flow, and prepared financial reports for the division."}</p>
-              </li>
-              <li>
-                <p className="eyebrow">{id ? "Februari 2025" : "February 2025"}</p>
+              </div>
+            </li>
+            <li>
+              <p className="experience-date">{id ? "Februari 2025" : "February 2025"}</p>
+              <div>
                 <h3>Pelepasan Sarjana Baru (PSB FTUI)</h3>
                 <p className="experience-role">{id ? "Divisi Keselamatan & Keamanan" : "Safety & Security Division"}</p>
                 <p>{id ? "Menyiapkan jalur evakuasi dan membantu mengatur arus lebih dari 500 wisudawan dan tamu." : "Prepared evacuation routes and helped manage the flow of more than 500 graduates and guests."}</p>
-              </li>
-            </ol>
-          </div>
+              </div>
+            </li>
+          </ol>
         </section>
 
         <ProjectIndex lang={lang} projects={projects} />
