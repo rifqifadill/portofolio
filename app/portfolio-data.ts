@@ -27,6 +27,7 @@ interface ProjectDoc {
 export interface Project {
   id: string;
   name: Record<Language, string>;
+  roleSummary: Record<Language, string>;
   title: { id: string; en: string };
   category: Category;
   badge: { id: string; en: string };
@@ -46,6 +47,10 @@ export const projectsData: Project[] = [
   {
     id: "healthauth",
     name: { id: "HealthAuth", en: "HealthAuth" },
+    roleSummary: {
+      id: "Ikut merancang arsitektur, mengintegrasikan pencarian dokumen, dan membangun tampilan dasbor.",
+      en: "Helped design the architecture, integrate document retrieval, and build dashboard screens.",
+    },
     title: {
       id: "HealthAuth: Asisten Medis AI & Pemetaan Risiko Kesehatan",
       en: "HealthAuth: Smart Healthcare Financing & Clinical Triage Support System"
@@ -109,6 +114,10 @@ export const projectsData: Project[] = [
   {
     id: "katup",
     name: { id: "KATUP", en: "KATUP" },
+    roleSummary: {
+      id: "Membangun jaringan jalan simulasi dan visualisasi koridor untuk menguji pengaturan lalu lintas adaptif.",
+      en: "Built the simulated road network and corridor visualization for testing adaptive traffic control.",
+    },
     title: {
       id: "KATUP: Simulasi Multi-Agen untuk Mengurai Kemacetan Kota",
       en: "KATUP: Multi-Agent Urban Traffic Bottleneck & Queue Dissipation Simulator"
@@ -177,6 +186,10 @@ export const projectsData: Project[] = [
     {
     id: "survival-game",
     name: { id: "Is There Anyone?", en: "Is There Anyone?" },
+    roleSummary: {
+      id: "Membangun layar permainan, menu utama, perpindahan layar, dan kontrol pemain.",
+      en: "Built the gameplay screen, main menu, screen transitions, and player controls.",
+    },
     title: {
       id: "Is There Anyone?: Game 2D Survival Horror",
       en: "Is There Anyone?: 2D Top-Down Survival Horror Exploration Game"
@@ -240,6 +253,10 @@ export const projectsData: Project[] = [
   {
     id: "lapak-ui",
     name: { id: "Lapak UI", en: "Lapak UI" },
+    roleSummary: {
+      id: "Mengembangkan katalog, halaman produk, dan alur reservasi untuk marketplace mahasiswa UI.",
+      en: "Built the catalog, product pages, and reservation flow for a campus marketplace.",
+    },
     title: {
       id: "Lapak UI: Marketplace & Forum Mahasiswa UI",
       en: "Lapak UI: Campus Marketplace & Student Community Platform"
@@ -303,6 +320,10 @@ export const projectsData: Project[] = [
   {
     id: "dad-pricing",
     name: { id: "Prediksi Harga Komputer", en: "Computer Price Prediction" },
+    roleSummary: {
+      id: "Bersama tim, menyiapkan data, menyeleksi fitur, dan mengevaluasi model prediksi harga.",
+      en: "Worked with the team to prepare data, select features, and evaluate price prediction models.",
+    },
     title: {
       id: "Prediksi Harga Komputer: Pipeline Machine Learning Regresi (100K Data)",
       en: "Automated Computer Price Prediction: Regression ML Pipeline (100K Dataset)"
@@ -366,6 +387,10 @@ export const projectsData: Project[] = [
   {
     id: "big-data",
     name: { id: "Hadoop MapReduce", en: "Hadoop MapReduce" },
+    roleSummary: {
+      id: "Menulis implementasi Java MapReduce dan menyusun laporan analisis pemrosesan data.",
+      en: "Wrote the Java MapReduce implementation and prepared the data processing reports.",
+    },
     title: {
       id: "Hadoop MapReduce: Pengolahan Data & Log Server Skala Besar",
       en: "Hadoop MapReduce: Distributed Big Data Analytics Pipeline"

@@ -18,7 +18,6 @@ export function SiteHeader({ lang, projectId }: { lang: Language; projectId?: st
         <nav aria-label={id ? "Navigasi utama" : "Main navigation"} className="site-nav">
           <Link href={section("projects")}>{id ? "Proyek" : "Work"}</Link>
           <Link href={section("experience")} className="desktop-nav">{id ? "Pengalaman" : "Experience"}</Link>
-          <Link href={section("about")} className="desktop-nav">{id ? "Tentang" : "About"}</Link>
           <Link href={section("contact")} className="contact-nav">{id ? "Kontak" : "Contact"}</Link>
         </nav>
         <div className="header-actions">

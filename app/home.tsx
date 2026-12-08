@@ -1,5 +1,3 @@
-import Image from "next/image";
-import Link from "next/link";
 import { CopyEmail, ProjectIndex } from "./project-index";
 import { projectsData, skillGroups, SOCIAL_LINKS, type Language } from "./portfolio-data";
 import { SiteHeader } from "./site-header";
@@ -7,10 +5,9 @@ import { SiteHeader } from "./site-header";
 const projects = [
   ...projectsData.filter((project) => project.id === "lapak-ui"),
   ...projectsData.filter((project) => project.id !== "lapak-ui"),
-].map(({ id, name, title, category, badge, tagline, image, imageCaption, tech }) => ({
-  id, name, title, category, badge, tagline, image, imageCaption, tech,
+].map(({ id, name, roleSummary, title, category, badge, tagline, image, imageCaption, tech }) => ({
+  id, name, roleSummary, title, category, badge, tagline, image, imageCaption, tech,
 }));
-const featured = projectsData.find((project) => project.id === "katup")!;
 
 export function Home({ lang }: { lang: Language }) {
   const id = lang === "id";
@@ -23,35 +20,29 @@ export function Home({ lang }: { lang: Language }) {
       <main id="main-content" tabIndex={-1} className="site-shell">
         <section id="hero" className="home-hero">
           <div className="hero-intro">
-            <p className="eyebrow">{id ? "Teknik Komputer · Universitas Indonesia" : "Computer Engineering · Universitas Indonesia"}</p>
-            <h1>Muhamad Rifqi<br /><em>Fadil Itsnain</em></h1>
+            <p className="availability">{id ? "Terbuka untuk magang" : "Open to internships"}</p>
+            <h1>Muhamad Rifqi Fadil Itsnain</h1>
+            <p className="hero-role">{id ? "Mahasiswa Teknik Komputer · Universitas Indonesia" : "Computer Engineering student · Universitas Indonesia"}</p>
             <p className="hero-summary">
               {id
-                ? "Saya mengembangkan aplikasi web, mengolah data, dan menguji ide lewat simulasi. Dari marketplace kampus hingga sistem pengatur lalu lintas."
-                : "I build web applications, work with data, and test ideas through simulation. My projects range from a campus marketplace to an adaptive traffic system."}
+                ? "Saya mengerjakan proyek pengembangan web, pengolahan data, dan simulasi lalu lintas."
+                : "I work on web development, data processing, and traffic simulation projects."}
             </p>
             <div className="hero-actions">
-              <a href="#projects" className="button button-primary">{id ? "Jelajahi proyek" : "Explore projects"} <span aria-hidden="true">↓</span></a>
-              <a href={SOCIAL_LINKS.cvRequest} className="text-link">{id ? "Minta CV" : "Request CV"} <span aria-hidden="true">↗</span></a>
+              <a href={SOCIAL_LINKS.cvRequest} className="button button-primary">{id ? "Minta CV via email" : "Request CV by email"} <span aria-hidden="true">↗</span></a>
+              <a href="#projects" className="button button-outline">{id ? "Lihat proyek" : "View projects"} <span aria-hidden="true">↓</span></a>
             </div>
           </div>
 
-          <Link href={`/${lang}/projects/${featured.id}`} className="featured-project">
-            <div className="featured-top"><span>{id ? "Studi kasus" : "Case study"}</span><span>SUMO / Python TraCI</span></div>
-            <div className="featured-image">
-              <Image src={featured.image} alt={featured.imageCaption[lang]} fill preload sizes="(min-width: 1200px) 485px, (min-width: 900px) 42vw, 90vw" className="object-contain" />
+          <aside id="contact" className="quick-contact" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">{id ? "Kontak" : "Contact"}</h2>
+            <a href={SOCIAL_LINKS.email} className="contact-email">{address} <span aria-hidden="true">↗</span></a>
+            <div className="contact-actions">
+              <CopyEmail address={address} lang={lang} />
+              <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+              <a href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
             </div>
-            <div className="featured-caption">
-              <div><strong>KATUP</strong><p>{id ? "Simulasi lalu lintas adaptif" : "Adaptive traffic simulation"}</p></div>
-              <span aria-hidden="true" className="featured-arrow">↗</span>
-            </div>
-          </Link>
-
-          <div className="hero-meta">
-            <span className="availability">{id ? "Terbuka untuk magang" : "Open to internships"}</span>
-            <a href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-            <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-          </div>
+          </aside>
         </section>
 
         <ProjectIndex lang={lang} projects={projects} />
@@ -82,15 +73,13 @@ export function Home({ lang }: { lang: Language }) {
           </div>
         </section>
 
-        <section id="about" className="section-shell about-layout">
-          <div>
-            <h2>{id ? "Tentang saya" : "About me"}</h2>
-            <p>{id
-              ? "Kuliah Teknik Komputer mengenalkan saya pada prosesor, memori, dan cara program berjalan. Dasar itu saya pakai saat membangun aplikasi web, merancang simulasi, dan mengolah data."
-              : "Computer Engineering taught me how processors, memory, and programs work. I draw on that background when building web applications, designing simulations, and processing data."}</p>
-          </div>
-          <div id="capabilities" className="skills">
-            <h3>{id ? "Teknologi yang saya gunakan" : "Technologies I use"}</h3>
+        <section id="about" className="section-shell skills-overview">
+          <h2 id="capabilities">{id ? "Keahlian teknis" : "Technical skills"}</h2>
+          <ul className="tech-list" aria-label={id ? "Teknologi utama" : "Core technologies"}>
+            {["TypeScript", "React", "Next.js", "Python", "PostgreSQL", "Java"].map((tech) => <li key={tech}>{tech}</li>)}
+          </ul>
+          <details className="skills">
+            <summary>{id ? "Lihat semua keahlian" : "View all skills"}</summary>
             <dl>
               {skillGroups.map((group) => (
                 <div key={group.title.en} className="skill-row">
@@ -99,33 +88,15 @@ export function Home({ lang }: { lang: Language }) {
                 </div>
               ))}
             </dl>
-          </div>
-        </section>
-
-        <section id="contact" className="contact-panel">
-          <div>
-            <p className="eyebrow">{id ? "Kontak" : "Contact"}</p>
-            <h2>{id ? "Mari ngobrol." : "Let’s talk."}</h2>
-            <p>{id
-              ? "Saya terbuka untuk magang di bidang software atau data engineering, serta kolaborasi proyek."
-              : "I’m open to software or data engineering internships and project collaborations."}</p>
-          </div>
-          <div className="contact-links">
-            <a href={SOCIAL_LINKS.email} className="contact-email">{address} <span aria-hidden="true">↗</span></a>
-            <div className="contact-actions">
-              <CopyEmail address={address} lang={lang} />
-              <a href={SOCIAL_LINKS.cvRequest} className="button button-ghost">{id ? "Minta CV" : "Request CV"}</a>
-            </div>
-            <div className="contact-socials">
-              <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
-              <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noreferrer">Instagram ↗</a>
-              <a href={`tel:${SOCIAL_LINKS.phone.replaceAll(/[^+\d]/g, "")}`}>{SOCIAL_LINKS.phone}</a>
-            </div>
-          </div>
+          </details>
         </section>
       </main>
       <footer className="site-shell site-footer">
         <span>Muhamad Rifqi Fadil Itsnain</span>
+        <div className="footer-links">
+          <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+          <a href={`tel:${SOCIAL_LINKS.phone.replaceAll(/[^+\d]/g, "")}`}>{SOCIAL_LINKS.phone}</a>
+        </div>
         <a href="#hero">{id ? "Kembali ke atas" : "Back to top"} <span aria-hidden="true">↑</span></a>
       </footer>
     </div>
