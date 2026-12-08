@@ -449,6 +449,10 @@ export default function PortfolioPage() {
     setTimeout(() => setCopiedEmail(false), 2500);
   };
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const filteredProjects = projectsData.filter((p) => {
     if (activeCategory === "all") return true;
     return p.category === activeCategory;
@@ -553,6 +557,7 @@ export default function PortfolioPage() {
       {/* =========================================================================
           STICKY CLEAN NAVIGATION HEADER
          ========================================================================= */}
+      <a href="#main-content" className="skip-link">{lang === "id" ? "Lewati ke konten utama" : "Skip to main content"}</a>
       <header className="fixed top-0 left-0 right-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           
@@ -586,8 +591,8 @@ export default function PortfolioPage() {
           {/* Desktop Navigation Links */}
           <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium">
             {[
-              { id: "about", label: lang === "id" ? "Tentang" : "About" },
               { id: "projects", label: lang === "id" ? "Proyek" : "Projects" },
+              { id: "about", label: lang === "id" ? "Tentang" : "About" },
               { id: "capabilities", label: lang === "id" ? "Keahlian" : "Skills" },
               { id: "experience", label: lang === "id" ? "Pengalaman" : "Experience" },
               { id: "contact", label: lang === "id" ? "Kontak" : "Contact" }
@@ -616,6 +621,7 @@ export default function PortfolioPage() {
                     ? "bg-white text-blue-600 font-bold shadow-sm"
                     : "text-slate-500 hover:text-slate-900"
                 }`}
+                aria-pressed={lang === "id"}
                 title="Bahasa Indonesia"
               >
                 ID
@@ -627,6 +633,7 @@ export default function PortfolioPage() {
                     ? "bg-white text-blue-600 font-bold shadow-sm"
                     : "text-slate-500 hover:text-slate-900"
                 }`}
+                aria-pressed={lang === "en"}
                 title="English"
               >
                 EN
@@ -636,7 +643,8 @@ export default function PortfolioPage() {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-              aria-label="Toggle navigation menu"
+              aria-label={lang === "id" ? "Menu navigasi" : "Navigation menu"}
+              aria-expanded={mobileMenuOpen}
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 {mobileMenuOpen ? (
@@ -653,8 +661,8 @@ export default function PortfolioPage() {
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-slate-200 bg-white/95 backdrop-blur-xl px-4 py-5 space-y-3 text-sm font-medium">
             {[
-              { id: "about", label: lang === "id" ? "Tentang Saya" : "About" },
               { id: "projects", label: lang === "id" ? "Proyek" : "Projects" },
+              { id: "about", label: lang === "id" ? "Tentang Saya" : "About" },
               { id: "capabilities", label: lang === "id" ? "Keahlian" : "Skills" },
               { id: "experience", label: lang === "id" ? "Pengalaman & Pendidikan" : "Experience & Education" },
               { id: "contact", label: lang === "id" ? "Kontak" : "Contact" }
@@ -685,12 +693,12 @@ export default function PortfolioPage() {
       {/* =========================================================================
           MAIN CONTENT CONTAINER
          ========================================================================= */}
-      <main className="pt-24 sm:pt-28 relative z-10">
+      <main id="main-content" tabIndex={-1} className="pt-20 sm:pt-24 relative z-10">
 
         {/* =========================================================================
             SECTION 01: HERO MASTHEAD (BRIGHT, CLEAN & APPROACHABLE)
            ========================================================================= */}
-        <section id="hero" className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-14 sm:pt-10 sm:pb-20 border-b border-slate-200/80">
+        <section id="hero" className="portfolio-hero max-w-6xl mx-auto px-5 sm:px-10 lg:px-14 py-10 sm:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* Left Column (8 cols) */}
@@ -707,33 +715,15 @@ export default function PortfolioPage() {
               </div>
 
               {/* Name */}
-              <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-slate-900 mb-4 leading-[1.12]">
+              <h1 className="hero-title font-display font-bold mb-5">
                 Muhamad Rifqi Fadil
                 <span className="text-blue-600"> Itsnain</span>
               </h1>
 
-              {/* Mobile Portrait Slot (Empty Frame Ready for Photo) */}
-              <div className="lg:hidden my-4 max-w-xs mx-auto w-full bg-white p-3 rounded-2xl border border-slate-200 shadow-md">
-                <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-gradient-to-b from-slate-50 to-blue-50/40 border-2 border-dashed border-slate-300 flex flex-col items-center justify-center p-4 text-center">
-                  <div className="w-12 h-12 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center mb-3">
-                    <svg className="w-5 h-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                    </svg>
-                  </div>
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">
-                    {lang === "id" ? "Slot Foto Profil" : "Profile Photo Slot"}
-                  </span>
-                  <div className="absolute bottom-2.5 left-2.5 right-2.5 p-2.5 rounded-xl bg-white/95 backdrop-blur-sm border border-slate-200 shadow-sm text-left">
-                    <span className="text-blue-600 block font-mono text-[10px] font-bold">UNIVERSITAS INDONESIA</span>
-                    <span className="text-slate-600 block text-[10px]">DTE FTUI • IPK: 3.60 / 4.00</span>
-                  </div>
-                </div>
-              </div>
-
               {/* Bio Paragraph (Justified & Natural) */}
-              <p className="font-sans text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed max-w-2xl mb-6 text-justify">
+              <p className="hero-bio text-base sm:text-lg leading-relaxed max-w-xl mb-6">
                 {lang === "id"
-                  ? "Mahasiswa Teknik Komputer Universitas Indonesia yang tertarik di bidang Software Engineering, pengembangan web, sistem simulasi, dan pengolahan data berbasis AI. Berawal dari mempelajari cara kerja perangkat keras, kini saya lebih fokus pada perancangan logika sistem dan pengembangan perangkat lunak."
+                  ? "Saya mahasiswa Teknik Komputer Universitas Indonesia. Berangkat dari dasar perangkat keras, saya kini berfokus pada pengembangan web, perancangan sistem perangkat lunak, simulasi, dan pengolahan data berbasis AI."
                   : "Computer Engineering student at Universitas Indonesia focused on Software Engineering, web development, simulation systems, and AI-driven data applications. Starting from hardware fundamentals, I now concentrate on designing practical software systems."}
               </p>
 
@@ -812,40 +802,156 @@ export default function PortfolioPage() {
               </div>
             </div>
 
-            {/* Right Column (4 cols): Desktop Portrait Frame Slot */}
-            <div className="hidden lg:flex lg:col-span-4 flex-col items-end">
-              <div className="w-full max-w-sm bg-white p-3.5 rounded-2xl border border-slate-200 shadow-lg">
-                <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-gradient-to-b from-slate-50 to-blue-50/50 border-2 border-dashed border-slate-300 flex flex-col items-center justify-center p-6 text-center">
-                  <div className="w-16 h-16 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center mb-3">
-                    <svg className="w-7 h-7 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                    </svg>
-                  </div>
-                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 block">
-                    {lang === "id" ? "Slot Foto Profil" : "Profile Photo Slot"}
-                  </span>
-                  <span className="font-mono text-[11px] text-slate-400 block mt-1">
-                    4:5 Portrait Frame
-                  </span>
-
-                  <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-white/95 backdrop-blur-sm border border-slate-200 shadow-sm text-left">
-                    <span className="text-blue-600 block font-mono text-[11px] font-bold">UNIVERSITAS INDONESIA</span>
-                    <span className="text-slate-600 block text-xs">Departemen Teknik Elektro (DTE FTUI)</span>
-                  </div>
-                </div>
-
-                <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between font-mono text-xs text-slate-600 px-1">
-                  <span>S1 TEKNIK KOMPUTER</span>
-                  <span className="text-blue-600 font-bold">IPK: 3.60 / 4.00</span>
-                </div>
-              </div>
-            </div>
+            <aside className="hero-profile lg:col-span-4">
+              <p className="hero-profile-university">Universitas Indonesia</p>
+              <p className="hero-profile-degree">{lang === "id" ? "S1 Teknik Komputer" : "Undergraduate Computer Engineering"}</p>
+              <a href="#experience" className="hero-profile-link">
+                {lang === "id" ? "Pendidikan dan pengalaman" : "Education and experience"}
+                <span aria-hidden="true">↗</span>
+              </a>
+            </aside>
 
           </div>
         </section>
 
         {/* =========================================================================
-            SECTION 02: ABOUT (CLEAN, FRIENDLY & READABLE)
+            SECTION 02: FEATURED PROJECTS GRID (ALL 6 VERIFIED PROJECTS, BRIGHT & VISUAL)
+           ========================================================================= */}
+        <section id="projects" className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 border-b border-slate-200/80">
+          
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+            <div>
+              <span className="font-mono text-xs uppercase tracking-widest text-blue-600 font-semibold block mb-2">
+                {lang === "id" ? "Proyek Pilihan (06)" : "Featured Projects (06)"}
+              </span>
+              <h2 className="font-display text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+                {lang === "id" ? "Karya & Proyek yang Pernah Dibuat" : "Selected Engineering Projects"}
+              </h2>
+            </div>
+
+            {/* Category Filter Tabs */}
+            <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-medium">
+              {[
+                { id: "all", label: lang === "id" ? "Semua" : "All" },
+                { id: "ai_data", label: "AI & Data" },
+                { id: "software_systems", label: lang === "id" ? "Sistem & Aplikasi" : "Systems & Apps" }
+              ].map((c) => (
+                <button
+                  key={c.id}
+                  onClick={() => setActiveCategory(c.id as Category)}
+                  aria-pressed={activeCategory === c.id}
+                  className={`px-3.5 py-1.5 rounded-lg transition-all ${
+                    activeCategory === c.id
+                      ? "bg-white text-blue-600 font-semibold shadow-sm"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  {c.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 2-Column Clean Visual Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+            {filteredProjects.map((p) => (
+              <article
+                key={p.id}
+                className="surface-card portfolio-project rounded-2xl overflow-hidden flex flex-col justify-between"
+              >
+                <div>
+                  {/* Project Screenshot Preview */}
+                  <button
+                    type="button"
+                    aria-label={(lang === "id" ? "Perbesar gambar: " : "Enlarge image: ") + p.imageCaption[lang]}
+                    onClick={() => setActiveImageLightbox({
+                      src: p.image,
+                      title: p.title[lang],
+                      caption: p.imageCaption[lang]
+                    })}
+                    className="project-preview group block relative aspect-video w-full border-b border-slate-200 overflow-hidden cursor-pointer"
+                  >
+                    <img
+                      src={p.image}
+                      loading="lazy"
+                      decoding="async"
+                      alt={p.imageCaption[lang]}
+                      className="w-full h-full object-contain object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                    <div className="absolute top-3 left-3">
+                      <span className="px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-slate-200 font-mono text-[10px] font-semibold text-blue-700 shadow-sm">
+                        {p.badge[lang]}
+                      </span>
+                    </div>
+                    <div className="project-zoom absolute bottom-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity px-2.5 py-1 rounded-md bg-slate-900/80 text-white font-mono text-[10px]">
+                      {lang === "id" ? "Perbesar ↗" : "Zoom ↗"}
+                    </div>
+                  </button>
+
+                  {/* Card Body */}
+                  <div className="p-5 sm:p-6">
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-slate-900 mb-1.5 leading-snug">
+                      {p.title[lang]}
+                    </h3>
+                    <p className="font-sans text-xs text-blue-600 font-medium mb-3">
+                      {p.tagline[lang]}
+                    </p>
+                    <p className="font-sans text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                      {p.description[lang]}
+                    </p>
+
+                    <p className="project-contribution text-sm leading-relaxed mb-4">
+                      <strong>{lang === "id" ? "Kontribusi saya" : "My contribution"}</strong>
+                      {p.documentation[lang].contribution}
+                    </p>
+
+                    {/* Tech Pills */}
+                    <div className="flex flex-wrap gap-1.5">
+                      {p.tech.slice(0, 5).map((t) => (
+                        <span
+                          key={t}
+                          className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-mono"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Action Footer */}
+                <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+                  <button
+                    onClick={() => setActiveProjectModal(p)}
+                    className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold transition-colors flex items-center gap-1.5"
+                  >
+                    <span>{lang === "id" ? "Detail Proyek" : "Project Details"}</span>
+                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+
+                  {p.docs.map((doc) => (
+                    <button
+                      key={doc.url}
+                      onClick={() => setActiveDocPreview({ projectTitle: p.title[lang], doc })}
+                      className="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-xs font-medium transition-colors flex items-center gap-1.5"
+                    >
+                      <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                      <span>{doc.label[lang]}</span>
+                    </button>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+
+        </section>
+
+        {/* =========================================================================
+            SECTION 03: ABOUT (CLEAN, FRIENDLY & READABLE)
            ========================================================================= */}
         <section id="about" className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 border-b border-slate-200/80">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -900,7 +1006,7 @@ export default function PortfolioPage() {
                       <span className="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
                       <span>{card.title}</span>
                     </h3>
-                    <p className="font-sans text-xs text-slate-600 leading-relaxed text-justify">
+                    <p className="font-sans text-xs text-slate-600 leading-relaxed">
                       {card.text}
                     </p>
                   </div>
@@ -908,132 +1014,6 @@ export default function PortfolioPage() {
               </div>
             </div>
           </div>
-        </section>
-
-        {/* =========================================================================
-            SECTION 03: FEATURED PROJECTS GRID (ALL 6 VERIFIED PROJECTS, BRIGHT & VISUAL)
-           ========================================================================= */}
-        <section id="projects" className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 border-b border-slate-200/80">
-          
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
-            <div>
-              <span className="font-mono text-xs uppercase tracking-widest text-blue-600 font-semibold block mb-2">
-                {lang === "id" ? "Proyek Pilihan (06)" : "Featured Projects (06)"}
-              </span>
-              <h2 className="font-display text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-                {lang === "id" ? "Karya & Proyek yang Pernah Dibuat" : "Selected Engineering Projects"}
-              </h2>
-            </div>
-
-            {/* Category Filter Tabs */}
-            <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-medium">
-              {[
-                { id: "all", label: lang === "id" ? "Semua (06)" : "All (06)" },
-                { id: "ai_data", label: "AI & Data" },
-                { id: "software_systems", label: lang === "id" ? "Sistem & Aplikasi" : "Systems & Apps" }
-              ].map((c) => (
-                <button
-                  key={c.id}
-                  onClick={() => setActiveCategory(c.id as Category)}
-                  className={`px-3.5 py-1.5 rounded-lg transition-all ${
-                    activeCategory === c.id
-                      ? "bg-white text-blue-600 font-semibold shadow-sm"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  {c.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* 2-Column Clean Visual Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
-            {filteredProjects.map((p) => (
-              <article
-                key={p.id}
-                className="surface-card rounded-2xl overflow-hidden flex flex-col justify-between"
-              >
-                <div>
-                  {/* Project Screenshot Preview */}
-                  <div
-                    onClick={() => setActiveImageLightbox({
-                      src: p.image,
-                      title: p.title[lang],
-                      caption: p.imageCaption[lang]
-                    })}
-                    className="group relative aspect-video w-full bg-slate-100 border-b border-slate-200 overflow-hidden cursor-pointer"
-                  >
-                    <img
-                      src={p.image}
-                      alt={p.imageCaption[lang]}
-                      className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
-                    <div className="absolute top-3 left-3">
-                      <span className="px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-slate-200 font-mono text-[10px] font-semibold text-blue-700 shadow-sm">
-                        {p.badge[lang]}
-                      </span>
-                    </div>
-                    <div className="absolute bottom-2.5 right-2.5 opacity-0 group-hover:opacity-100 transition-opacity px-2.5 py-1 rounded-md bg-slate-900/80 text-white font-mono text-[10px]">
-                      {lang === "id" ? "Perbesar ↗" : "Zoom ↗"}
-                    </div>
-                  </div>
-
-                  {/* Card Body */}
-                  <div className="p-5 sm:p-6">
-                    <h3 className="font-display text-lg sm:text-xl font-bold text-slate-900 mb-1.5 leading-snug">
-                      {p.title[lang]}
-                    </h3>
-                    <p className="font-sans text-xs text-blue-600 font-medium mb-3">
-                      {p.tagline[lang]}
-                    </p>
-                    <p className="font-sans text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 text-justify">
-                      {p.description[lang]}
-                    </p>
-
-                    {/* Tech Pills */}
-                    <div className="flex flex-wrap gap-1.5">
-                      {p.tech.slice(0, 5).map((t) => (
-                        <span
-                          key={t}
-                          className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-mono"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Action Footer */}
-                <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
-                  <button
-                    onClick={() => setActiveProjectModal(p)}
-                    className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold transition-colors flex items-center gap-1.5"
-                  >
-                    <span>{lang === "id" ? "Detail Proyek" : "Project Details"}</span>
-                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
-                    </svg>
-                  </button>
-
-                  {p.docs.map((doc) => (
-                    <button
-                      key={doc.url}
-                      onClick={() => setActiveDocPreview({ projectTitle: p.title[lang], doc })}
-                      className="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-xs font-medium transition-colors flex items-center gap-1.5"
-                    >
-                      <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                      </svg>
-                      <span>{doc.label[lang]}</span>
-                    </button>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-
         </section>
 
         {/* =========================================================================
@@ -1047,7 +1027,7 @@ export default function PortfolioPage() {
             <h2 className="font-display text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-2">
               {lang === "id" ? "Teknologi yang Biasa Dipakai" : "Tools & Technologies"}
             </h2>
-            <p className="font-sans text-sm text-slate-600 max-w-xl text-justify">
+            <p className="font-sans text-sm text-slate-600 max-w-xl">
               {lang === "id"
                 ? "Kumpulan bahasa pemrograman, framework, dan tools yang saya gunakan di proyek kuliah maupun hackathon."
                 : "Languages, frameworks, and tools I actively use across engineering coursework and hackathon builds."}
@@ -1061,7 +1041,7 @@ export default function PortfolioPage() {
                   <h3 className="font-display text-base font-bold text-slate-900 mb-1.5">
                     {grp.title[lang]}
                   </h3>
-                  <p className="font-sans text-xs text-slate-600 leading-relaxed mb-4 text-justify">
+                  <p className="font-sans text-xs text-slate-600 leading-relaxed mb-4">
                     {grp.desc[lang]}
                   </p>
                 </div>
@@ -1109,7 +1089,7 @@ export default function PortfolioPage() {
                 <p className="font-mono text-xs text-slate-500 mb-3">
                   Fakultas Teknik, Departemen Teknik Elektro (DTE FTUI) • IPK Kumulatif: <strong className="text-blue-600">3.60 / 4.00</strong>
                 </p>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-justify">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   {lang === "id"
                     ? "Mempelajari dasar-dasar sistem komputer secara menyeluruh, mulai dari Pemrograman Berorientasi Objek (Java), Struktur Data & Algoritma, Arsitektur Komputer (MIPS), Bahasa C, Basis Data (PostgreSQL), Big Data (Hadoop), hingga Keamanan Jaringan."
                     : "Pursuing coursework across Computer Systems Engineering: Object-Oriented Programming (Java), Data Structures & Algorithms, Computer Architecture (MIPS), C Programming, Relational Databases (PostgreSQL), Big Data (Hadoop), and Network Security."}
@@ -1128,7 +1108,7 @@ export default function PortfolioPage() {
                 <p className="font-sans text-xs font-semibold text-blue-600 mb-3">
                   {lang === "id" ? "Bendahara Bidang RETRO (Rohani Islam Elektro)" : "Treasurer of RETRO Division (Rohani Islam Elektro)"}
                 </p>
-                <ul className="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside text-justify">
+                <ul className="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside">
                   {lang === "id" ? (
                     <>
                       <li>Mengelola pencatatan keuangan, arus kas, serta pemasukan dan pengeluaran dana untuk program kerja Bidang RETRO IME FTUI.</li>
@@ -1157,7 +1137,7 @@ export default function PortfolioPage() {
                 <p className="font-sans text-xs font-semibold text-blue-600 mb-3">
                   {lang === "id" ? "Divisi K3 (Keselamatan & Keamanan)" : "Safety & Security Division (K3)"}
                 </p>
-                <ul className="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside text-justify">
+                <ul className="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside">
                   {lang === "id" ? (
                     <>
                       <li>Menyiapkan jalur evakuasi dan prosedur keamanan lokasi acara Pelepasan Sarjana Baru FTUI.</li>
@@ -1192,7 +1172,7 @@ export default function PortfolioPage() {
                   ? "Terbuka untuk Diskusi & Peluang Kerja Sama"
                   : "Let's Connect and Collaborate"}
               </h2>
-              <p className="font-sans text-sm sm:text-base text-slate-600 mb-7 leading-relaxed text-justify">
+              <p className="font-sans text-sm sm:text-base text-slate-600 mb-7 leading-relaxed">
                 {lang === "id"
                   ? "Saat ini saya terbuka untuk peluang magang di bidang Software Engineering maupun Data Engineering, kolaborasi proyek, atau sekadar ngobrol santai seputar teknologi."
                   : "I am currently open to software engineering and data engineering internship opportunities, project collaborations, or technical discussions."}
@@ -1382,7 +1362,7 @@ export default function PortfolioPage() {
                 <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 mb-2">
                   {lang === "id" ? "Cara Kerja & Arsitektur" : "System Architecture"}
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed p-4 rounded-xl bg-slate-50 border border-slate-200 text-justify">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed p-4 rounded-xl bg-slate-50 border border-slate-200">
                   {activeProjectModal.documentation[lang].architecture}
                 </p>
               </div>
@@ -1391,7 +1371,7 @@ export default function PortfolioPage() {
                 <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 mb-2">
                   {lang === "id" ? "Peran & Kontribusi Saya" : "My Contribution"}
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed p-4 rounded-xl bg-blue-50/40 border border-blue-100 text-justify">
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed p-4 rounded-xl bg-blue-50/40 border border-blue-100">
                   {activeProjectModal.documentation[lang].contribution}
                 </p>
               </div>
@@ -1400,7 +1380,7 @@ export default function PortfolioPage() {
                 <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 mb-2">
                   {lang === "id" ? "Tantangan & Solusi" : "Challenges & Solutions"}
                 </h4>
-                <ul className="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside text-justify">
+                <ul className="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside">
                   {activeProjectModal.documentation[lang].keyChallenges.map((c, i) => (
                     <li key={i} className="leading-relaxed">{c}</li>
                   ))}
@@ -1411,7 +1391,7 @@ export default function PortfolioPage() {
                 <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 mb-2">
                   {lang === "id" ? "Hasil yang Dibuat" : "Deliverables"}
                 </h4>
-                <ul className="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside text-justify">
+                <ul className="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside">
                   {activeProjectModal.documentation[lang].deliverables.map((d, i) => (
                     <li key={i} className="leading-relaxed">{d}</li>
                   ))}
