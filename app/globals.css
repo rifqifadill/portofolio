@@ -136,6 +136,15 @@ a, button {
   background: var(--soft);
 }
 
+.profile-band {
+  border-bottom: 1px solid var(--line);
+  background: #e3edff;
+}
+
+.home-content > .section-shell:first-child {
+  border-top: 0;
+}
+
 .home-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
