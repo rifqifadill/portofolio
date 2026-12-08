@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CopyEmail, ProjectIndex } from "./project-index";
 import { projectsData, skillGroups, SOCIAL_LINKS, type Language } from "./portfolio-data";
 import { SiteHeader } from "./site-header";
@@ -25,13 +24,9 @@ export function Home({ lang }: { lang: Language }) {
             <p className="hero-role">{id ? "Mahasiswa Teknik Komputer di Universitas Indonesia" : "Computer Engineering student at Universitas Indonesia"}</p>
             <p className="hero-summary">
               {id
-                ? <>Di <Link href="/id/projects/lapak-ui">Lapak UI</Link> saya mengerjakan katalog dan alur reservasi. Di <Link href="/id/projects/katup">KATUP</Link> saya membangun jaringan jalan dan visualisasi simulasi lalu lintas.</>
-                : <>I built catalog and reservation features for <Link href="/en/projects/lapak-ui">Lapak UI</Link> and worked on the road network and traffic simulation visuals for <Link href="/en/projects/katup">KATUP</Link>.</>}
+                ? "Saya tertarik pada pengembangan perangkat lunak dan pengolahan data. Saya senang memahami cara aplikasi bekerja, dari antarmuka yang digunakan orang hingga bagaimana data diolah di baliknya."
+                : "I’m interested in software development and data. I enjoy understanding how applications work, from the interfaces people use to how data is processed behind the scenes."}
             </p>
-            <div className="hero-actions">
-              <a href={SOCIAL_LINKS.cvRequest} className="button button-primary">{id ? "Minta CV via email" : "Request CV by email"} <span aria-hidden="true">↗</span></a>
-              <a href="#projects" className="text-link">{id ? "Lihat proyek" : "View projects"} <span aria-hidden="true">↓</span></a>
-            </div>
           </div>
 
           <aside id="contact" className="quick-contact" aria-labelledby="contact-heading">
@@ -43,6 +38,7 @@ export function Home({ lang }: { lang: Language }) {
               <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
               <a href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
             </div>
+            <a href={SOCIAL_LINKS.cvRequest} className="button button-primary contact-cv">{id ? "Minta CV via email" : "Request CV by email"} <span aria-hidden="true">↗</span></a>
           </aside>
         </section>
 

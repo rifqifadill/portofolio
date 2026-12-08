@@ -139,7 +139,7 @@ a, button {
 .home-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
-  align-items: end;
+  align-items: start;
   gap: clamp(1.5rem, 5vw, 4.5rem);
   padding-block: clamp(2.4rem, 5.5vw, 5rem) clamp(2rem, 4.4vw, 3.5rem);
 }
@@ -173,25 +173,10 @@ a, button {
   color: var(--muted);
 }
 
-.hero-summary a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: .18em;
-}
-
-.hero-actions, .contact-actions {
+.contact-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .5rem .75rem;
-  margin-top: 1.2rem;
-}
-
-.hero-actions .text-link {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: .35rem;
 }
 
 .button {
@@ -583,6 +568,10 @@ a, button {
   align-items: center;
 }
 
+.contact-cv {
+  margin-top: .3rem;
+}
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;
@@ -857,15 +846,6 @@ html:has(.preview-dialog[open]) {
 }
 
 @media (max-width: 540px) {
-  .hero-actions {
-    gap: .5rem;
-  }
-
-  .hero-actions .button {
-    gap: .45rem;
-    padding-inline: .75rem;
-  }
-
   .project-track {
     grid-auto-columns: 86%;
     gap: .7rem;
