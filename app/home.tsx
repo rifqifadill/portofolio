@@ -61,14 +61,6 @@ export function Home({ lang }: { lang: Language }) {
                 <p>{id ? "Menyusun anggaran kegiatan, mencatat arus kas, dan menyiapkan laporan keuangan bidang." : "Planned event budgets, tracked cash flow, and prepared financial reports for the division."}</p>
               </div>
             </li>
-            <li>
-              <p className="experience-date">{id ? "Februari 2025" : "February 2025"}</p>
-              <div>
-                <h3>Pelepasan Sarjana Baru (PSB FTUI)</h3>
-                <p className="experience-role">{id ? "Divisi Keselamatan & Keamanan" : "Safety & Security Division"}</p>
-                <p>{id ? "Menyiapkan jalur evakuasi dan membantu mengatur arus lebih dari 500 wisudawan dan tamu." : "Prepared evacuation routes and helped manage the flow of more than 500 graduates and guests."}</p>
-              </div>
-            </li>
           </ol>
         </section>
 
