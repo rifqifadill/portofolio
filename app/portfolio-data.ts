@@ -73,6 +73,11 @@ export const projectsData: Project[] = [
     tech: ["Next.js 16", "Python FastAPI", "FAISS RAG", "Scikit-Learn", "Supabase", "Tailwind CSS"],
     docs: [
       {
+        label: { id: "Presentasi Hackathon (PDF)", en: "Hackathon Presentation (PDF)" },
+        url: "/docs/healthauth-presentation.pdf",
+        meta: { id: "PDF • 13 slide", en: "PDF • 13 slides" }
+      },
+      {
         label: { id: "Proposal Hackathon (PDF)", en: "Hackathon Proposal (PDF)" },
         url: "/docs/healthauth-proposal.pdf",
         meta: { id: "PDF • 15 Hal", en: "PDF • 15 Pages" }
@@ -140,14 +145,14 @@ export const projectsData: Project[] = [
     tech: ["Eclipse SUMO", "Python (TraCI)", "Multi-Agent Systems", "Netconvert", "Traffic Engineering"],
     docs: [
       {
-        label: { id: "Slide Presentasi (PDF)", en: "Presentation Deck (PDF)" },
+        label: { id: "Presentasi Final (PDF)", en: "Final Presentation (PDF)" },
         url: "/docs/katup-presentation.pdf",
-        meta: { id: "PDF • 33 Slide", en: "PDF • 33 Slides" }
+        meta: { id: "PDF • 32 slide", en: "PDF • 32 slides" }
       },
       {
-        label: { id: "Laporan Teknis Bab 1–5 (PDF)", en: "Engineering Report Ch. 1–5 (PDF)" },
+        label: { id: "Laporan Teknis Final (Bab 1–5)", en: "Final Engineering Report (Chapters 1–5)" },
         url: "/docs/katup-engineering-report.pdf",
-        meta: { id: "PDF • 47 Hal", en: "PDF • 47 Pages" }
+        meta: { id: "PDF • 41 halaman", en: "PDF • 41 pages" }
       }
     ],
     documentation: {
@@ -161,25 +166,25 @@ export const projectsData: Project[] = [
         deliverables: [
           "Sistem kendali multi-agen Python TraCI (katup_controller.py).",
           "Generator peta jaringan jalan multi-simpang lengkap dengan visualisasi Kali Ciliwung dan area galian.",
-          "Laporan teknis 38 halaman (Bab 1–4) beserta draf rancangan kerja sama (MoU) dengan Dishub DKI Jakarta."
+          "Laporan teknis final (Bab 1–5) yang mencakup pengujian sistem dan evaluasi simulasi."
         ],
         contribution: "Membangun topologi jaringan jalan Tahap 1, merancang visual koridor jalan Tahap 5 (build_network.py), serta menulis laporan progres Bab 4 dan draf MoU.",
-        metrics: "Mengurangi waktu tunda perjalanan kendaraan hingga 28% dibanding lampu lalu lintas statis"
+        metrics: "Rata-rata dari empat simulasi menunjukkan perjalanan yang selesai naik 60,3% dan waktu tunggu turun 40,6% dibandingkan lampu lalu lintas dengan durasi tetap."
       },
       en: {
         architecture: "Bidirectional TCP/IP Protocol: Eclipse SUMO C++ engine operates in lockstep synchronization with Python katup_controller.py via TraCI socket commands. AgenPengamat samples induction loops per second, AgenKatup throttles upstream green intervals, and AgenRute reassigns routes to bypass arterials.",
         keyChallenges: [
-          "Mitigating backward-propagating shockwaves and upstream junction lockup during abrupt 3-to-1 lane drops.",
+          "Preventing queues from blocking upstream intersections when the road narrows from two lanes to one.",
           "Ensuring adaptive signal phase transitions satisfy minimum safety clearance intervals.",
           "Developing a procedural network compiler (build_network.py) synthesizing SUMO node, edge, and connection XML definitions."
         ],
         deliverables: [
           "Autonomous Python TraCI multi-agent daemon (katup_controller.py).",
           "Procedural multi-intersection urban network compiler including waterway and construction obstacle polygons.",
-          "Comprehensive 38-page technical engineering report (Chapters 1–4) and Dishub DKI Jakarta MoU draft."
+          "Final engineering report (Chapters 1–5), including system tests and simulation results."
         ],
         contribution: "Developed Stage 1 core 4-way intersection topology, Stage 5 realistic urban corridor visual compiler, and authored Chapter 4 TraCI progress deliverables.",
-        metrics: "Up to 28% vehicle transit delay reduction vs fixed-time signal cycles"
+        metrics: "Across four simulation runs, completed trips increased by 60.3% and average waiting time fell by 40.6% compared with fixed-time signals."
       }
     }
   },
