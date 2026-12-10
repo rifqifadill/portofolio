@@ -29,22 +29,16 @@ export function Home({ lang }: { lang: Language }) {
             </p>
           </div>
 
-          <div className="profile-mark" aria-hidden="true">
-            <span>RF</span>
-          </div>
-
           <aside id="contact" className="quick-contact" aria-labelledby="contact-heading">
-            <div>
-              <h2 id="contact-heading">{id ? "Kontak" : "Contact"}</h2>
-              <a href={SOCIAL_LINKS.email} className="contact-email">{address} <span aria-hidden="true">↗</span></a>
-              <p className="availability">{id ? "Terbuka untuk magang" : "Open to internships"}</p>
-            </div>
+            <h2 id="contact-heading">{id ? "Kontak" : "Contact"}</h2>
+            <a href={SOCIAL_LINKS.email} className="contact-email">{address} <span aria-hidden="true">↗</span></a>
+            <p className="availability">{id ? "Terbuka untuk magang" : "Open to internships"}</p>
             <div className="contact-actions">
               <CopyEmail address={address} lang={lang} />
               <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
               <a href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-              <a href={SOCIAL_LINKS.cvRequest} className="button button-primary contact-cv">{id ? "Minta CV via email" : "Request CV by email"} <span aria-hidden="true">↗</span></a>
             </div>
+            <a href={SOCIAL_LINKS.cvRequest} className="button button-primary contact-cv">{id ? "Minta CV via email" : "Request CV by email"} <span aria-hidden="true">↗</span></a>
           </aside>
         </section>
 
