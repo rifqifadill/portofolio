@@ -34,9 +34,9 @@ function rasterize(word: string, columns: number, rows: number, family: string) 
 export function DotBoard({ lang }: { lang: Language }) {
   const id = lang === "id";
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [choice, setChoice] = useState<boolean | null>(null);
-  const reduced = useSyncExternalStore(subscribe, () => window.matchMedia(reducedQuery).matches, () => false);
-  const playing = choice ?? !reduced;
+  const [playing, setPlaying] = useState(true);
+  // With reduced motion the words still change, but dots only resize in place: no sweep, wave, or ripple.
+  const calm = useSyncExternalStore(subscribe, () => window.matchMedia(reducedQuery).matches, () => false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -90,11 +90,11 @@ export function DotBoard({ lang }: { lang: Language }) {
           // The new word sweeps in from the left with a slightly ragged edge.
           const ragged = ((column * 7 + row * 13) % 11) / 11;
           const start = (column / columns) * 0.6 + ragged * 0.12;
-          const raw = Math.min(1, Math.max(0, (clock / SWEEP_MS - start) / 0.28));
+          const raw = calm ? Math.min(1, clock / SWEEP_MS) : Math.min(1, Math.max(0, (clock / SWEEP_MS - start) / 0.28));
           const progress = raw * raw * (3 - 2 * raw);
           const on = before[index] + (current[index] - before[index]) * progress;
 
-          let swell = Math.sin(column * 0.19 + row * 0.13 - time * 1.7) * 0.035 + Math.sin(raw * Math.PI) * 0.12;
+          let swell = calm ? 0 : Math.sin(column * 0.19 + row * 0.13 - time * 1.7) * 0.035 + Math.sin(raw * Math.PI) * 0.12;
           let dx = 0;
           let dy = 0;
           if (pointer.strength > 0.01) {
@@ -150,11 +150,11 @@ export function DotBoard({ lang }: { lang: Language }) {
       return { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
     };
     const move = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
+      if (calm || event.pointerType === "touch") return;
       Object.assign(pointer, locate(event), { target: 1 });
     };
     const leave = () => { pointer.target = 0; };
-    const press = (event: PointerEvent) => { if (playing) ripples.push({ ...locate(event), age: 0 }); };
+    const press = (event: PointerEvent) => { if (playing && !calm) ripples.push({ ...locate(event), age: 0 }); };
 
     const resize = new ResizeObserver(build);
     const viewport = new IntersectionObserver(([entry]) => {
@@ -177,12 +177,13 @@ export function DotBoard({ lang }: { lang: Language }) {
       canvas.removeEventListener("pointerleave", leave);
       canvas.removeEventListener("pointerdown", press);
     };
-  }, [id, playing]);
+  }, [id, playing, calm]);
 
   return (
     <div className="board">
       <canvas ref={canvasRef} role="img" aria-label={id ? "Papan titik yang bergantian membentuk kata Rifqi, aplikasi, dan data" : "A board of dots spelling Rifqi, apps, and data in turn"} />
-      <button type="button" className="button button-light" onClick={() => setChoice(!playing)}>{playing ? (id ? "Jeda" : "Pause") : (id ? "Jalankan" : "Play")}</button>
+      {/* Appears on keyboard focus, so the motion can still be stopped */}
+      <button type="button" className="button button-light" onClick={() => setPlaying(!playing)}>{playing ? (id ? "Jeda" : "Pause") : (id ? "Jalankan" : "Play")}</button>
     </div>
   );
 }

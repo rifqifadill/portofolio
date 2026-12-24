@@ -902,6 +902,11 @@ html:has(.preview-dialog[open]) {
   right: max(1.25rem, calc((100% - 1200px) / 2));
 }
 
+.board .button:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Projects: the two side glows take the colours of the project in the centre */
 @property --glow-left {
   syntax: "<color>";
