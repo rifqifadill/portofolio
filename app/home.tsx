@@ -92,7 +92,7 @@ export function Home({ lang }: { lang: Language }) {
             </ol>
           </section>
 
-          <section id="projects" className="dark-band projects-band">
+          <section id="projects" className="projects-band">
             <div className="site-shell projects-intro">
               <p className="serif kicker">{id ? "Proyek" : "Projects"}</p>
               <h2 className="section-title">{id ? "Karya pilihan" : "Selected works"}</h2>
@@ -116,18 +116,31 @@ export function Home({ lang }: { lang: Language }) {
             <h2 className="section-title">{id ? "Pengalaman & pendidikan" : "Experience & education"}</h2>
             <div className="experience-grid">
               <article className="experience-card experience-campus">
-                <p className="tag">2024 – {id ? "sekarang" : "present"}</p>
-                <h3>Universitas Indonesia</h3>
-                <p>{id ? "S1 Teknik Komputer, Fakultas Teknik, Depok." : "Computer Engineering undergraduate, Faculty of Engineering, Depok."}</p>
-                <p className="experience-figure"><strong>{id ? "3,60" : "3.60"}</strong> {id ? "IPK dari 4,00" : "GPA out of 4.00"}</p>
+                <div>
+                  <p className="tag">2024 – {id ? "sekarang" : "present"}</p>
+                  <h3>Universitas Indonesia</h3>
+                  <p className="serif experience-role">{id ? "S1 Teknik Komputer" : "Computer Engineering"}</p>
+                  <p className="experience-note">{id ? "Fakultas Teknik, Depok" : "Undergraduate, Faculty of Engineering, Depok"}</p>
+                </div>
+                <div className="gpa">
+                  <svg aria-hidden="true" viewBox="-100 -100 200 200">
+                    {/* 40 dots for a 4.00 scale, 36 lit for 3.60 */}
+                    {Array.from({ length: 40 }, (_, dot) => (
+                      <circle key={dot} cy="-92" r="4.2" transform={`rotate(${dot * 9})`} className={dot < 36 ? "gpa-lit" : undefined} style={{ "--dot": dot } as React.CSSProperties} />
+                    ))}
+                  </svg>
+                  <p><strong className="serif">{id ? "3,60" : "3.60"}</strong> {id ? "IPK dari 4,00" : "GPA out of 4.00"}</p>
+                </div>
               </article>
-              <article className="experience-card">
+              <article className="experience-card experience-org">
                 <p className="tag">2025</p>
                 <h3>Ikatan Mahasiswa Elektro (IME FTUI)</h3>
-                <p>
-                  <strong>{id ? "Bendahara Bidang RETRO." : "RETRO Division Treasurer."}</strong>{" "}
-                  {id ? "Menyusun anggaran kegiatan, mencatat arus kas, dan menyiapkan laporan keuangan bidang." : "Planned event budgets, tracked cash flow, and prepared financial reports for the division."}
-                </p>
+                <p className="serif experience-role">{id ? "Bendahara Bidang RETRO" : "RETRO Division Treasurer"}</p>
+                <ul>
+                  <li>{id ? "Menyusun anggaran kegiatan" : "Planned event budgets"}</li>
+                  <li>{id ? "Mencatat arus kas" : "Tracked cash flow"}</li>
+                  <li>{id ? "Menyiapkan laporan keuangan bidang" : "Prepared the division’s financial reports"}</li>
+                </ul>
               </article>
             </div>
           </section>

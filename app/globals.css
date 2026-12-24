@@ -33,7 +33,7 @@ body {
   line-height: 1.6;
 }
 
-h1, h2, h3, .wordmark, .statement, .carousel-figure strong, .experience-figure strong, .contact-email, .tech-strip, .process li > span, .board canvas {
+h1, h2, h3, .wordmark, .statement, .carousel-figure strong, .contact-email, .tech-strip, .process li > span, .board canvas {
   font-family: var(--font-display), "Segoe UI", sans-serif;
 }
 
@@ -634,6 +634,7 @@ html:has(.preview-dialog[open]) {
 .serif {
   font-family: var(--font-accent), Georgia, serif;
   font-style: italic;
+  font-variant-numeric: lining-nums;
   font-weight: 500;
 }
 
@@ -919,6 +920,9 @@ html:has(.preview-dialog[open]) {
 .projects-band {
   padding-block: clamp(4rem, 9vw, 8rem) clamp(3.5rem, 7vw, 6rem);
   overflow: clip;
+  background:
+    linear-gradient(to bottom, var(--paper), transparent 24%, transparent 76%, var(--paper)),
+    radial-gradient(75% 55% at 50% 52%, #5b80ff, #93adff 45%, #d3deff);
 }
 
 .contact-top {
@@ -940,7 +944,7 @@ html:has(.preview-dialog[open]) {
 .projects-intro > p:last-child {
   max-width: 38rem;
   margin-inline: auto;
-  color: #c3cddb;
+  color: #22335a;
 }
 
 .carousel-stage {
@@ -1043,19 +1047,19 @@ html:has(.preview-dialog[open]) {
   width: 20px;
   height: 3px;
   border-radius: 3px;
-  background: #5d6f88;
+  background: #6177b8;
   content: "";
 }
 
 .carousel-dots button[aria-current]::before {
-  background: var(--glow);
+  background: var(--night);
 }
 
 .carousel-detail {
   width: min(100% - 2.5rem, 1200px);
   margin: clamp(2.5rem, 5vw, 4rem) auto 0;
   padding-top: 1.75rem;
-  border-top: 1px solid #34465f;
+  border-top: 1px solid #a9baea;
 }
 
 .carousel-detail > div {
@@ -1068,12 +1072,12 @@ html:has(.preview-dialog[open]) {
 
 .carousel-figure {
   max-width: 20rem;
-  color: #c3cddb;
+  color: #22335a;
 }
 
 .carousel-figure strong {
   display: block;
-  color: var(--glow);
+  color: #132a86;
   font-size: clamp(2.6rem, 5vw, 4.2rem);
   font-weight: 500;
   letter-spacing: -.03em;
@@ -1093,7 +1097,7 @@ html:has(.preview-dialog[open]) {
 
 .carousel-badge {
   margin-top: .5rem;
-  color: #a9b7c9;
+  color: #3a4c74;
   font-size: .875rem;
 }
 
@@ -1217,29 +1221,84 @@ html:has(.preview-dialog[open]) {
   line-height: 1.12;
 }
 
-.experience-card > p:not(.tag) {
-  max-width: 30rem;
+.experience-role {
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  letter-spacing: -.02em;
+  line-height: 1.1;
 }
 
 .experience-campus {
-  background: var(--accent);
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: radial-gradient(75% 95% at 88% 100%, #6f8fff, #3357e8 45%, transparent), linear-gradient(135deg, #132a86, var(--accent));
   color: #fff;
 }
 
-.experience-figure {
-  margin-top: auto;
+.experience-campus > div:first-child {
+  flex: 1 1 15rem;
 }
 
-.experience-figure strong {
+.experience-campus .experience-role {
+  color: var(--glow);
+}
+
+.experience-note {
+  margin-top: .75rem;
+}
+
+.gpa {
+  position: relative;
+  display: grid;
+  width: min(100%, 18.5rem);
+  aspect-ratio: 1;
+  align-self: end;
+  place-items: center;
+  text-align: center;
+}
+
+.gpa svg {
+  position: absolute;
+  inset: 0;
+  fill: rgb(255 255 255 / 30%);
+}
+
+.gpa-lit {
+  fill: #fff;
+}
+
+.gpa strong {
   display: block;
-  font-size: clamp(4.5rem, 11vw, 9rem);
+  font-size: 6.6rem;
+  letter-spacing: -.05em;
+  line-height: .95;
+}
+
+.experience-org {
+  background: radial-gradient(90% 80% at 100% 0, #b9c8ff, transparent), linear-gradient(#e6ebff, #fff);
+}
+
+.experience-org .experience-role {
+  color: var(--accent);
+}
+
+.experience-org ul {
+  margin-top: auto;
+  padding-top: 2rem;
+}
+
+.experience-org li {
+  padding-block: .7rem;
+  border-top: 1px solid #c3cff5;
   font-weight: 500;
-  letter-spacing: -.04em;
-  line-height: 1.16;
 }
 
 /* Contact */
 .contact-band {
+  background:
+    radial-gradient(90% 46% at 50% 112%, #6f8fff, #3357e8 45%, transparent),
+    linear-gradient(var(--accent), #132a86 55%, #1a37b4);
   padding-top: clamp(4rem, 8vw, 7rem);
 }
 
@@ -1254,7 +1313,7 @@ html:has(.preview-dialog[open]) {
   display: block;
   width: fit-content;
   margin-top: clamp(2.5rem, 6vw, 5rem);
-  color: var(--glow);
+  color: #fff;
   font-size: clamp(1.35rem, 7.4vw, 6.2rem);
   font-weight: 500;
   letter-spacing: -.02em;
@@ -1262,7 +1321,7 @@ html:has(.preview-dialog[open]) {
 }
 
 .contact-email:hover {
-  color: #fff;
+  color: var(--glow);
 }
 
 .contact-footer {
@@ -1271,12 +1330,12 @@ html:has(.preview-dialog[open]) {
   gap: 2rem;
   margin-top: clamp(2.5rem, 5vw, 4rem);
   padding-block: 2rem 2.5rem;
-  border-top: 1px solid #34465f;
+  border-top: 1px solid #7d97f7;
   font-size: .925rem;
 }
 
 .contact-footer p {
-  color: #a9b7c9;
+  color: #dce4ff;
 }
 
 .contact-footer a {
@@ -1689,6 +1748,16 @@ html:has(.preview-dialog[open]) {
         animation-range: cover 42% cover 58%;
       }
 
+      .gpa {
+        view-timeline: --gpa;
+      }
+
+      .gpa-lit {
+        animation: dot-on linear both;
+        animation-timeline: --gpa;
+        animation-range: cover calc(22% + var(--dot) * .7%) cover calc(26% + var(--dot) * .7%);
+      }
+
       .experience-card {
         animation: card-up linear both;
         animation-timeline: view();
@@ -1808,4 +1877,8 @@ html:has(.preview-dialog[open]) {
 
 .site-footer .text-link {
   padding-block: .65rem;
+}
+
+@keyframes dot-on {
+  from { fill: rgb(255 255 255 / 30%); }
 }
