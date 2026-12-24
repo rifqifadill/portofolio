@@ -14,13 +14,14 @@ export function SiteHeader({ lang, projectId }: { lang: Language; projectId?: st
       <div className="site-shell header-inner">
         <Link href={home} className="wordmark">
           <Image src="/logo.svg" alt="" width={32} height={32} unoptimized />
-          <span>Muhamad Rifqi</span>
+          <span className="name-full">Muhamad Rifqi Fadil Itsnain</span>
+          <span className="name-short">Rifqi Fadil</span>
         </Link>
         <SectionNav
           label={id ? "Navigasi utama" : "Main navigation"}
           links={[
+            { hash: "projects", href: section("projects"), label: id ? "Proyek" : "Projects" },
             { hash: "experience", href: section("experience"), label: id ? "Pengalaman" : "Experience", className: "desktop-nav" },
-            { hash: "projects", href: section("projects"), label: id ? "Proyek" : "Work" },
             { hash: "contact", href: section("contact"), label: id ? "Kontak" : "Contact", className: "contact-nav" },
           ]}
         />

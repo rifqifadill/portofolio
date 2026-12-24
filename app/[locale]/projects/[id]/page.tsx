@@ -55,7 +55,8 @@ export default async function CaseStudy({ params }: Props) {
       <div lang={lang}>
         <a className="skip-link" href="#main-content">{id ? "Lewati ke konten" : "Skip to content"}</a>
         <SiteHeader lang={lang} projectId={project.id} />
-        <main id="main-content" tabIndex={-1} className="site-shell case-study">
+        <main id="main-content" tabIndex={-1} className="case-study">
+          <div className="case-hero" data-tone={project.id}><div className="site-shell">
           <Link href={allWork} transitionTypes={["nav-back"]} className="text-link"><span aria-hidden="true">←</span> {id ? "Semua proyek" : "All projects"}</Link>
           <div className="case-intro">
             <p className="eyebrow">{project.badge[lang]}</p>
@@ -71,7 +72,9 @@ export default async function CaseStudy({ params }: Props) {
             <ProjectImage project={project} lang={lang} wide />
             <figcaption>{project.imageCaption[lang]}</figcaption>
           </figure>
+          </div></div>
 
+          <div className="site-shell">
           <div className="case-content">
             <div className="case-main">
               <section>
@@ -99,8 +102,13 @@ export default async function CaseStudy({ params }: Props) {
                 </section>
               )}
               <section>
-                <h2>{id ? "Dokumen proyek" : "Project documents"}</h2>
-                <ProjectDocuments documents={project.docs} lang={lang} />
+                <h2>{project.docs.length > 0 ? (id ? "Dokumen proyek" : "Project documents") : (id ? "Kode sumber" : "Source code")}</h2>
+                {project.docs.length > 0 && <ProjectDocuments documents={project.docs} lang={lang} />}
+                {project.repo && (
+                  <a href={project.repo} target="_blank" rel="noreferrer" className="text-link">
+                    {id ? "Lihat kode di GitHub" : "View the code on GitHub"} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
               </section>
             </aside>
           </div>
@@ -108,6 +116,7 @@ export default async function CaseStudy({ params }: Props) {
             <span>Muhamad Rifqi Fadil Itsnain</span>
             <Link href={allWork} transitionTypes={["nav-back"]} className="text-link">{id ? "Lihat proyek lain" : "Explore other projects"} <span aria-hidden="true">↗</span></Link>
           </footer>
+          </div>
         </main>
       </div>
     </ViewTransition>

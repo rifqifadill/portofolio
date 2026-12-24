@@ -31,12 +31,14 @@ export interface Project {
   title: { id: string; en: string };
   category: Category;
   badge: { id: string; en: string };
+  highlight: { value: Record<Language, string>; label: Record<Language, string> };
   tagline: { id: string; en: string };
   description: { id: string; en: string };
   image: string;
   imageCaption: { id: string; en: string };
   tech: string[];
   docs: ProjectDocumentFile[];
+  repo?: string;
   documentation: {
     id: ProjectDoc;
     en: ProjectDoc;
@@ -56,6 +58,10 @@ export const projectsData: Project[] = [
       en: "HealthAuth: Smart Healthcare Financing & Clinical Triage Support System"
     },
     category: "ai_data",
+    highlight: {
+      value: { id: "Finalis", en: "Finalist" },
+      label: { id: "Hackathon TechnoScape 2025", en: "TechnoScape Hackathon 2025" },
+    },
     badge: { id: "Finalis Hackathon TechnoScape 2025", en: "Finalist TechnoScape Hackathon 2025" },
     tagline: {
       id: "Asisten SOP Medis Berbasis RAG, Prediksi Burnout, dan Dashboard Faskes",
@@ -65,10 +71,10 @@ export const projectsData: Project[] = [
       id: "Platform AI yang dibuat bersama tim Fantastic Four untuk Hackathon Nasional TechnoScape 2025. Memadukan asisten pencarian SOP darurat berbasis RAG dengan model machine learning untuk memprediksi risiko kelelahan (burnout) tenaga kesehatan dan potensi lonjakan penyakit di faskes.",
       en: "An integrated AI health platform developed for the TechnoScape National Hackathon 2025 (Team Fantastic Four). Combines Retrieval-Augmented Generation (RAG) for emergency clinical triage with machine learning pipelines predicting healthcare worker burnout and regional disease surges."
     },
-    image: "/projects/healthauth.png",
+    image: "/projects/healthauth-home.png",
     imageCaption: {
-      id: "Confusion Matrix Model Prediksi Lonjakan Penyakit (Random Forest)",
-      en: "Disease Surge Random Forest Model Confusion Matrix"
+      id: "Halaman Utama Aplikasi HealthAuth",
+      en: "HealthAuth Application Home Page"
     },
     tech: ["Next.js 16", "Python FastAPI", "FAISS RAG", "Scikit-Learn", "Supabase", "Tailwind CSS"],
     docs: [
@@ -128,6 +134,10 @@ export const projectsData: Project[] = [
       en: "KATUP: Multi-Agent Urban Traffic Bottleneck & Queue Dissipation Simulator"
     },
     category: "software_systems",
+    highlight: {
+      value: { id: "−40,6%", en: "−40.6%" },
+      label: { id: "waktu tunggu dibanding lampu durasi tetap", en: "waiting time compared with fixed-time signals" },
+    },
     badge: { id: "Proyek Rekayasa Perangkat Lunak UI (2026)", en: "UI Systems Engineering Project (2026)" },
     tagline: {
       id: "Simulasi Lalu Lintas Mikroskopik & Pengaturan Lampu Adaptif lewat Python TraCI",
@@ -200,6 +210,10 @@ export const projectsData: Project[] = [
       en: "Is There Anyone?: 2D Top-Down Survival Horror Exploration Game"
     },
     category: "software_systems",
+    highlight: {
+      value: { id: "8", en: "8" },
+      label: { id: "design pattern OOP dan save slot online", en: "OOP design patterns and online save slots" },
+    },
     badge: { id: "Proyek Akhir PBO FTUI (Kelompok 4)", en: "OOP Final Project FTUI (Group 4)" },
     tagline: {
       id: "Game Desktop Java LibGDX, Spring Boot API, dan 8 Design Pattern OOP",
@@ -209,10 +223,10 @@ export const projectsData: Project[] = [
       id: "Game survival horor 2D top-down berlatar 'Desa Tumpang' yang dibuat dengan Java LibGDX dan backend Spring Boot. Game ini menerapkan 8 design pattern OOP, mekanik stamina dan bersembunyi, serta penyimpanan progres pemain secara online.",
       en: "A 2D top-down survival horror exploration game set in 'Desa Tumpang' engineered in Java LibGDX paired with a Spring Boot REST API backend. Implements 8 verified OOP design patterns, dynamic stamina and stealth mechanics, and persistent cloud save slot synchronization."
     },
-    image: "/projects/is-there-anyone.jpg",
+    image: "/projects/is-there-anyone-poster.jpg",
     imageCaption: {
-      id: "Poster & Visual Game 2D Survival Horror Is There Anyone?",
-      en: "Is There Anyone? 2D Top-Down Survival Horror Visual Showcase"
+      id: "Poster game Is There Anyone?",
+      en: "Is There Anyone? game poster"
     },
     tech: ["Java 17", "LibGDX (LWJGL3)", "Spring Boot", "PostgreSQL (Neon)", "Gradle"],
     docs: [
@@ -267,6 +281,10 @@ export const projectsData: Project[] = [
       en: "Lapak UI: Campus Marketplace & Student Community Platform"
     },
     category: "software_systems",
+    highlight: {
+      value: { id: "13", en: "13" },
+      label: { id: "entitas PostgreSQL dan 4 kanal notifikasi", en: "PostgreSQL entities and 4 notification channels" },
+    },
     badge: { id: "Proyek Sistem Basis Data FTUI (Kelompok 12)", en: "Database Systems Project FTUI (Group 12)" },
     tagline: {
       id: "Next.js 16, 13 Entitas PostgreSQL, Redis TTL Timer, & Realtime Chat Supabase",
@@ -276,10 +294,10 @@ export const projectsData: Project[] = [
       id: "Platform jual-beli barang bekas, jasa, dan forum diskusi khusus untuk mahasiswa Universitas Indonesia. Dilengkapi katalog filter fakultas, timer reservasi otomatis berbasis Redis (2–72 jam), chat real-time Supabase, notifikasi multi-kanal, serta sistem COD konfirmasi ganda.",
       en: "A dedicated campus marketplace and community platform built for Universitas Indonesia students. Features faculty-scoped catalog filtering, Redis TTL automated reservation timers (2–72h), Supabase realtime chat, multi-channel alerts, and Double-Confirmation COD verification."
     },
-    image: "/projects/lapak-ui.png",
+    image: "/projects/lapak-ui-katalog.png",
     imageCaption: {
-      id: "Tampilan Katalog Marketplace & Form Reservasi COD Lapak UI",
-      en: "Lapak UI Marketplace Catalog & COD Reservation Screens"
+      id: "Pencarian produk di katalog Lapak UI",
+      en: "Product search in the Lapak UI catalog"
     },
     tech: ["Next.js 16", "TypeScript", "PostgreSQL", "Prisma ORM v7", "Redis (TTL)", "TailwindCSS v4"],
     docs: [
@@ -334,6 +352,10 @@ export const projectsData: Project[] = [
       en: "Automated Computer Price Prediction: Regression ML Pipeline (100K Dataset)"
     },
     category: "ai_data",
+    highlight: {
+      value: { id: "87,85%", en: "87.85%" },
+      label: { id: "R² pada data uji, dari 100.000 data", en: "test R², from 100,000 rows" },
+    },
     badge: { id: "Proyek Dasar Analitik Data UI (Kelompok 8)", en: "Data Analytics Project UI (Group 8)" },
     tagline: {
       id: "Metodologi CRISP-DM, Winsorization Outlier, Seleksi Fitur RFE, & Random Forest (R² 87,85%)",
@@ -401,6 +423,10 @@ export const projectsData: Project[] = [
       en: "Hadoop MapReduce: Distributed Big Data Analytics Pipeline"
     },
     category: "ai_data",
+    highlight: {
+      value: { id: ">99%", en: ">99%" },
+      label: { id: "lebih sedikit transfer data di fase shuffle", en: "less data transferred in the shuffle phase" },
+    },
     badge: { id: "Praktikum Pemrosesan Data Terdistribusi FTUI", en: "Distributed Data Processing FTUI" },
     tagline: {
       id: "Optimasi Top-K dengan Bounded Min-Heap & Analisis Log Web di HDFS",
@@ -410,7 +436,7 @@ export const projectsData: Project[] = [
       id: "Implementasi pengolahan data terdistribusi menggunakan MapReduce di cluster Apache Hadoop 3.x dan HDFS. Memakai teknik bounded min-heap di memori Mapper untuk memangkas transfer data antar-node lebih dari 99% saat menyaring peringkat teratas maupun menganalisis log server.",
       en: "Design and implementation of distributed big data processing algorithms on Apache Hadoop 3.x and HDFS. Implements an in-memory bounded min-heap TreeMap pattern reducing network shuffle transfer overhead by over 99%, paired with high-throughput web server access log analytical pipelines."
     },
-    image: "/projects/hadoop-mapreduce.png",
+    image: "/projects/hadoop-log-analysis.png",
     imageCaption: {
       id: "Grafik Analisis Lalu Lintas Endpoint & Konsumsi Bandwidth Log Web Server",
       en: "Hadoop MapReduce Web Server Endpoint Hits & Bandwidth Analysis"
@@ -455,6 +481,136 @@ export const projectsData: Project[] = [
         metrics: "Over 99% network shuffle transfer reduction achieved via in-memory bounded min-heap"
       }
     }
+  },
+  {
+    id: "fraud-detection",
+    name: { id: "Deteksi Fraud E-Commerce", en: "E-Commerce Fraud Detection" },
+    roleSummary: {
+      id: "Membuat dashboard Streamlit, penyimpanan MongoDB, dan pembaca arsip Parquet.",
+      en: "Built the Streamlit dashboard, the MongoDB storage layer, and the Parquet archive reader.",
+    },
+    title: {
+      id: "Deteksi Fraud & Analitik E-Commerce Real-Time",
+      en: "Real-Time E-Commerce Fraud Detection & Analytics"
+    },
+    category: "ai_data",
+    highlight: {
+      value: { id: "5,7×", en: "5.7×" },
+      label: { id: "query Spark lebih cepat pada 1 juta baris", en: "faster Spark query on 1 million rows" },
+    },
+    badge: { id: "Proyek Akhir Teknologi Big Data (Kelompok 12)", en: "Big Data Technology Final Project (Group 12)" },
+    tagline: {
+      id: "Dari aliran transaksi Kafka sampai saran tindakan di dashboard",
+      en: "From a Kafka transaction stream to suggested actions on a dashboard"
+    },
+    description: {
+      id: "Sistem yang membaca simulasi transaksi, clickstream, dan ulasan pembeli secara real-time, menandai tiga pola fraud, lalu menyarankan tindakan seperti verifikasi OTP atau menahan transaksi.",
+      en: "A system that reads simulated transactions, clickstream events, and buyer reviews in real time, flags three fraud patterns, and suggests actions such as OTP verification or holding a transaction."
+    },
+    image: "/projects/fraud-dashboard.png",
+    imageCaption: {
+      id: "Dashboard pemantauan event dan alert fraud, memakai data simulasi",
+      en: "Event and fraud alert monitoring dashboard, using simulated data"
+    },
+    tech: ["Apache Spark", "Apache Kafka", "MongoDB", "Parquet", "Streamlit", "Docker Compose"],
+    docs: [],
+    repo: "https://github.com/ZulfahmiFjr/bigdata-ecommerce-fraud",
+    documentation: {
+      id: {
+        architecture: "Producer Python mengirim event ke satu topik Apache Kafka. Spark Structured Streaming membaca topik itu dan mendeteksi transaksi kilat, nominal melonjak, serta ulasan berindikasi penipuan. Metrik, alert, dan saran tindakan disimpan di MongoDB, sedangkan arsip historis disimpan sebagai Parquet yang dipartisi menurut tanggal dan kategori. Dashboard Streamlit membaca keduanya.",
+        keyChallenges: [
+          "Menjalankan seluruh layanan di VPS 2 vCPU dan RAM 4 GB, dengan batas memori untuk setiap container.",
+          "Menjaga dashboard tetap ringan saat arsip terdiri dari ribuan file Parquet, dengan membaca sampel dari file terbaru.",
+          "Mempercepat query analitik lewat partisi Parquet, jumlah shuffle partition yang lebih kecil, dan caching."
+        ],
+        deliverables: [
+          "Dashboard dengan empat tab: pemantauan real-time, saran tindakan, data historis, dan hasil benchmark.",
+          "Pipeline lengkap yang dijalankan dengan Docker Compose.",
+          "Benchmark 1 juta baris: waktu query turun dari 39,7 menjadi 7,0 detik dan ukuran data dari 180,8 menjadi 9,2 MB."
+        ],
+        contribution: "Membuat modul koneksi dan penyimpanan MongoDB, pembaca arsip Parquet dengan filter tanggal dan kategori, serta dashboard Streamlit beserta keempat tabnya. Producer, streaming, dan benchmark dikerjakan bersama tim.",
+        metrics: "Query 5,7× lebih cepat dan penyimpanan 94,9% lebih hemat dalam benchmark tim"
+      },
+      en: {
+        architecture: "A Python producer sends events to a single Apache Kafka topic. Spark Structured Streaming reads it and detects transaction bursts, unusually large amounts, and reviews that suggest a scam. Metrics, alerts, and suggested actions go to MongoDB, while history is archived as Parquet partitioned by date and category. The Streamlit dashboard reads from both.",
+        keyChallenges: [
+          "Running every service on a VPS with 2 vCPUs and 4 GB of RAM, with a memory limit on each container.",
+          "Keeping the dashboard light when the archive holds thousands of Parquet files, by sampling from the newest ones.",
+          "Speeding up analytical queries with Parquet partitions, fewer shuffle partitions, and caching."
+        ],
+        deliverables: [
+          "A dashboard with four tabs: real-time monitoring, suggested actions, historical data, and benchmark results.",
+          "A complete pipeline that runs with Docker Compose.",
+          "A 1-million-row benchmark: query time fell from 39.7 to 7.0 seconds and data size from 180.8 to 9.2 MB."
+        ],
+        contribution: "Built the MongoDB connection and storage module, the Parquet archive reader with date and category filters, and the Streamlit dashboard with its four tabs. The producer, streaming, and benchmark parts were team work.",
+        metrics: "5.7× faster queries and 94.9% less storage in the team's benchmark"
+      }
+    }
+  },
+  {
+    id: "ftannounce",
+    name: { id: "FTAnnounce", en: "FTAnnounce" },
+    roleSummary: {
+      id: "Mengerjakan halaman login, penyesuaian feed, dan tombol keluar.",
+      en: "Worked on the login page, feed adjustments, and the sign-out button.",
+    },
+    title: {
+      id: "FTAnnounce: Pengumuman Terpusat Fakultas Teknik UI",
+      en: "FTAnnounce: One Place for UI Engineering Announcements"
+    },
+    category: "software_systems",
+    highlight: {
+      value: { id: "23", en: "23" },
+      label: { id: "kanal pengumuman dan arsip majalah", en: "announcement and magazine archive channels" },
+    },
+    badge: { id: "Proyek Basis Data FTUI (Kelompok 4)", en: "FTUI Database Project (Group 4)" },
+    tagline: {
+      id: "Pengumuman kampus per kanal, tidak lagi tertimbun di grup chat",
+      en: "Campus announcements by channel, no longer buried in group chats"
+    },
+    description: {
+      id: "Aplikasi web yang mengumpulkan pengumuman Fakultas Teknik UI ke dalam kanal departemen, beasiswa, magang, dan akademik. Admin dapat menerbitkan pengumuman, mengatur prioritas, dan menyematkannya.",
+      en: "A web app that gathers Universitas Indonesia engineering announcements into department, scholarship, internship, and academic channels. Admins can publish, prioritise, and pin announcements."
+    },
+    image: "/projects/ftannounce-login.png",
+    imageCaption: {
+      id: "Halaman login admin FTAnnounce",
+      en: "FTAnnounce admin login page"
+    },
+    tech: ["React", "Node.js / Express", "Apache Cassandra", "JWT", "Tailwind CSS", "Docker Compose"],
+    docs: [],
+    repo: "https://github.com/niconett18/FTAnnounce",
+    documentation: {
+      id: {
+        architecture: "Frontend React memanggil REST API Express. Pengumuman disimpan di Apache Cassandra dengan partisi menurut kanal dan bulan, lalu diurutkan dari yang terbaru, sehingga feed bisa diambil tanpa JOIN. Rute admin dilindungi JWT, dan rate limiter menolak permintaan yang berlebihan.",
+        keyChallenges: [
+          "Merancang tabel Cassandra berdasarkan pola baca feed, bukan normalisasi relasional.",
+          "Membuat pengumuman darurat dan yang disematkan tetap mudah ditemukan.",
+          "Membatasi lonjakan permintaan tanpa mengganggu pemakaian biasa."
+        ],
+        deliverables: [
+          "Aplikasi web dengan feed per kanal, tiga tingkat prioritas, dan mode gelap.",
+          "REST API dengan login admin, rate limiting, dan data awal untuk percobaan.",
+          "Dokumentasi skema, alur sistem, dan load testing di repositori."
+        ],
+        contribution: "Memperbarui halaman login, menyesuaikan tampilan feed serta konfigurasi rate limit dan Docker Compose, dan menambahkan tombol keluar. Saya juga ikut menyusun dokumentasi dan slide presentasi."
+      },
+      en: {
+        architecture: "The React frontend calls an Express REST API. Announcements are stored in Apache Cassandra, partitioned by channel and month and sorted newest first, so a feed loads without JOINs. Admin routes are protected with JWT, and a rate limiter rejects excessive requests.",
+        keyChallenges: [
+          "Designing Cassandra tables around how the feed is read instead of relational normalisation.",
+          "Keeping urgent and pinned announcements easy to find.",
+          "Limiting request spikes without getting in the way of normal use."
+        ],
+        deliverables: [
+          "A web app with per-channel feeds, three priority levels, and dark mode.",
+          "A REST API with admin login, rate limiting, and seed data for trying it out.",
+          "Schema, system flow, and load testing documentation in the repository."
+        ],
+        contribution: "Updated the login page, adjusted the feed and the rate limit and Docker Compose configuration, and added the sign-out button. I also helped with the documentation and presentation slides."
+      }
+    }
   }
 ];
 
@@ -481,7 +637,7 @@ export const skillGroups = [
       id: "Perancangan skema database relasional 3NF, ORM, hingga manajemen timer otomatis dengan Redis.",
       en: "Normalized 3NF relational modeling, type-safe ORM workflows, and Redis TTL caching."
     },
-    items: ["PostgreSQL", "Prisma ORM v7", "Redis (TTL)", "Supabase", "MySQL"]
+    items: ["PostgreSQL", "Prisma ORM v7", "Redis (TTL)", "MongoDB", "Supabase", "MySQL"]
   },
   {
     title: { id: "AI, Data & Simulasi", en: "AI, Data & Simulation" },
@@ -489,7 +645,7 @@ export const skillGroups = [
       id: "Pengolahan data besar, model regresi ML, pencarian dokumen RAG, dan simulasi lalu lintas.",
       en: "Big data processing, regression modeling, context-grounded RAG retrieval, and traffic simulation."
     },
-    items: ["Scikit-Learn", "Pandas", "FAISS RAG", "Hadoop MapReduce", "Eclipse SUMO", "Python TraCI"]
+    items: ["Scikit-Learn", "Pandas", "FAISS RAG", "Hadoop MapReduce", "Apache Spark", "Eclipse SUMO", "Python TraCI"]
   },
   {
     title: { id: "Jaringan & Keamanan Sesi", en: "Networking & Security" },

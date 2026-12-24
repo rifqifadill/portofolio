@@ -1,15 +1,20 @@
-import { Fragment, ViewTransition } from "react";
-import { DotField } from "./dot-field";
-import { CopyEmail, ProjectIndex } from "./project-index";
-import { projectsData, skillGroups, SOCIAL_LINKS, type Language } from "./portfolio-data";
+import Image from "next/image";
+import { ViewTransition } from "react";
+import { CopyEmail } from "./copy-email";
+import { DotBoard } from "./dot-board";
+import { projectsData, SOCIAL_LINKS, type Language } from "./portfolio-data";
+import { ProjectCarousel } from "./project-carousel";
+import { RevealText } from "./reveal-text";
 import { SiteHeader } from "./site-header";
+import { SkillPanels } from "./skill-panels";
 
-const projects = [
-  ...projectsData.filter((project) => project.id === "lapak-ui"),
-  ...projectsData.filter((project) => project.id !== "lapak-ui"),
-].map(({ id, name, roleSummary, title, category, badge, tagline, image, imageCaption, tech }) => ({
-  id, name, roleSummary, title, category, badge, tagline, image, imageCaption, tech,
-}));
+const order = ["healthauth", "fraud-detection", "lapak-ui", "ftannounce", "dad-pricing", "katup", "survival-game", "big-data"];
+const projects = [...projectsData]
+  .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id))
+  .map(({ id, name, roleSummary, badge, highlight, image, tech }) => ({ id, name, roleSummary, badge, highlight, image, tech }));
+
+const PHOTO = { width: 760, height: 1041 };
+const STRIP = ["TypeScript", "Next.js", "React", "FastAPI", "Spring Boot", "PostgreSQL", "Redis", "Scikit-Learn", "Hadoop", "Docker"];
 
 export function Home({ lang }: { lang: Language }) {
   const id = lang === "id";
@@ -24,89 +29,143 @@ export function Home({ lang }: { lang: Language }) {
       <div lang={lang}>
         <a className="skip-link" href="#main-content">{id ? "Lewati ke konten" : "Skip to content"}</a>
         <SiteHeader lang={lang} />
-        <main id="main-content" tabIndex={-1} className="site-shell">
+        <main id="main-content" tabIndex={-1}>
           <section id="hero" className="home-hero">
-            <DotField />
-            <div className="hero-intro">
-              <h1>
-                {"Muhamad Rifqi Fadil Itsnain".split(" ").map((word, index) => (
-                  <Fragment key={word}>
-                    {index > 0 && " "}
-                    <span className="name-word"><span style={{ animationDelay: `${index * 80}ms` }}>{word}</span></span>
-                  </Fragment>
-                ))}
-              </h1>
-              <p className="hero-role">{id ? "Mahasiswa Teknik Komputer di Universitas Indonesia" : "Computer Engineering student at Universitas Indonesia"}</p>
-              <p className="hero-summary">
-                {id
-                  ? "Saya tertarik pada pengembangan perangkat lunak dan pengolahan data. Saya senang memahami cara aplikasi bekerja, dari antarmuka yang digunakan orang hingga bagaimana data diolah di baliknya."
-                  : "I’m interested in software development and data. I enjoy understanding how applications work, from the interfaces people use to how data is processed behind the scenes."}
+            <div className="site-shell hero-stage">
+              <p className="hero-award">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 5.5H4a3.5 3.5 0 0 0 3.4 4M17 5.5h3a3.5 3.5 0 0 1-3.4 4M12 14v3.5M8.5 20h7" strokeLinecap="round" /></svg>
+                {id ? "Finalis Hackathon TechnoScape 2025" : "TechnoScape Hackathon 2025 finalist"}
               </p>
-            </div>
-
-            <aside id="contact" className="quick-contact" aria-labelledby="contact-heading">
-              <h2 id="contact-heading">{id ? "Kontak" : "Contact"}</h2>
-              <a href={SOCIAL_LINKS.email} className="contact-email">{address} <span aria-hidden="true">↗</span></a>
-              <p className="availability">{id ? "Terbuka untuk magang" : "Open to internships"}</p>
-              <div className="contact-actions">
-                <CopyEmail address={address} lang={lang} />
-                <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-                <a href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+              <h1>
+                <span className="hero-line"><span>{id ? "Halo, saya Rifqi" : "Hi, I’m Rifqi"}</span></span>{" "}
+                <span className="hero-line serif"><span>{id ? "Teknik Komputer" : "Computer Engineering"}</span></span>
+              </h1>
+              <Image className="hero-photo" src="/rifqi-fadil.png" alt={id ? "Foto Muhamad Rifqi Fadil Itsnain" : "Portrait of Muhamad Rifqi Fadil Itsnain"} width={PHOTO.width} height={PHOTO.height} sizes="(min-width: 901px) 460px, 70vw" priority />
+              <p className="hero-status"><span aria-hidden="true" />{id ? "Terbuka untuk magang" : "Open to internships"}</p>
+              <div className="hero-about">
+                <p>
+                  {id
+                    ? "Muhamad Rifqi Fadil Itsnain, mahasiswa Universitas Indonesia yang membangun aplikasi dan mengolah data."
+                    : "Muhamad Rifqi Fadil Itsnain, a Universitas Indonesia student who builds applications and works with data."}
+                </p>
+                <div>
+                  <a href="#contact" className="button button-dark">{id ? "Hubungi saya" : "Get in touch"}</a>
+                  <a href={SOCIAL_LINKS.cvRequest} className="button button-light">{id ? "Minta CV" : "Request CV"} <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
-              <a href={SOCIAL_LINKS.cvRequest} className="button button-primary contact-cv">{id ? "Minta CV via email" : "Request CV by email"} <span aria-hidden="true">↗</span></a>
-            </aside>
+            </div>
+            <div className="tech-strip" aria-hidden="true">
+              <p>{[...STRIP, ...STRIP].map((item, index) => <span key={index}>{item}</span>)}</p>
+            </div>
           </section>
 
-          <section id="experience" className="section-shell">
-            <div className="section-heading"><h2>{id ? "Pengalaman & pendidikan" : "Experience & education"}</h2></div>
-            <ol className="experience-list">
-              <li>
-                <p className="experience-date">2024 – {id ? "sekarang" : "present"}</p>
-                <div>
-                  <h3>Universitas Indonesia</h3>
-                  <p className="experience-role">{id ? "S1 Teknik Komputer · Fakultas Teknik" : "Computer Engineering undergraduate · Faculty of Engineering"}</p>
-                  <p>{id ? "IPK 3,60 / 4,00 · Depok" : "GPA 3.60 / 4.00 · Depok"}</p>
-                </div>
-              </li>
-              <li>
-                <p className="experience-date">2025</p>
-                <div>
-                  <h3>Ikatan Mahasiswa Elektro (IME FTUI)</h3>
-                  <p className="experience-role">{id ? "Bendahara Bidang RETRO" : "RETRO Division Treasurer"}</p>
-                  <p>{id ? "Menyusun anggaran kegiatan, mencatat arus kas, dan menyiapkan laporan keuangan bidang." : "Planned event budgets, tracked cash flow, and prepared financial reports for the division."}</p>
-                </div>
-              </li>
+          <section className="site-shell hello">
+            <p className="serif kicker">{id ? "Halo!" : "Hello!"}</p>
+            <h2 className="statement scroll-reveal">
+              <RevealText>
+                {id
+                  ? "Saya tertarik pada pengembangan perangkat lunak dan data, dari antarmuka yang digunakan orang hingga bagaimana data diolah di baliknya."
+                  : "I’m interested in software development and data, from the interfaces people use to how data is processed behind the scenes."}
+              </RevealText>
+            </h2>
+            <ul className="chips" aria-label={id ? "Teknologi utama" : "Core technologies"}>
+              {["TypeScript", "React", "Next.js", "Python", "PostgreSQL", "Java"].map((item) => <li key={item}><span>{item}</span></li>)}
+            </ul>
+          </section>
+
+          <section className="site-shell process">
+            <p className="serif kicker">{id ? "Cara kerja" : "Process"}</p>
+            <h2 className="section-title">{id ? "Dari masalah sampai teruji" : "From problem to tested result"}</h2>
+            <ol>
+              {(id
+                ? [["Pahami", "Mempelajari masalah, lalu merancang arsitektur dan basis data."], ["Bangun", "Mengerjakan antarmuka, API, dan pengolahan data."], ["Uji", "Mengukur hasil lewat simulasi, evaluasi model, dan pengujian."]]
+                : [["Understand", "Study the problem, then design the architecture and database."], ["Build", "Work on the interface, the API, and the data processing."], ["Test", "Measure results through simulation, model evaluation, and testing."]]
+              ).map(([title, text], index) => (
+                <li key={title}>
+                  <span aria-hidden="true">{index + 1}</span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+              <svg aria-hidden="true" className="process-line line-one" viewBox="0 0 120 70" fill="none"><path pathLength="1" d="M8 60C14 22 52 4 104 12" /><circle cx="8" cy="60" r="5" /><circle cx="106" cy="12" r="5" /></svg>
+              <svg aria-hidden="true" className="process-line line-two" viewBox="0 0 120 70" fill="none"><path pathLength="1" d="M8 16C40 14 74 10 70 32C66 52 42 44 50 28C60 8 104 16 108 56" /><circle cx="8" cy="16" r="5" /><circle cx="108" cy="58" r="5" /></svg>
             </ol>
           </section>
 
-          <ProjectIndex lang={lang} projects={projects} />
+          <section id="projects" className="dark-band projects-band">
+            <div className="site-shell projects-intro">
+              <p className="serif kicker">{id ? "Proyek" : "Projects"}</p>
+              <h2 className="section-title">{id ? "Karya pilihan" : "Selected works"}</h2>
+              <p>
+                {id
+                  ? "Delapan proyek kuliah dan hackathon, dari aplikasi web dan game sampai machine learning dan data besar."
+                  : "Eight course and hackathon projects, from web apps and a game to machine learning and big data."}
+              </p>
+            </div>
+            <ProjectCarousel lang={lang} projects={projects} />
+          </section>
 
-          <section id="about" className="section-shell skills-overview">
-            <h2 id="capabilities">{id ? "Keahlian teknis" : "Technical skills"}</h2>
-            <ul className="tech-list" aria-label={id ? "Teknologi utama" : "Core technologies"}>
-              {["TypeScript", "React", "Next.js", "Python", "PostgreSQL", "Java"].map((tech) => <li key={tech}>{tech}</li>)}
-            </ul>
-            <details className="skills">
-              <summary>{id ? "Lihat semua keahlian" : "View all skills"}</summary>
-              <dl>
-                {skillGroups.map((group) => (
-                  <div key={group.title.en} className="skill-row">
-                    <dt>{group.title[lang]}</dt>
-                    <dd>{group.items.join(" · ")}</dd>
-                  </div>
-                ))}
-              </dl>
-            </details>
+          <section id="about" className="site-shell section-shell">
+            <p className="serif kicker">{id ? "Keahlian" : "Skills"}</p>
+            <h2 className="section-title">{id ? "Yang biasa saya pakai" : "What I work with"}</h2>
+            <SkillPanels lang={lang} />
+          </section>
+
+          <section id="experience" className="site-shell section-shell experience">
+            <p className="serif kicker">{id ? "Perjalanan" : "Background"}</p>
+            <h2 className="section-title">{id ? "Pengalaman & pendidikan" : "Experience & education"}</h2>
+            <div className="experience-grid">
+              <article className="experience-card experience-campus">
+                <p className="tag">2024 – {id ? "sekarang" : "present"}</p>
+                <h3>Universitas Indonesia</h3>
+                <p>{id ? "S1 Teknik Komputer, Fakultas Teknik, Depok." : "Computer Engineering undergraduate, Faculty of Engineering, Depok."}</p>
+                <p className="experience-figure"><strong>{id ? "3,60" : "3.60"}</strong> {id ? "IPK dari 4,00" : "GPA out of 4.00"}</p>
+              </article>
+              <article className="experience-card">
+                <p className="tag">2025</p>
+                <h3>Ikatan Mahasiswa Elektro (IME FTUI)</h3>
+                <p>
+                  <strong>{id ? "Bendahara Bidang RETRO." : "RETRO Division Treasurer."}</strong>{" "}
+                  {id ? "Menyusun anggaran kegiatan, mencatat arus kas, dan menyiapkan laporan keuangan bidang." : "Planned event budgets, tracked cash flow, and prepared financial reports for the division."}
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <DotBoard lang={lang} />
+
+          <section id="contact" className="dark-band contact-band">
+            <div className="site-shell">
+              <div className="contact-top">
+                <h2 className="statement scroll-reveal"><RevealText>{id ? "Terbuka untuk magang. Hubungi saya lewat email." : "Open to internships. Reach me by email."}</RevealText></h2>
+                <div className="contact-actions">
+                  <a href={SOCIAL_LINKS.cvRequest} className="button button-accent">{id ? "Minta CV" : "Request CV"} <span aria-hidden="true">↗</span></a>
+                  <CopyEmail address={address} lang={lang} />
+                </div>
+              </div>
+              <a href={SOCIAL_LINKS.email} className="contact-email">{address}</a>
+              <footer className="contact-footer">
+                <div>
+                  <p>{id ? "Halaman" : "Pages"}</p>
+                  <a href="#projects">{id ? "Proyek" : "Projects"}</a>
+                  <a href="#about">{id ? "Keahlian" : "Skills"}</a>
+                  <a href="#experience">{id ? "Pengalaman" : "Experience"}</a>
+                </div>
+                <div>
+                  <p>{id ? "Tautan" : "Links"}</p>
+                  <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+                  <a href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
+                  <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noreferrer">Instagram</a>
+                </div>
+                <div>
+                  <p>{id ? "Telepon" : "Phone"}</p>
+                  <a href={`tel:${SOCIAL_LINKS.phone.replaceAll(/[^+\d]/g, "")}`}>{SOCIAL_LINKS.phone}</a>
+                </div>
+                <a href="#hero" className="back-to-top">{id ? "Kembali ke atas" : "Back to top"} <span aria-hidden="true">↑</span></a>
+              </footer>
+            </div>
           </section>
         </main>
-        <footer className="site-shell site-footer">
-          <span>Muhamad Rifqi Fadil Itsnain</span>
-          <div className="footer-links">
-            <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noreferrer">Instagram <span aria-hidden="true">↗</span></a>
-            <a href={`tel:${SOCIAL_LINKS.phone.replaceAll(/[^+\d]/g, "")}`}>{SOCIAL_LINKS.phone}</a>
-          </div>
-          <a href="#hero">{id ? "Kembali ke atas" : "Back to top"} <span aria-hidden="true">↑</span></a>
-        </footer>
       </div>
     </ViewTransition>
   );

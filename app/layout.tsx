@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
+import { Cormorant_Garamond, Figtree, Urbanist } from "next/font/google";
 import "./globals.css";
+
+const display = Urbanist({ subsets: ["latin"], variable: "--font-display" });
+const text = Figtree({ subsets: ["latin"], variable: "--font-text" });
+const accent = Cormorant_Garamond({ subsets: ["latin"], style: "italic", weight: "500", variable: "--font-accent" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portofolio-beta-two-39.vercel.app"),
@@ -34,15 +39,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" data-scroll-behavior="smooth">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="id" className={`${display.variable} ${text.variable} ${accent.variable}`} data-scroll-behavior="smooth">
       <body className="antialiased">
         {children}
       </body>
