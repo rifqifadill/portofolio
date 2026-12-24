@@ -76,7 +76,7 @@ export const projectsData: Project[] = [
       id: "Halaman Utama Aplikasi HealthAuth",
       en: "HealthAuth Application Home Page"
     },
-    tech: ["Next.js 16", "Python FastAPI", "FAISS RAG", "Scikit-Learn", "Supabase", "Tailwind CSS"],
+    tech: ["Next.js 15", "Python FastAPI", "FAISS RAG", "Scikit-Learn", "Supabase", "Tailwind CSS"],
     docs: [
       {
         label: { id: "Presentasi Hackathon (PDF)", en: "Hackathon Presentation (PDF)" },
@@ -91,7 +91,7 @@ export const projectsData: Project[] = [
     ],
     documentation: {
       id: {
-        architecture: "Frontend Next.js 16 (App Router) memisahkan dashboard khusus nakes (asisten chat & catatan shift) dan pemerintah/admin (pantauan tren penyakit). Di sisi backend, Python FastAPI menjalankan pencarian vektor FAISS dari dokumen SOP resmi IGD, dipadukan dengan pipeline Scikit-Learn untuk membaca pola kelelahan kerja.",
+        architecture: "Frontend Next.js 15 (App Router) memisahkan dashboard khusus nakes (asisten chat & catatan shift) dan pemerintah/admin (pantauan tren penyakit). Di sisi backend, Python FastAPI menjalankan pencarian vektor FAISS dari dokumen SOP resmi IGD, dipadukan dengan pipeline Scikit-Learn untuk membaca pola kelelahan kerja.",
         keyChallenges: [
           "Menjaga agar AI tidak asal mengarang jawaban medis dengan membatasi konteks hanya ke dokumen SOP resmi IGD.",
           "Menghubungkan model Random Forest prediksi burnout ke database Supabase secara langsung.",
@@ -106,7 +106,7 @@ export const projectsData: Project[] = [
         metrics: "Finalis Nasional Hackathon TechnoScape 2025"
       },
       en: {
-        architecture: "Multi-Tier Architecture: Next.js 16 App Router frontend providing segregated dashboards (dashboard-nakes for clinical assistant chat and daily shift logs, dashboard-pemerintah for regional disease trend monitoring). FastAPI backend executes in-memory FAISS vector indexing of official ER SOPs, paired with Scikit-Learn pipelines for burnout inference.",
+        architecture: "Multi-Tier Architecture: Next.js 15 App Router frontend providing segregated dashboards (dashboard-nakes for clinical assistant chat and daily shift logs, dashboard-pemerintah for regional disease trend monitoring). FastAPI backend executes in-memory FAISS vector indexing of official ER SOPs, paired with Scikit-Learn pipelines for burnout inference.",
         keyChallenges: [
           "Eliminating medical hallucinations in emergency triage via strict prompt grounding on verified SOP PDFs.",
           "Integrating Scikit-Learn Random Forest burnout classification models with Supabase relational telemetry.",
