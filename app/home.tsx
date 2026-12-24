@@ -147,12 +147,12 @@ export function Home({ lang }: { lang: Language }) {
 
           <DotBoard lang={lang} />
 
-          <section id="contact" className="dark-band contact-band">
+          <section id="contact" className="contact-band">
             <div className="site-shell">
               <div className="contact-top">
                 <h2 className="statement scroll-reveal"><RevealText>{id ? "Terbuka untuk magang. Hubungi saya lewat email." : "Open to internships. Reach me by email."}</RevealText></h2>
                 <div className="contact-actions">
-                  <a href={SOCIAL_LINKS.cvRequest} className="button button-accent">{id ? "Minta CV" : "Request CV"} <span aria-hidden="true">↗</span></a>
+                  <a href={SOCIAL_LINKS.cvRequest} className="button button-dark">{id ? "Minta CV" : "Request CV"} <span aria-hidden="true">↗</span></a>
                   <CopyEmail address={address} lang={lang} />
                 </div>
               </div>

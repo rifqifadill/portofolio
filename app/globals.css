@@ -589,15 +589,6 @@ html:has(.preview-dialog[open]) {
   font-weight: 600;
 }
 
-.dark-band {
-  background: var(--night);
-  color: #f5f7fa;
-}
-
-.dark-band :focus-visible {
-  outline-color: var(--glow);
-}
-
 .button-dark {
   background: var(--night);
   color: #fff;
@@ -612,13 +603,8 @@ html:has(.preview-dialog[open]) {
   color: var(--ink);
 }
 
-.button-light:hover, .button-accent:hover {
+.button-light:hover {
   background: #dfe6ff;
-}
-
-.button-accent {
-  background: var(--glow);
-  color: var(--ink);
 }
 
 .button-ghost {
@@ -626,7 +612,7 @@ html:has(.preview-dialog[open]) {
 }
 
 .button-ghost:hover {
-  background: #22395a;
+  background: #dfe6ff;
 }
 
 .serif {
@@ -1308,8 +1294,11 @@ html:has(.preview-dialog[open]) {
 /* Contact */
 .contact-band {
   background:
-    radial-gradient(90% 46% at 50% 112%, #6f8fff, #3357e8 45%, transparent),
-    linear-gradient(var(--accent), #132a86 55%, #1a37b4);
+    radial-gradient(110% 62% at 50% 112%, #7f9eff, #c3d1ff 55%, transparent),
+    var(--paper);
+  position: relative;
+  margin-top: -2.5rem;
+  border-radius: 40px 40px 0 0;
   padding-top: clamp(4rem, 8vw, 7rem);
 }
 
@@ -1324,7 +1313,7 @@ html:has(.preview-dialog[open]) {
   display: block;
   width: fit-content;
   margin-top: clamp(2.5rem, 6vw, 5rem);
-  color: #fff;
+  color: var(--accent);
   font-size: clamp(1.35rem, 7.4vw, 6.2rem);
   font-weight: 500;
   letter-spacing: -.02em;
@@ -1332,7 +1321,7 @@ html:has(.preview-dialog[open]) {
 }
 
 .contact-email:hover {
-  color: var(--glow);
+  color: var(--accent-dark);
 }
 
 .contact-footer {
@@ -1341,12 +1330,12 @@ html:has(.preview-dialog[open]) {
   gap: 2rem;
   margin-top: clamp(2.5rem, 5vw, 4rem);
   padding-block: 2rem 2.5rem;
-  border-top: 1px solid #7d97f7;
+  border-top: 1px solid #a9baea;
   font-size: .925rem;
 }
 
 .contact-footer p {
-  color: #dce4ff;
+  color: #3a4c74;
 }
 
 .contact-footer a {
@@ -1359,7 +1348,7 @@ html:has(.preview-dialog[open]) {
 }
 
 .contact-footer a:hover {
-  color: var(--glow);
+  color: var(--accent-dark);
 }
 
 .back-to-top {
