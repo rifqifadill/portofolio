@@ -69,13 +69,13 @@ export function ProjectCarousel({ lang, projects }: { lang: Language; projects: 
       </div>
 
       <div className="carousel-controls">
-        <button type="button" className="button button-dark" onClick={() => go(index - 1)}>{id ? "Sebelumnya" : "Previous"}</button>
+        <button type="button" className="button button-light" onClick={() => go(index - 1)}>{id ? "Sebelumnya" : "Previous"}</button>
         <div className="carousel-dots">
           {projects.map((project, card) => (
             <button key={project.id} type="button" aria-label={project.name[lang]} aria-current={card === index || undefined} onClick={() => go(card)} />
           ))}
         </div>
-        <button type="button" className="button button-dark" onClick={() => go(index + 1)}>{id ? "Berikutnya" : "Next"}</button>
+        <button type="button" className="button button-light" onClick={() => go(index + 1)}>{id ? "Berikutnya" : "Next"}</button>
       </div>
 
       <div className="carousel-detail" aria-live="polite">

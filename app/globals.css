@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --paper: #f7f7f4;
+  --paper: #f8faff;
   --surface: #ffffff;
   --ink: #182c48;
   --muted: #465d78;
@@ -300,7 +300,7 @@ a, button {
 
 .case-hero {
   padding-block: clamp(1.5rem, 3vw, 2.5rem);
-  background: var(--tone);
+  background: radial-gradient(85% 90% at 88% 0, var(--tone-glow), transparent), var(--tone);
   color: var(--tone-ink);
 }
 
@@ -501,15 +501,13 @@ html:has(.preview-dialog[open]) {
 }
 
 /* Each project keeps one colour on the home page and its case study */
-[data-tone] { --tone: #e4eefc; --tone-ink: var(--ink); }
-[data-tone="katup"] { --tone: #172d4d; --tone-ink: #f4f8ff; }
-[data-tone="lapak-ui"] { --tone: #cfd9ff; }
-[data-tone="fraud-detection"] { --tone: #d3e6ff; }
-[data-tone="ftannounce"] { --tone: #d9dff0; }
-[data-tone="healthauth"] { --tone: #bfe0ff; }
-[data-tone="survival-game"] { --tone: #0f5b46; --tone-ink: #f1fff8; }
-[data-tone="dad-pricing"] { --tone: #ffb9a8; }
-[data-tone="big-data"] { --tone: #2348e0; --tone-ink: #f4f8ff; }
+[data-tone] { --tone: #dfe7ff; --tone-glow: #8fa9ff; --tone-ink: var(--ink); }
+[data-tone="healthauth"] { --tone: #d6e9ff; --tone-glow: #6fb1ff; }
+[data-tone="lapak-ui"] { --tone: #e2e3ff; --tone-glow: #a59dff; }
+[data-tone="ftannounce"] { --tone: #dcecff; --tone-glow: #86c5f5; }
+[data-tone="katup"] { --tone: #14244f; --tone-glow: #2d59c9; --tone-ink: #f4f8ff; }
+[data-tone="survival-game"] { --tone: #0d1426; --tone-glow: #41307f; --tone-ink: #f4f8ff; }
+[data-tone="big-data"] { --tone: #16309c; --tone-glow: #3f63f0; --tone-ink: #f4f8ff; }
 
 /* Header */
 .wordmark {
@@ -640,6 +638,7 @@ html:has(.preview-dialog[open]) {
 
 .kicker {
   font-size: 1.6rem;
+  color: var(--accent);
   letter-spacing: -.02em;
   line-height: 1.2;
 }
@@ -853,6 +852,7 @@ html:has(.preview-dialog[open]) {
 }
 
 .process li > span {
+  color: var(--accent);
   margin-bottom: auto;
   font-size: 3.2rem;
   font-weight: 500;
@@ -944,7 +944,7 @@ html:has(.preview-dialog[open]) {
 .projects-intro > p:last-child {
   max-width: 38rem;
   margin-inline: auto;
-  color: #22335a;
+  color: #14244f;
 }
 
 .carousel-stage {
@@ -1072,7 +1072,7 @@ html:has(.preview-dialog[open]) {
 
 .carousel-figure {
   max-width: 20rem;
-  color: #22335a;
+  color: #14244f;
 }
 
 .carousel-figure strong {
@@ -1114,11 +1114,22 @@ html:has(.preview-dialog[open]) {
   flex: 1 1 0;
   overflow: hidden;
   border-radius: 14px;
-  background: #fff;
+  background: var(--shade);
+  color: var(--shade-ink, #fff);
 }
+
+/* Light to deep blue, so each group reads as its own panel */
+.skill-panel:nth-child(1) { --shade: #dbe4ff; --shade-ink: var(--ink); }
+.skill-panel:nth-child(2) { --shade: #c3d1ff; --shade-ink: var(--ink); }
+.skill-panel:nth-child(3) { --shade: #a3b8ff; --shade-ink: var(--ink); }
+.skill-panel:nth-child(4) { --shade: #3b5fee; }
+.skill-panel:nth-child(5) { --shade: #2348e0; }
+.skill-panel:nth-child(6) { --shade: #16309c; }
 
 .skill-panel[data-open] {
   flex-grow: 6;
+  background: radial-gradient(80% 90% at 100% 0, #a9bcff, transparent), linear-gradient(#e6ecff, #fff);
+  color: var(--ink);
 }
 
 .skill-panel h3 button {
@@ -1141,7 +1152,7 @@ html:has(.preview-dialog[open]) {
 }
 
 .skill-panel:not([data-open]):hover {
-  background: var(--glow);
+  background: color-mix(in srgb, var(--shade) 88%, #000);
 }
 
 .skill-panel h3 button {
@@ -1178,7 +1189,7 @@ html:has(.preview-dialog[open]) {
 .skill-body p {
   max-width: 30rem;
   margin-bottom: 1.25rem;
-  color: var(--muted);
+  color: #3a4c74;
 }
 
 .skill-body ul {
@@ -1189,7 +1200,7 @@ html:has(.preview-dialog[open]) {
 
 .skill-body li {
   padding-block: .6rem;
-  border-top: 1px solid #dcdcd4;
+  border-top: 1px solid #c3cff5;
   font-weight: 600;
 }
 
@@ -1374,7 +1385,11 @@ html:has(.preview-dialog[open]) {
 }
 
 .case-hero .project-image {
-  background: rgb(0 0 0 / 14%);
+  background: rgb(255 255 255 / 22%);
+}
+
+.case-hero:is([data-tone="katup"], [data-tone="survival-game"], [data-tone="big-data"]) .project-image {
+  background: rgb(255 255 255 / 7%);
 }
 
 .case-hero h1 {
