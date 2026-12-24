@@ -22,7 +22,7 @@ export function ProjectCarousel({ lang, projects }: { lang: Language; projects: 
   };
 
   return (
-    <div role="group" aria-roledescription={id ? "korsel" : "carousel"} aria-label={id ? "Proyek" : "Projects"}>
+    <div data-active={active.id} role="group" aria-roledescription={id ? "korsel" : "carousel"} aria-label={id ? "Proyek" : "Projects"}>
       <div
         className="carousel-stage"
         onPointerDown={(event) => { drag.current = { x: event.clientX, moved: false }; }}

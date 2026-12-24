@@ -902,13 +902,36 @@ html:has(.preview-dialog[open]) {
   right: max(1.25rem, calc((100% - 1200px) / 2));
 }
 
-/* Projects */
+/* Projects: the two side glows take the colours of the project in the centre */
+@property --glow-left {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #c9b0ff;
+}
+
+@property --glow-right {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #93e3ee;
+}
+
+.projects-band:has([data-active="fraud-detection"]) { --glow-left: #ffb8c9; --glow-right: #b5b3ff; }
+.projects-band:has([data-active="lapak-ui"]) { --glow-left: #a6c4ff; --glow-right: #ffc3a8; }
+.projects-band:has([data-active="ftannounce"]) { --glow-left: #92e5d3; --glow-right: #a9c0ff; }
+.projects-band:has([data-active="dad-pricing"]) { --glow-left: #ffc2ab; --glow-right: #cdb2ff; }
+.projects-band:has([data-active="katup"]) { --glow-left: #9dc8ff; --glow-right: #9ae8bf; }
+.projects-band:has([data-active="survival-game"]) { --glow-left: #ffa9b4; --glow-right: #c5a5f5; }
+.projects-band:has([data-active="big-data"]) { --glow-left: #92dcff; --glow-right: #e0b3f5; }
+
 .projects-band {
+  transition: --glow-left .7s, --glow-right .7s;
   padding-block: clamp(4rem, 9vw, 8rem) clamp(3.5rem, 7vw, 6rem);
   overflow: clip;
   background:
-    linear-gradient(to bottom, var(--paper), transparent 24%, transparent 76%, var(--paper)),
-    radial-gradient(75% 55% at 50% 52%, #5b80ff, #93adff 45%, #d3deff);
+    linear-gradient(to bottom, var(--paper), transparent 22%, transparent 78%, var(--paper)),
+    radial-gradient(62% 62% at 4% 58%, var(--glow-left), transparent),
+    radial-gradient(62% 62% at 96% 46%, var(--glow-right), transparent),
+    var(--paper);
 }
 
 .contact-top {
