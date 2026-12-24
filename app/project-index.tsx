@@ -117,6 +117,7 @@ export function ProjectIndex({ lang, projects }: { lang: Language; projects: Pro
           id="project-results"
           ref={track}
           className="project-track"
+          data-expanded={showAll || undefined}
           role="region"
           aria-label={id ? "Kartu proyek" : "Project cards"}
           tabIndex={0}
@@ -137,7 +138,7 @@ export function ProjectIndex({ lang, projects }: { lang: Language; projects: Pro
                   {project.tech.slice(0, 3).map((tech) => <li key={tech}>{tech}</li>)}
                 </ul>
               </div>
-              <Link href={`/${lang}/projects/${project.id}`} className="project-link" aria-label={`${id ? "Baca studi kasus" : "Read case study"}: ${project.name[lang]}`}>
+              <Link href={`/${lang}/projects/${project.id}`} transitionTypes={["nav-forward"]} className="project-link" aria-label={`${id ? "Baca studi kasus" : "Read case study"}: ${project.name[lang]}`}>
                 <span>{id ? "Baca studi kasus" : "Read case study"}</span>
                 <span aria-hidden="true">↗</span>
               </Link>
@@ -175,7 +176,7 @@ export function CopyEmail({ address, lang }: { address: string; lang: Language }
       clearTimeout(timer.current);
       timer.current = setTimeout(() => setStatus(""), 3000);
     }}>
-      <span aria-live="polite">{status || (id ? "Salin email" : "Copy email")}</span>
+      <span aria-live="polite"><span key={status} className={status ? "copy-status" : undefined}>{status || (id ? "Salin email" : "Copy email")}</span></span>
     </button>
   );
 }

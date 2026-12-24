@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, useState, ViewTransition, type ReactNode } from "react";
 import type { Language, Project, ProjectDocumentFile } from "./portfolio-data";
 
 function PreviewDialog({ children, lang, title, onClose }: {
@@ -46,7 +46,7 @@ function PreviewDialog({ children, lang, title, onClose }: {
 }
 
 export function ProjectImage({ project, lang, wide = false }: {
-  project: Pick<Project, "image" | "imageCaption">;
+  project: Pick<Project, "id" | "image" | "imageCaption">;
   lang: Language;
   wide?: boolean;
 }) {
@@ -55,6 +55,7 @@ export function ProjectImage({ project, lang, wide = false }: {
 
   return (
     <>
+      <ViewTransition name={`project-image-${project.id}`} share="project-morph" default="none">
       <button
         type="button"
         className={wide ? "project-image project-image-wide" : "project-image"}
@@ -70,6 +71,7 @@ export function ProjectImage({ project, lang, wide = false }: {
         />
         <span aria-hidden="true" className="image-expand">⤢</span>
       </button>
+      </ViewTransition>
       {open && (
         <PreviewDialog lang={lang} title={caption} onClose={() => setOpen(false)}>
           <div className="preview-image">

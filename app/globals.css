@@ -114,7 +114,7 @@ a, button {
   align-items: center;
 }
 
-.site-nav a:hover, .header-cv:hover, .site-footer a:hover {
+.header-cv:hover, .site-footer a:hover {
   text-decoration: underline;
   text-underline-offset: .28em;
 }
@@ -162,33 +162,15 @@ a, button {
   padding-block: clamp(2.4rem, 5.5vw, 5rem) clamp(2rem, 4.4vw, 3.5rem);
 }
 
-.home-hero::before {
+.dot-field {
   position: absolute;
   z-index: -1;
-  inset: 1rem 0 .75rem 40%;
-  background-image: radial-gradient(circle, rgb(30 79 183 / 19%) 1px, transparent 1.3px);
-  background-size: 18px 18px;
+  top: 1rem;
+  left: 40%;
+  width: 60%;
+  height: calc(100% - 1.75rem);
   mask-image: radial-gradient(ellipse at 73% 45%, #000 12%, transparent 72%);
   pointer-events: none;
-  content: "";
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .home-hero::before {
-    animation: profile-pattern-in 3.2s ease-out both;
-  }
-
-  @keyframes profile-pattern-in {
-    from {
-      opacity: .15;
-      transform: translateY(-10px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
 }
 
 .eyebrow {
@@ -610,6 +592,7 @@ a, button {
 }
 
 .contact-actions a, .copy-email {
+  gap: .25rem;
   display: inline-flex;
   min-height: 44px;
   align-items: center;
@@ -918,4 +901,295 @@ html:has(.preview-dialog[open]) {
   *, *::before, *::after {
     transition-duration: 0s !important;
   }
+}
+
+/* Header: reading progress and current section */
+.site-header {
+  view-transition-name: site-header;
+}
+
+.nav-label {
+  padding-block: .3rem;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+}
+
+.site-nav a:hover .nav-label, .site-nav a[aria-current] .nav-label {
+  background-size: 100% 2px;
+}
+
+.name-word {
+  display: inline-block;
+  margin-bottom: -.14em;
+  padding-bottom: .14em;
+  overflow: clip;
+  overflow-clip-margin: .04em;
+}
+
+.name-word > span {
+  display: inline-block;
+}
+
+/* Experience timeline */
+.experience-list {
+  --rail: 10rem;
+  position: relative;
+}
+
+.experience-list::before, .experience-list::after {
+  position: absolute;
+  top: 1.6rem;
+  bottom: 1rem;
+  left: var(--rail);
+  width: 2px;
+  background: var(--line);
+  content: "";
+}
+
+.experience-list::after {
+  background: var(--accent);
+  transform-origin: top;
+}
+
+.experience-list li {
+  position: relative;
+  border-top: 0;
+}
+
+.experience-list li::before {
+  position: absolute;
+  z-index: 1;
+  top: 1.35rem;
+  left: calc(var(--rail) - 5px);
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--paper);
+  content: "";
+}
+
+@media (max-width: 540px) {
+  .experience-list {
+    --rail: 5px;
+  }
+
+  .experience-list li {
+    padding-left: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease-out: cubic-bezier(.16, 1, .3, 1);
+  }
+
+  /* Load */
+  .name-word > span {
+    animation: word-up .9s var(--ease-out) both;
+  }
+
+  .hero-role, .hero-summary, .quick-contact, .case-intro > * {
+    animation: rise .8s var(--ease-out) both;
+  }
+
+  .hero-role { animation-delay: .3s; }
+  .hero-summary { animation-delay: .38s; }
+  .quick-contact { animation-delay: .46s; }
+  .case-intro > :nth-child(2) { animation-delay: .05s; }
+  .case-intro > :nth-child(3) { animation-delay: .1s; }
+  .case-intro > :nth-child(4) { animation-delay: .15s; }
+  .case-intro > :nth-child(5) { animation-delay: .2s; }
+
+  /* Hover and press */
+  .nav-label {
+    transition: background-size .35s var(--ease-out);
+  }
+
+  .button, .pill-button, .icon-button {
+    transition: color .2s, background-color .2s, border-color .2s, transform .2s var(--ease-out);
+  }
+
+  .button:active, .pill-button:not(:disabled):active, .icon-button:active {
+    transform: scale(.96);
+  }
+
+  .button > span, .project-link > span:last-child, .contact-actions a > span, .contact-email > span, .header-cv > span {
+    display: inline-block;
+    transition: transform .3s var(--ease-out);
+  }
+
+  :is(.button, .project-link, .contact-actions a, .contact-email, .header-cv):hover > span:last-child {
+    transform: translate(3px, -3px);
+  }
+
+  .project-image img {
+    transition: transform .6s var(--ease-out);
+  }
+
+  .image-expand {
+    transition: color .2s, background-color .2s, transform .3s var(--ease-out);
+  }
+
+  .project-image:hover img {
+    transform: scale(1.035);
+  }
+
+  .project-image:hover .image-expand {
+    background: var(--accent);
+    color: #fff;
+    transform: scale(1.1);
+  }
+
+  .copy-status {
+    display: inline-block;
+    animation: rise .35s var(--ease-out);
+  }
+
+  /* Expanding the project list, the skills and the previews */
+  .project-track[data-expanded] .project-card {
+    animation: rise .55s var(--ease-out) both;
+  }
+
+  .project-track[data-expanded] .project-card:nth-child(2) { animation-delay: .06s; }
+  .project-track[data-expanded] .project-card:nth-child(n + 3) { animation-delay: .12s; }
+
+  .skills {
+    interpolate-size: allow-keywords;
+  }
+
+  .skills::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height .4s var(--ease-out), content-visibility .4s allow-discrete;
+  }
+
+  .skills[open]::details-content {
+    height: auto;
+  }
+
+  .preview-panel {
+    animation: panel-in .35s var(--ease-out);
+  }
+
+  .preview-dialog::backdrop {
+    animation: fade .25s ease-out;
+  }
+
+  /* Scroll-linked; browsers without support simply show the content */
+  @supports (animation-timeline: view()) {
+    @media screen {
+      .site-header::after {
+        position: absolute;
+        right: 0;
+        bottom: -1px;
+        left: 0;
+        height: 2px;
+        background: #7fb0ff;
+        transform-origin: left;
+        animation: grow-x linear both;
+        animation-timeline: scroll(root);
+        content: "";
+      }
+
+      .section-heading, .experience-list li, .skills-overview > h2, .skills-overview > .tech-list, .case-main section, .case-aside > section {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 140px;
+      }
+
+      .experience-list::after {
+        animation: grow-y linear both;
+        animation-timeline: view();
+        animation-range: entry 40% cover 55%;
+      }
+
+      /* The track scrolls sideways, so cards follow the track's own page position. */
+      .project-track {
+        view-timeline: --projects block;
+      }
+
+      .project-track:not([data-expanded]) .project-card {
+        animation: card-up linear both;
+        animation-timeline: --projects;
+        animation-range: entry 0% entry 190px;
+      }
+
+      .project-track:not([data-expanded]) .project-card:nth-child(2) { animation-range: entry 45px entry 235px; }
+      .project-track:not([data-expanded]) .project-card:nth-child(3) { animation-range: entry 90px entry 280px; }
+    }
+  }
+}
+
+/* Page transitions */
+::view-transition-group(site-header) {
+  z-index: 100;
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-group(.project-morph) {
+  z-index: 10;
+  animation-duration: .5s;
+  animation-timing-function: cubic-bezier(.16, 1, .3, 1);
+}
+
+::view-transition-old(.nav-forward), ::view-transition-old(.nav-back) {
+  animation: fade .15s ease-in reverse both, slide .4s ease-in-out reverse both;
+}
+
+::view-transition-new(.nav-forward), ::view-transition-new(.nav-back) {
+  animation: fade .22s ease-out .12s both, slide .4s ease-in-out both;
+}
+
+::view-transition-old(.nav-forward), ::view-transition-new(.nav-back) {
+  --slide-from: -48px;
+}
+
+::view-transition-new(.nav-forward), ::view-transition-old(.nav-back) {
+  --slide-from: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes word-up {
+  from { transform: translateY(115%); }
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 22px; }
+}
+
+@keyframes card-up {
+  from { opacity: 0; translate: 0 48px; }
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(16px) scale(.97); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@keyframes slide {
+  from { translate: var(--slide-from); }
+}
+
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+}
+
+@keyframes grow-y {
+  from { transform: scaleY(0); }
 }
