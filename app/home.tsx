@@ -2,6 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { CopyEmail } from "./copy-email";
+import { Liquid } from "./liquid";
+import { Logo } from "./logo";
+import { Motion } from "./motion";
+import { Portal } from "./portal";
 import { projectsData, SOCIAL_LINKS, type Language } from "./portfolio-data";
 import { ProjectSlide } from "./project-slide";
 import { RevealText } from "./reveal-text";
@@ -14,7 +18,6 @@ const projects = [...projectsData]
   .map(({ id, name, highlight, image, tech }) => ({ id, name, highlight, image, tech }));
 
 const PHOTO = { width: 760, height: 1041 };
-const STRIP = ["TypeScript", "Next.js", "React", "FastAPI", "Spring Boot", "PostgreSQL", "Redis", "Scikit-Learn", "Hadoop", "Docker"];
 
 export function Home({ lang }: { lang: Language }) {
   const id = lang === "id";
@@ -29,8 +32,10 @@ export function Home({ lang }: { lang: Language }) {
       <div lang={lang}>
         <a className="skip-link" href="#main-content">{id ? "Lewati ke konten" : "Skip to content"}</a>
         <SiteHeader lang={lang} />
+        <Motion cursor={id ? "Lihat proyek" : "View project"} />
         <main id="main-content" tabIndex={-1}>
           <section id="hero" className="home-hero">
+            <Liquid />
             <div className="site-shell hero-stage">
               <p className="hero-award">
                 <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 5.5H4a3.5 3.5 0 0 0 3.4 4M17 5.5h3a3.5 3.5 0 0 1-3.4 4M12 14v3.5M8.5 20h7" strokeLinecap="round" /></svg>
@@ -53,9 +58,6 @@ export function Home({ lang }: { lang: Language }) {
                   <a href={SOCIAL_LINKS.cvRequest} className="button button-light">{id ? "Minta CV" : "Request CV"} <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
-            </div>
-            <div className="tech-strip" aria-hidden="true">
-              <p>{[...STRIP, ...STRIP].map((item, index) => <span key={index}>{item}</span>)}</p>
             </div>
           </section>
 
@@ -91,6 +93,8 @@ export function Home({ lang }: { lang: Language }) {
               <svg aria-hidden="true" className="process-line line-two" viewBox="0 0 120 70" fill="none"><path pathLength="1" d="M8 16C40 14 74 10 70 32C66 52 42 44 50 28C60 8 104 16 108 56" /><circle cx="8" cy="16" r="5" /><circle cx="108" cy="58" r="5" /></svg>
             </ol>
           </section>
+
+          <Portal images={projects.map((project) => project.image)} />
 
           <section id="projects" className="projects-band">
             <div className="projects-glow" aria-hidden="true" />
@@ -147,7 +151,7 @@ export function Home({ lang }: { lang: Language }) {
                 <div>
                   <p className="tag">2025</p>
                   <h3>TechnoScape Hackathon</h3>
-                  <p className="serif experience-role">{id ? "Finalis nasional" : "National finalist"}</p>
+                  <p className="serif experience-role">{id ? "Finalis" : "Finalist"}</p>
                   <p className="experience-note">
                     {id
                       ? "Bersama tim Fantastic Four membuat HealthAuth, platform AI untuk mencari SOP medis dan memprediksi risiko kelelahan tenaga kesehatan."
@@ -203,7 +207,7 @@ export function Home({ lang }: { lang: Language }) {
                   </div>
                 </div>
                 <div className="contact-end">
-                  <p className="wordmark">Rifqi Fadil</p>
+                  <Logo size={34} />
                   <p>© 2026 Muhamad Rifqi Fadil Itsnain</p>
                   <a href="#hero">{id ? "Kembali ke atas" : "Back to top"} <span aria-hidden="true">↑</span></a>
                 </div>

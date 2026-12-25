@@ -4,6 +4,8 @@ import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { projectsData, type Language, type Project } from "../../../portfolio-data";
 import { ProjectDocuments, ProjectImage } from "../../../preview";
+import { Logo } from "../../../logo";
+import { Motion } from "../../../motion";
 import { SiteHeader } from "../../../site-header";
 
 type Props = { params: Promise<{ locale: string; id: string }> };
@@ -55,6 +57,7 @@ export default async function CaseStudy({ params }: Props) {
       <div lang={lang}>
         <a className="skip-link" href="#main-content">{id ? "Lewati ke konten" : "Skip to content"}</a>
         <SiteHeader lang={lang} projectId={project.id} />
+        <Motion />
         <main id="main-content" tabIndex={-1} className="case-study">
           <div className="case-hero" data-tone={project.id}><div className="site-shell">
           <Link href={allWork} transitionTypes={["nav-back"]} className="text-link"><span aria-hidden="true">←</span> {id ? "Semua proyek" : "All projects"}</Link>
@@ -107,7 +110,7 @@ export default async function CaseStudy({ params }: Props) {
             </section>
           </div>
           <footer className="site-footer">
-            <span>Muhamad Rifqi Fadil Itsnain</span>
+            <span className="site-footer-name"><Logo size={26} />Muhamad Rifqi Fadil Itsnain</span>
             <Link href={allWork} transitionTypes={["nav-back"]} className="text-link">{id ? "Lihat proyek lain" : "Explore other projects"} <span aria-hidden="true">↗</span></Link>
           </footer>
           </div>

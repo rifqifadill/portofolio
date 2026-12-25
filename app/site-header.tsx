@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Logo } from "./logo";
 import { SectionNav } from "./section-nav";
 import { SOCIAL_LINKS, type Language } from "./portfolio-data";
 
@@ -13,7 +13,7 @@ export function SiteHeader({ lang, projectId }: { lang: Language; projectId?: st
     <header className="site-header" lang={lang}>
       <div className="site-shell header-inner">
         <Link href={home} className="wordmark">
-          <Image src="/logo.svg" alt="" width={32} height={32} unoptimized />
+          <Logo size={30} />
           <span className="name-full">Muhamad Rifqi Fadil Itsnain</span>
           <span className="name-short">Rifqi Fadil</span>
         </Link>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Figtree, Urbanist } from "next/font/google";
+import { Intro } from "./intro";
 import "./globals.css";
 
 const display = Urbanist({ subsets: ["latin"], variable: "--font-display" });
@@ -41,6 +42,7 @@ export default function RootLayout({
   return (
     <html lang="id" className={`${display.variable} ${text.variable} ${accent.variable}`} data-scroll-behavior="smooth">
       <body className="antialiased">
+        <Intro />
         {children}
       </body>
     </html>

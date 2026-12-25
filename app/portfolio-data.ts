@@ -67,8 +67,8 @@ export const projectsData: Project[] = [
       en: "Finding medical procedures and spotting burnout among health workers"
     },
     description: {
-      id: "Di IGD, tenaga kesehatan harus cepat menemukan prosedur yang tepat. HealthAuth menjawab pertanyaan mereka dari dokumen SOP resmi, sekaligus memperkirakan risiko burnout dan lonjakan penyakit. Kami membuatnya sebagai tim Fantastic Four untuk Hackathon Nasional TechnoScape 2025.",
-      en: "In an emergency room, staff need the right procedure quickly. HealthAuth answers their questions from official procedure documents, and also estimates burnout risk and disease surges. We built it as team Fantastic Four for the TechnoScape National Hackathon 2025."
+      id: "Di IGD, tenaga kesehatan harus cepat menemukan prosedur yang tepat. HealthAuth menjawab pertanyaan mereka dari dokumen SOP resmi, sekaligus memperkirakan risiko burnout dan lonjakan penyakit. Kami membuatnya sebagai tim Fantastic Four untuk Hackathon TechnoScape 2025.",
+      en: "In an emergency room, staff need the right procedure quickly. HealthAuth answers their questions from official procedure documents, and also estimates burnout risk and disease surges. We built it as team Fantastic Four for the TechnoScape Hackathon 2025."
     },
     image: "/projects/healthauth-home.png",
     imageCaption: {
