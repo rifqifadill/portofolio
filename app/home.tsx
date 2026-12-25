@@ -1,9 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ViewTransition } from "react";
 import { CopyEmail } from "./copy-email";
-import { DotBoard } from "./dot-board";
 import { projectsData, SOCIAL_LINKS, type Language } from "./portfolio-data";
-import { ProjectCarousel } from "./project-carousel";
+import { ProjectSlide } from "./project-slide";
 import { RevealText } from "./reveal-text";
 import { SiteHeader } from "./site-header";
 import { SkillPanels } from "./skill-panels";
@@ -11,7 +11,7 @@ import { SkillPanels } from "./skill-panels";
 const order = ["healthauth", "fraud-detection", "lapak-ui", "ftannounce", "dad-pricing", "katup", "survival-game", "big-data"];
 const projects = [...projectsData]
   .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id))
-  .map(({ id, name, roleSummary, badge, highlight, image, tech }) => ({ id, name, roleSummary, badge, highlight, image, tech }));
+  .map(({ id, name, highlight, image, tech }) => ({ id, name, highlight, image, tech }));
 
 const PHOTO = { width: 760, height: 1041 };
 const STRIP = ["TypeScript", "Next.js", "React", "FastAPI", "Spring Boot", "PostgreSQL", "Redis", "Scikit-Learn", "Hadoop", "Docker"];
@@ -93,6 +93,7 @@ export function Home({ lang }: { lang: Language }) {
           </section>
 
           <section id="projects" className="projects-band">
+            <div className="projects-glow" aria-hidden="true" />
             <div className="site-shell projects-intro">
               <p className="serif kicker">{id ? "Proyek" : "Projects"}</p>
               <h2 className="section-title">{id ? "Karya pilihan" : "Selected works"}</h2>
@@ -102,7 +103,7 @@ export function Home({ lang }: { lang: Language }) {
                   : "Eight course and hackathon projects, from web apps and a game to machine learning and big data."}
               </p>
             </div>
-            <ProjectCarousel lang={lang} projects={projects} />
+            <ProjectSlide lang={lang} projects={projects} />
           </section>
 
           <section id="about" className="site-shell section-shell">
@@ -142,39 +143,70 @@ export function Home({ lang }: { lang: Language }) {
                   <li>{id ? "Menyiapkan laporan keuangan bidang" : "Prepared the division’s financial reports"}</li>
                 </ul>
               </article>
+              <article className="experience-card experience-award">
+                <div>
+                  <p className="tag">2025</p>
+                  <h3>TechnoScape Hackathon</h3>
+                  <p className="serif experience-role">{id ? "Finalis nasional" : "National finalist"}</p>
+                  <p className="experience-note">
+                    {id
+                      ? "Bersama tim Fantastic Four membuat HealthAuth, platform AI untuk mencari SOP medis dan memprediksi risiko kelelahan tenaga kesehatan."
+                      : "Built HealthAuth with team Fantastic Four, an AI platform that searches medical procedures and predicts burnout risk among health workers."}
+                  </p>
+                  <Link href={`/${lang}/projects/healthauth`} transitionTypes={["nav-forward"]} className="button button-light">
+                    {id ? "Lihat HealthAuth" : "See HealthAuth"} <span aria-hidden="true">↗</span>
+                  </Link>
+                </div>
+                <div className="experience-shot">
+                  <Image src="/projects/healthauth-home.png" alt="" fill sizes="(min-width: 901px) 620px, 90vw" />
+                </div>
+              </article>
             </div>
           </section>
-
-          <DotBoard lang={lang} />
 
           <section id="contact" className="contact-band">
             <div className="site-shell">
               <div className="contact-top">
-                <h2 className="statement scroll-reveal"><RevealText>{id ? "Terbuka untuk magang. Hubungi saya lewat email." : "Open to internships. Reach me by email."}</RevealText></h2>
+                <h2>
+                  {id ? "Terbuka untuk" : "Open to"} <span className="serif">{id ? "kesempatan magang." : "internships."}</span>
+                </h2>
                 <div className="contact-actions">
-                  <a href={SOCIAL_LINKS.cvRequest} className="button button-dark">{id ? "Minta CV" : "Request CV"} <span aria-hidden="true">↗</span></a>
+                  <a href={SOCIAL_LINKS.cvRequest} className="button button-light"><span className="contact-dot" aria-hidden="true" />{id ? "Minta CV" : "Request CV"} <span aria-hidden="true">→</span></a>
                   <CopyEmail address={address} lang={lang} />
                 </div>
               </div>
-              <a href={SOCIAL_LINKS.email} className="contact-email">{address}</a>
-              <footer className="contact-footer">
-                <div>
-                  <p>{id ? "Halaman" : "Pages"}</p>
-                  <a href="#projects">{id ? "Proyek" : "Projects"}</a>
-                  <a href="#about">{id ? "Keahlian" : "Skills"}</a>
-                  <a href="#experience">{id ? "Pengalaman" : "Experience"}</a>
+              <footer>
+                <div className="contact-columns">
+                  <div>
+                    <h3>{id ? "Halaman" : "Pages"}</h3>
+                    <a href="#projects">{id ? "Proyek" : "Projects"}</a>
+                    <a href="#about">{id ? "Keahlian" : "Skills"}</a>
+                    <a href="#experience">{id ? "Pengalaman" : "Experience"}</a>
+                  </div>
+                  <div>
+                    <h3>{id ? "Proyek" : "Projects"}</h3>
+                    {projects.slice(0, 5).map((project) => (
+                      <Link key={project.id} href={`/${lang}/projects/${project.id}`} transitionTypes={["nav-forward"]}>{project.name[lang]}</Link>
+                    ))}
+                  </div>
+                  <div>
+                    <h3>{id ? "Tautan" : "Links"}</h3>
+                    <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+                    <a href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
+                    <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noreferrer">Instagram</a>
+                  </div>
+                  <div className="contact-direct">
+                    <h3>{id ? "Kontak" : "Contact"}</h3>
+                    <a href={SOCIAL_LINKS.email}>{address}</a>
+                    <a href={`tel:${SOCIAL_LINKS.phone.replaceAll(/[^+\d]/g, "")}`}>{SOCIAL_LINKS.phone}</a>
+                    <p>Universitas Indonesia<br />Depok, Indonesia</p>
+                  </div>
                 </div>
-                <div>
-                  <p>{id ? "Tautan" : "Links"}</p>
-                  <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-                  <a href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer">GitHub</a>
-                  <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noreferrer">Instagram</a>
+                <div className="contact-end">
+                  <p className="wordmark">Rifqi Fadil</p>
+                  <p>© 2026 Muhamad Rifqi Fadil Itsnain</p>
+                  <a href="#hero">{id ? "Kembali ke atas" : "Back to top"} <span aria-hidden="true">↑</span></a>
                 </div>
-                <div>
-                  <p>{id ? "Telepon" : "Phone"}</p>
-                  <a href={`tel:${SOCIAL_LINKS.phone.replaceAll(/[^+\d]/g, "")}`}>{SOCIAL_LINKS.phone}</a>
-                </div>
-                <a href="#hero" className="back-to-top">{id ? "Kembali ke atas" : "Back to top"} <span aria-hidden="true">↑</span></a>
               </footer>
             </div>
           </section>

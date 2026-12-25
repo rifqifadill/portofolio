@@ -75,42 +75,36 @@ export default async function CaseStudy({ params }: Props) {
           </div></div>
 
           <div className="site-shell">
-          <div className="case-content">
-            <div className="case-main">
-              <section>
-                <h2>{id ? "Kontribusi saya" : "My contribution"}</h2>
-                <p>{details.contribution}</p>
-              </section>
-              <section>
-                <h2>{id ? "Cara kerja & arsitektur" : "How it works"}</h2>
-                <p>{details.architecture}</p>
-              </section>
-              <section>
-                <h2>{id ? "Tantangan" : "Challenges"}</h2>
-                <ul>{details.keyChallenges.map((challenge) => <li key={challenge}>{challenge}</li>)}</ul>
-              </section>
-              <section>
-                <h2>{id ? "Hasil proyek" : "Deliverables"}</h2>
-                <ul>{details.deliverables.map((deliverable) => <li key={deliverable}>{deliverable}</li>)}</ul>
-              </section>
+          <div className="case-lead">
+            <div>
+              <h2 className="serif">{id ? "Yang saya kerjakan" : "What I did"}</h2>
+              <p>{details.contribution}</p>
             </div>
-            <aside className="case-aside">
-              {details.metrics && (
-                <section className="case-highlight">
-                  <h2>{id ? "Sorotan" : "Highlight"}</h2>
-                  <p>{details.metrics}</p>
-                </section>
-              )}
-              <section>
-                <h2>{project.docs.length > 0 ? (id ? "Dokumen proyek" : "Project documents") : (id ? "Kode sumber" : "Source code")}</h2>
+            <div className="case-figure-note">
+              <p><strong>{project.highlight.value[lang]}</strong> {project.highlight.label[lang]}</p>
+              {details.metrics && <p>{details.metrics}</p>}
+            </div>
+          </div>
+          <div className="case-sections">
+            <section>
+              <h2 className="serif">{id ? "Cara kerjanya" : "How it works"}</h2>
+              <p>{details.architecture}</p>
+            </section>
+            <section>
+              <h2 className="serif">{id ? "Hasilnya" : "The result"}</h2>
+              <ul>{details.deliverables.map((deliverable) => <li key={deliverable}>{deliverable}</li>)}</ul>
+            </section>
+            <section>
+              <h2 className="serif">{project.docs.length > 0 ? (id ? "Dokumen" : "Documents") : (id ? "Kode sumber" : "Source code")}</h2>
+              <div>
                 {project.docs.length > 0 && <ProjectDocuments documents={project.docs} lang={lang} />}
                 {project.repo && (
-                  <a href={project.repo} target="_blank" rel="noreferrer" className="text-link">
+                  <a href={project.repo} target="_blank" rel="noreferrer" className="button button-dark">
                     {id ? "Lihat kode di GitHub" : "View the code on GitHub"} <span aria-hidden="true">↗</span>
                   </a>
                 )}
-              </section>
-            </aside>
+              </div>
+            </section>
           </div>
           <footer className="site-footer">
             <span>Muhamad Rifqi Fadil Itsnain</span>
